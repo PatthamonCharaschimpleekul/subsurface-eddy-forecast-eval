@@ -32,7 +32,8 @@ def detect(f, i, date):
     for sign, obs in ((1, a), (-1, c)):
         for k in range(len(obs)):
             lon, lat = obs.contour_lon_e[k], obs.contour_lat_e[k]
-            eddies.append((sign, Path(np.column_stack([lon, lat])), obs.radius_e[k] / 1e3, obs.amplitude[k]))
+            eddies.append((sign, Path(np.column_stack([lon, lat])), obs.radius_e[k] / 1e3, obs.amplitude[k],
+                           obs.lon[k], obs.lat[k]))
     return eddies
 
 
@@ -40,6 +41,7 @@ def main(datadir, year, maxdays=None):
     a = pd.read_csv(f"{datadir}/argo_{year}_eddy_class.csv")
     a["day"] = pd.to_datetime(a.time).dt.normalize()
     a["kind_pet"] = "outside"; a["radius_pet"] = np.nan; a["amp_pet"] = np.nan
+    a["lon_c_pet"] = np.nan; a["lat_c_pet"] = np.nan
     days = {d: (f, i) for d, f, i in day_files(datadir, year)}
     n_eddy, t0 = [], time.time()
     groups = list(a.groupby("day"))[: maxdays or None]
@@ -48,12 +50,13 @@ def main(datadir, year, maxdays=None):
             a.loc[grp.index, "kind_pet"] = "no_sla"; continue
         ed = detect(*days[day], day); n_eddy.append(len(ed))
         xy = grp[["longitude", "latitude"]].to_numpy()
-        for sign, p, r, amp in ed:
+        for sign, p, r, amp, clon, clat in ed:
             for j in np.flatnonzero(p.contains_points(xy)):
                 idx = grp.index[j]
                 if a.at[idx, "kind_pet"] == "outside" or r > a.at[idx, "radius_pet"]:
                     a.at[idx, "kind_pet"] = "anticyclone" if sign > 0 else "cyclone"
                     a.at[idx, "radius_pet"] = r; a.at[idx, "amp_pet"] = amp
+                    a.at[idx, "lon_c_pet"] = clon; a.at[idx, "lat_c_pet"] = clat
     done = a[a.day.isin([d for d, _ in groups])]
     done.to_csv(f"{datadir}/argo_{year}_eddy_class_pet.csv", index=False)
     print(f"{year}: {len(groups)} days in {time.time()-t0:.0f}s, eddies/map {np.mean(n_eddy):.0f}")
