@@ -54,10 +54,10 @@ def measures(Ao, Af):
     return float(Af[i] / Ao[i]), float(DEPTHS[j] - DEPTHS[i]), rmse
 
 
-def main(out, obs_class):
+def prepare(out, obs_class, verbose=True):
+    """Observed profiles, reference C (= WOA23 + local background), anomalies, key->row map, eddy kind per key."""
     meta = load_profiles(out).reset_index(drop=True)
-    z = np.load(f"{out}/argo_profiles.npz", allow_pickle=True)
-    Tobs = z["T"]
+    Tobs = np.load(f"{out}/argo_profiles.npz", allow_pickle=True)["T"]
     key_row = {(int(p), int(c)): i for i, (p, c) in enumerate(zip(meta.platform_number, meta.cycle_number))}
     cls = pd.read_csv(obs_class).set_index(["platform_number", "cycle_number"])
     strong = (cls.radius_pet >= 50) & (cls.amp_pet >= 0.05) & cls.kind_pet.isin(["anticyclone", "cyclone"])
@@ -65,12 +65,18 @@ def main(out, obs_class):
     kinds = np.array([kind.get(k, "outside") for k in zip(meta.platform_number, meta.cycle_number)])
     clim = climatology_at(meta, xr.open_dataset(f"{out}/woa23_theta.nc"))
     raw = Tobs - clim
-    for k in ["anticyclone", "cyclone", "outside"]:
-        print(f"  anomaly vs WOA23 only, {k:11s}: 100/300 m", np.round(np.nanmean(raw[kinds == k], 0)[[9, 29]], 2))
     bg = background(meta, raw, kinds)
-    print(f"  profiles with a local background: {np.isfinite(bg[:, 9]).mean() * 100:.0f}%")
+    if verbose:
+        for k in ["anticyclone", "cyclone", "outside"]:
+            print(f"  anomaly vs WOA23 only, {k:11s}: 100/300 m", np.round(np.nanmean(raw[kinds == k], 0)[[9, 29]], 2))
+        print(f"  profiles with a local background: {np.isfinite(bg[:, 9]).mean() * 100:.0f}%")
     C = clim + bg  # reference = climatology + local large-scale anomaly
-    Aobs = Tobs - C
+    return meta, Tobs, C, Tobs - C, key_row, kind
+
+
+def main(out, obs_class):
+    meta, Tobs, C, Aobs, key_row, kind = prepare(out, obs_class)
+    kinds = np.array([kind.get(k, "outside") for k in zip(meta.platform_number, meta.cycle_number)])
 
     rows = []
     for f in sorted(glob.glob(f"{out}/fc/*_2024*.npz")):

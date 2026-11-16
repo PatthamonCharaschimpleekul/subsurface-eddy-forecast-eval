@@ -45,3 +45,14 @@ Full run (157 runs x 4 systems, 4-8 parallel reads): roughly 15-25 h of download
 
 - Use the GLO12 lead-0 (initial state) error as a separate term, so AI-model error is measured on top of it.
 - Add salinity; add block bootstrap; 3-year sea-level reference for S6.
+
+## Diagnostics before the full run (scripts/poc/s7b_diagnostics.py, output in docs/poc/s7b_diagnostics.txt)
+
+- Lead 0 (GLO12 initial state vs same-day Argo): strength ratio 0.74 (anticyclones), 0.63 (cyclones). The weak
+  core is already in the initial state, before any model steps forward; eddy drift cannot explain it.
+- By lead day the ratio is noisy (13-38 pairs per cell); no clean trend can be read from one season.
+- Pairs whose forecast eddy centre is within 25 km: only 2-13 per cell, too few to test the displacement effect.
+- Anticyclones, lead 7-9, block bootstrap by float (32 floats): GLO12 0.76 [0.53, 0.91], WenHai 0.76 [0.47, 0.89],
+  XiHe 0.48 [0.16, 0.68], GLONET 0.52 [0.31, 0.74], persistence 0.73. Paired differences WenHai-XiHe +0.27
+  [+0.09, +0.56], WenHai-GLONET +0.24 [+0.03, +0.40], GLO12-XiHe +0.27 [+0.11, +0.55], GLO12-GLONET +0.23
+  [+0.08, +0.37]. One season, four comparisons, no multiple-testing correction: a signal to test, not a result.
