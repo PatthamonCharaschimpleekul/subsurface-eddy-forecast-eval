@@ -1,0 +1,163 @@
+== PASS CHECKS
+lead 0 (initial state vs same-day observed eddies) glo12: matched 87%, median centre error 25 km  <- method floor for position error
+lead 0 (initial state vs same-day observed eddies) persistence: matched 82%, median centre error 23 km  <- method floor for position error
+observed anticyclone n= 178 band anomaly +1.24 C, max |anom| at 180 m
+observed cyclone     n= 131 band anomaly -1.08 C, max |anom| at 400 m
+observed outside     n= 984 band anomaly +0.18 C, max |anom| at 470 m
+synthetic perfect forecast + 0.5 C noise: band ratio 1.01, slope 1.00
+persistence RMSE by lead 1-9: [1.03 0.95 1.07 1.07 0.94 1.12 1.3  1.29 1.07]
+glo12 RMSE by lead 1-9: [0.97 1.07 1.28 1.18 1.37 1.38 1.27 1.56 1.36]
+glo12       in-eddy pairs  377, matched forecast eddy 82%, median centre error 31 km
+wenhai      in-eddy pairs  381, matched forecast eddy 84%, median centre error 26 km
+xihe        in-eddy pairs  381, matched forecast eddy 57%, median centre error 28 km
+glonet      in-eddy pairs  381, matched forecast eddy 75%, median centre error 29 km
+persistence in-eddy pairs  381, matched forecast eddy 83%, median centre error 29 km
+
+== STRENGTH (band 100-400 m): composite ratio / slope [95% CI by float]
+       kind leads sampling      system   n  floats  band_ratio  slope  slope_lo  slope_hi  per_pair_core  slope_ref_woa  slope_ref_own
+anticyclone   1-3    point       glo12  70      31        1.06   0.99      0.93      1.04           0.85           1.01           0.95
+anticyclone   1-3    point      wenhai  61      29        0.99   0.95      0.87      1.01           0.77           0.99           0.93
+anticyclone   1-3    point        xihe  61      29        0.96   0.96      0.86      1.03           0.72           0.95           0.91
+anticyclone   1-3    point      glonet  61      29        0.86   0.89      0.79      0.95           0.80           0.94           0.90
+anticyclone   1-3    point persistence  61      29        1.02   0.98      0.90      1.04           0.85           0.99           0.91
+anticyclone   1-3  shifted       glo12  57      26        1.17   1.03      0.89      1.11           0.84            NaN            NaN
+anticyclone   1-3  shifted      wenhai  51      27        1.04   0.96      0.81      1.05           0.82            NaN            NaN
+anticyclone   1-3  shifted        xihe  39      22        0.94   0.96      0.84      1.07           0.79            NaN            NaN
+anticyclone   1-3  shifted      glonet  49      26        0.87   0.86      0.68      0.97           0.75            NaN            NaN
+anticyclone   1-3  shifted persistence  51      28        1.08   0.95      0.77      1.06           0.86            NaN            NaN
+anticyclone   4-6    point       glo12  86      43        0.88   0.86      0.67      1.00           0.68           0.88           0.86
+anticyclone   4-6    point      wenhai  86      43        0.93   0.89      0.79      0.98           0.71           0.90           0.88
+anticyclone   4-6    point        xihe  86      43        0.84   0.89      0.78      0.98           0.66           0.88           0.86
+anticyclone   4-6    point      glonet  86      43        0.85   0.89      0.80      0.95           0.60           0.90           0.83
+anticyclone   4-6    point persistence  86      43        1.01   0.94      0.85      1.02           0.76           0.95           0.91
+anticyclone   4-6  shifted       glo12  72      37        1.09   1.01      0.87      1.13           0.74            NaN            NaN
+anticyclone   4-6  shifted      wenhai  74      38        1.17   1.01      0.94      1.08           0.80            NaN            NaN
+anticyclone   4-6  shifted        xihe  48      28        1.00   1.01      0.84      1.13           0.75            NaN            NaN
+anticyclone   4-6  shifted      glonet  65      36        1.08   0.98      0.88      1.05           0.75            NaN            NaN
+anticyclone   4-6  shifted persistence  73      40        1.20   1.10      1.03      1.15           0.85            NaN            NaN
+anticyclone   7-9    point       glo12  63      32        0.64   0.65      0.08      0.96           0.76           0.66           0.62
+anticyclone   7-9    point      wenhai  70      34        0.78   0.89      0.60      1.03           0.77           0.86           0.87
+anticyclone   7-9    point        xihe  70      34        0.71   0.83      0.56      0.99           0.60           0.78           0.80
+anticyclone   7-9    point      glonet  70      34        0.69   0.84      0.63      0.96           0.69           0.81           0.83
+anticyclone   7-9    point persistence  70      34        0.82   1.00      0.85      1.07           0.68           0.91           0.97
+anticyclone   7-9  shifted       glo12  49      28        1.01   0.81      0.55      0.98           0.85            NaN            NaN
+anticyclone   7-9  shifted      wenhai  57      27        0.81   0.86      0.47      1.09           0.63            NaN            NaN
+anticyclone   7-9  shifted        xihe  45      25        0.78   0.88      0.66      1.04           0.65            NaN            NaN
+anticyclone   7-9  shifted      glonet  46      27        0.77   0.84      0.39      1.06           0.56            NaN            NaN
+anticyclone   7-9  shifted persistence  55      28        1.04   1.08      0.95      1.14           0.75            NaN            NaN
+anticyclone   all    point       glo12 219      58        0.86   0.87      0.71      0.97           0.76           0.87           0.84
+anticyclone   all    point      wenhai 217      57        0.89   0.90      0.79      0.98           0.76           0.91           0.89
+anticyclone   all    point        xihe 217      57        0.82   0.88      0.76      0.97           0.67           0.86           0.85
+anticyclone   all    point      glonet 217      57        0.79   0.87      0.78      0.95           0.69           0.87           0.84
+anticyclone   all    point persistence 217      57        0.94   0.97      0.90      1.02           0.74           0.94           0.93
+anticyclone   all  shifted       glo12 178      51        1.09   0.98      0.87      1.05           0.78            NaN            NaN
+anticyclone   all  shifted      wenhai 182      51        1.01   0.95      0.82      1.04           0.73            NaN            NaN
+anticyclone   all  shifted        xihe 132      42        0.90   0.96      0.85      1.05           0.72            NaN            NaN
+anticyclone   all  shifted      glonet 160      48        0.90   0.91      0.73      1.01           0.73            NaN            NaN
+anticyclone   all  shifted persistence 179      51        1.10   1.06      0.98      1.11           0.81            NaN            NaN
+    cyclone   1-3    point       glo12  55      37        0.79   0.78      0.50      0.94           0.57           0.71           0.78
+    cyclone   1-3    point      wenhai  48      35        0.88   0.90      0.67      1.03           0.69           0.89           0.91
+    cyclone   1-3    point        xihe  48      35        0.76   0.83      0.57      0.97           0.61           0.81           0.83
+    cyclone   1-3    point      glonet  48      35        1.08   0.94      0.76      1.06           0.66           0.91           0.87
+    cyclone   1-3    point persistence  48      35        0.87   0.87      0.69      0.99           0.67           0.85           0.88
+    cyclone   1-3  shifted       glo12  47      32        1.24   0.91      0.64      1.12           0.92            NaN            NaN
+    cyclone   1-3  shifted      wenhai  43      32        1.06   0.97      0.85      1.05           0.85            NaN            NaN
+    cyclone   1-3  shifted        xihe  28      24        1.08   1.09      0.79      1.21           0.93            NaN            NaN
+    cyclone   1-3  shifted      glonet  39      30        1.42   1.07      0.96      1.22           0.63            NaN            NaN
+    cyclone   1-3  shifted persistence  43      32        1.01   0.91      0.82      0.98           0.69            NaN            NaN
+    cyclone   4-6    point       glo12  52      33        0.73   0.74      0.63      0.84           0.66           0.72           0.73
+    cyclone   4-6    point      wenhai  67      38        0.76   0.74      0.62      0.82           0.65           0.69           0.76
+    cyclone   4-6    point        xihe  67      38        0.69   0.72      0.57      0.82           0.55           0.65           0.74
+    cyclone   4-6    point      glonet  67      38        0.84   0.73      0.59      0.83           0.73           0.69           0.68
+    cyclone   4-6    point persistence  67      38        0.75   0.76      0.67      0.82           0.60           0.73           0.78
+    cyclone   4-6  shifted       glo12  44      28        1.00   0.94      0.80      1.02           0.74            NaN            NaN
+    cyclone   4-6  shifted      wenhai  54      31        0.94   0.87      0.70      1.02           0.81            NaN            NaN
+    cyclone   4-6  shifted        xihe  34      24        0.84   0.85      0.68      0.98           0.75            NaN            NaN
+    cyclone   4-6  shifted      glonet  47      25        1.24   0.95      0.74      1.11           0.80            NaN            NaN
+    cyclone   4-6  shifted persistence  54      30        0.88   0.83      0.72      0.96           0.74            NaN            NaN
+    cyclone   7-9    point       glo12  51      36        0.60   0.64      0.29      0.86           0.60           0.60           0.63
+    cyclone   7-9    point      wenhai  49      34        0.48   0.34      0.08      0.64           0.58           0.27           0.35
+    cyclone   7-9    point        xihe  49      34        0.72   0.66      0.47      0.82           0.55           0.62           0.66
+    cyclone   7-9    point      glonet  49      34        0.79   0.65      0.38      0.83           0.65           0.61           0.58
+    cyclone   7-9    point persistence  49      34        0.70   0.64      0.45      0.78           0.57           0.59           0.65
+    cyclone   7-9  shifted       glo12  41      30        0.95   0.80      0.60      1.11           0.80            NaN            NaN
+    cyclone   7-9  shifted      wenhai  42      31        0.85   0.73      0.54      0.94           0.70            NaN            NaN
+    cyclone   7-9  shifted        xihe  22      20        1.32   1.09      0.77      1.77           0.80            NaN            NaN
+    cyclone   7-9  shifted      glonet  38      27        1.02   0.81      0.61      0.98           0.79            NaN            NaN
+    cyclone   7-9  shifted persistence  42      30        1.07   1.02      0.87      1.19           0.72            NaN            NaN
+    cyclone   all    point       glo12 158      54        0.71   0.72      0.53      0.84           0.60           0.67           0.71
+    cyclone   all    point      wenhai 164      54        0.71   0.67      0.51      0.79           0.64           0.61           0.67
+    cyclone   all    point        xihe 164      54        0.72   0.74      0.60      0.84           0.58           0.69           0.74
+    cyclone   all    point      glonet 164      54        0.90   0.77      0.62      0.87           0.68           0.73           0.71
+    cyclone   all    point persistence 164      54        0.77   0.75      0.64      0.83           0.63           0.72           0.77
+    cyclone   all  shifted       glo12 132      47        1.06   0.88      0.75      1.02           0.81            NaN            NaN
+    cyclone   all  shifted      wenhai 139      48        0.95   0.85      0.73      0.97           0.78            NaN            NaN
+    cyclone   all  shifted        xihe  84      38        1.02   0.99      0.87      1.11           0.80            NaN            NaN
+    cyclone   all  shifted      glonet 124      44        1.21   0.93      0.82      1.04           0.79            NaN            NaN
+    cyclone   all  shifted persistence 139      49        0.99   0.93      0.84      1.00           0.74            NaN            NaN
+
+== PAIRED DIFFERENCES in slope (same pairs), lead 1-9 and 7-9, point and shifted; Holm-adjusted p
+-- anticyclone, lead all, point
+   wenhai  - glo12*      n= 217  +0.04 [+0.00, +0.08]  p_holm=0.09
+   wenhai  - persistence n= 217  -0.07 [-0.13, -0.02]  p_holm=0.04
+   xihe    - glo12*      n= 217  +0.02 [-0.05, +0.09]  p_holm=1.00
+   xihe    - persistence n= 217  -0.09 [-0.17, -0.01]  p_holm=0.09
+   glonet  - glo12*      n= 217  +0.01 [-0.06, +0.09]  p_holm=1.00
+   glonet  - persistence n= 217  -0.10 [-0.14, -0.06]  p_holm=0.00
+   glo12   - persistence* n= 219  -0.11 [-0.21, -0.03]  p_holm=0.04
+-- anticyclone, lead all, shifted
+   wenhai  - glo12*      n= 182  -0.02 [-0.08, +0.04]  p_holm=1.00
+   wenhai  - persistence n= 159  -0.04 [-0.08, -0.00]  p_holm=0.20
+   xihe    - glo12*      n= 132  -0.02 [-0.12, +0.08]  p_holm=1.00
+   xihe    - persistence n= 115  -0.00 [-0.13, +0.07]  p_holm=1.00
+   glonet  - glo12*      n= 160  -0.07 [-0.14, +0.01]  p_holm=0.35
+   glonet  - persistence n= 141  -0.10 [-0.15, -0.04]  p_holm=0.00
+   glo12   - persistence* n= 178  -0.08 [-0.16, -0.02]  p_holm=0.06
+-- anticyclone, lead 7-9, point
+   wenhai  - glo12*      n=  70  +0.24 [+0.01, +0.63]  p_holm=0.18
+   wenhai  - persistence n=  70  -0.12 [-0.33, +0.04]  p_holm=0.45
+   xihe    - glo12*      n=  70  +0.18 [-0.09, +0.55]  p_holm=0.48
+   xihe    - persistence n=  70  -0.18 [-0.38, -0.01]  p_holm=0.18
+   glonet  - glo12*      n=  70  +0.20 [-0.06, +0.63]  p_holm=0.48
+   glonet  - persistence n=  70  -0.16 [-0.30, -0.06]  p_holm=0.03
+   glo12   - persistence* n=  63  -0.35 [-0.88, -0.03]  p_holm=0.18
+-- anticyclone, lead 7-9, shifted
+   wenhai  - glo12*      n=  57  +0.05 [-0.25, +0.28]  p_holm=1.00
+   wenhai  - persistence n=  47  +0.01 [-0.09, +0.09]  p_holm=1.00
+   xihe    - glo12*      n=  45  +0.07 [-0.16, +0.23]  p_holm=1.00
+   xihe    - persistence n=  38  +0.07 [-0.17, +0.23]  p_holm=1.00
+   glonet  - glo12*      n=  46  +0.03 [-0.25, +0.27]  p_holm=1.00
+   glonet  - persistence n=  40  -0.10 [-0.20, -0.00]  p_holm=0.30
+   glo12   - persistence* n=  49  -0.27 [-0.51, -0.04]  p_holm=0.14
+-- cyclone, lead all, point
+   wenhai  - glo12*      n= 164  -0.05 [-0.15, +0.05]  p_holm=1.00
+   wenhai  - persistence n= 164  -0.09 [-0.15, -0.01]  p_holm=0.21
+   xihe    - glo12*      n= 164  +0.02 [-0.07, +0.11]  p_holm=1.00
+   xihe    - persistence n= 164  -0.02 [-0.08, +0.04]  p_holm=1.00
+   glonet  - glo12*      n= 164  +0.06 [-0.01, +0.13]  p_holm=0.58
+   glonet  - persistence n= 164  +0.02 [-0.06, +0.09]  p_holm=1.00
+   glo12   - persistence* n= 158  -0.04 [-0.16, +0.08]  p_holm=1.00
+-- cyclone, lead all, shifted
+   wenhai  - glo12*      n= 139  -0.03 [-0.14, +0.11]  p_holm=1.00
+   wenhai  - persistence n= 131  -0.07 [-0.21, +0.07]  p_holm=1.00
+   xihe    - glo12*      n=  84  +0.11 [-0.07, +0.25]  p_holm=1.00
+   xihe    - persistence n=  75  +0.04 [-0.02, +0.10]  p_holm=0.85
+   glonet  - glo12*      n= 124  +0.05 [-0.06, +0.18]  p_holm=1.00
+   glonet  - persistence n= 113  -0.01 [-0.09, +0.12]  p_holm=1.00
+   glo12   - persistence* n= 132  -0.05 [-0.16, +0.10]  p_holm=1.00
+-- cyclone, lead 7-9, point
+   wenhai  - glo12*      n=  49  -0.29 [-0.53, -0.01]  p_holm=0.22
+   wenhai  - persistence n=  49  -0.29 [-0.47, -0.03]  p_holm=0.20
+   xihe    - glo12*      n=  49  +0.02 [-0.14, +0.23]  p_holm=1.00
+   xihe    - persistence n=  49  +0.02 [-0.05, +0.13]  p_holm=1.00
+   glonet  - glo12*      n=  49  +0.01 [-0.10, +0.16]  p_holm=1.00
+   glonet  - persistence n=  49  +0.02 [-0.11, +0.13]  p_holm=1.00
+   glo12   - persistence* n=  51  +0.00 [-0.23, +0.20]  p_holm=1.00
+-- cyclone, lead 7-9, shifted
+   wenhai  - glo12*      n=  42  -0.07 [-0.33, +0.15]  p_holm=1.00
+   wenhai  - persistence n=  40  -0.28 [-0.61, +0.10]  p_holm=0.99
+   xihe    - glo12*      n=  22  +0.29 [-0.08, +0.91]  p_holm=0.99
+   xihe    - persistence n=  20  -0.13 [-0.33, +0.26]  p_holm=1.00
+   glonet  - glo12*      n=  38  +0.01 [-0.29, +0.16]  p_holm=1.00
+   glonet  - persistence n=  34  -0.20 [-0.56, +0.13]  p_holm=0.99
+   glo12   - persistence* n=  41  -0.21 [-0.49, +0.13]  p_holm=0.99

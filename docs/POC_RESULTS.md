@@ -80,3 +80,33 @@ What survives: at lead 7-9 all forecasts score below persistence on the slope me
 anticyclones), i.e. the forecast eddy signal decays relative to a frozen initial state. Intervals still overlap.
 Decision for the full run: fix the primary measure in advance (band composite and slope), keep the per-pair
 measure as a secondary diagnostic of core depth/shape.
+
+# POC v2 (17 Nov 2026): re-run with all known risks handled
+Supersedes the numbers above. Code: scripts/poc/s5_extract.py, s6_forecast_eddies.py, s7_eval.py.
+Full report: docs/poc2/s7_eval_report.txt; table: docs/poc2/s7_eval_summary.csv; figure: docs/poc2/s7_eval_composites.png.
+
+Risk handling
+| Risk | Handling |
+|---|---|
+| Unequal information (GLO12 file starts a day after the AI initial state) | all systems scored at the same lead = days since own initial state |
+| Persistence not the AI starting point | persistence = GLO12 nowcast of start-1, the AI initial state |
+| Horizontal double penalty | second sampling at the same position relative to the system's own matching eddy (centre inside the observed radius; radius ratio capped 0.5-2) |
+| Vertical double penalty / measure | primary = 100-400 m band composite ratio and slope; per-pair core ratio secondary; synthetic perfect forecast + 0.5 C noise gives 1.01 / 1.00 |
+| Sea-level reference for forecast eddies | model SLA = zos - model period mean + observed period-mean SLA; method floor (lead 0) 23-25 km, 82-87% matched |
+| Anomaly reference | three references reported; slope changes by <= ~0.1 |
+| Multiple comparisons | block bootstrap by float, Holm; GLO12 compared unpaired (no common profile-lead pairs) |
+| Re-downloads | full fields stored locally (1.8 GB for the POC) |
+
+Results (13 runs, Jan-Mar 2024; band slope, lead 1-9)
+- Anticyclones, point sampling: GLO12 0.87, WenHai 0.90, XiHe 0.88, GLONET 0.87, persistence 0.97. All three AI
+  systems are below persistence (-0.07 to -0.10, Holm p <= 0.03); GLO12 too (-0.11, p = 0.04).
+- Same, displacement-corrected: GLO12 0.98, WenHai 0.95, XiHe 0.96, GLONET 0.91, persistence 1.06. Only GLONET stays
+  below persistence (-0.10, p = 0.01). Most of the point-sampling loss is eddy position, not strength.
+- No AI system differs from GLO12 after Holm correction (anticyclones or cyclones, any lead group).
+- Cyclones: no significant differences.
+- Eddy counts per map: observed ~175; GLO12 165, WenHai 157, GLONET 129, XiHe 87. XiHe has a forecast eddy matching
+  the observed one for 57% of in-eddy pairs (others 75-84%): XiHe misses eddies rather than weakening them.
+- Temperature RMSE: GLO12 (0.97-1.56 C) is above persistence (0.94-1.30 C) at most leads.
+
+Open risks: one season, small groups at lead 7-9 (20-70 pairs); point vs grid-cell representation not measured;
+sea-level reference uses the 13-week period mean; GLONET's coarse vertical levels distort the top 100 m.

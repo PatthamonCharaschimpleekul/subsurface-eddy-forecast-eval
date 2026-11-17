@@ -218,6 +218,23 @@ def main(out, obs_class):
                     if samp == "shifted":
                         mm = mm[mm.matched_a & mm.matched_b]
                     if len(mm) < 10:
+                        # GLO12 starts a day after the AI runs, so the same profile never has the same lead in
+                        # both: compare the two pair sets unpaired, resampling floats jointly.
+                        sa = (pairs.system == a_) & (pairs.kind == kd) & ((pairs.lead >= 7) if lg != "all" else True)
+                        sb = (pairs.system == b_) & (pairs.kind == kd) & ((pairs.lead >= 7) if lg != "all" else True)
+                        if samp == "shifted":
+                            sa &= pairs.matched; sb &= pairs.matched
+                        sa, sb = sa.values, sb.values
+                        if sa.sum() < 10 or sb.sum() < 10:
+                            continue
+                        A = (band(Ao_all[sa]), band(Af[samp][sa]), pairs.platform_number.values[sa])
+                        Bq = (band(Ao_all[sb]), band(Af[samp][sb]), pairs.platform_number.values[sb])
+                        d0 = stats(A[0], A[1])[1] - stats(Bq[0], Bq[1])[1]
+                        uf = np.unique(np.r_[A[2], Bq[2]])
+                        pick_sl = lambda X, pick: stats(*[np.concatenate([v[X[2] == p] for p in pick]) for v in X[:2]])[1]
+                        bs = boot(lambda pick: pick_sl(A, pick) - pick_sl(Bq, pick), uf)
+                        p = 2 * min(np.nanmean(bs <= 0), np.nanmean(bs >= 0))
+                        res.append([a_, b_ + "*", int(sa.sum()), d0, np.nanpercentile(bs, 2.5), np.nanpercentile(bs, 97.5), p])
                         continue
                     ia, ib = mm["index_a"].values, mm["index_b"].values
                     bo = band(Ao_all[ia]); fa, fb = band(Af[samp][ia]), band(Af[samp][ib]); fl = mm.platform_number.values
