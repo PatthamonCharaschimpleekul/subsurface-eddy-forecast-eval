@@ -43,3 +43,11 @@ def to_depths(z, values, depths=DEPTHS):
     out = np.interp(depths, z, v)
     out[(depths < z[0]) | (depths > z[-1])] = np.nan
     return out
+
+
+def load_profiles(out):
+    """QC'd Argo profile table from S2, with the UTC calendar day of each profile."""
+    z = np.load(f"{out}/argo_profiles.npz", allow_pickle=True)
+    meta = pd.DataFrame.from_records(z["meta"])
+    meta["day"] = pd.to_datetime(meta.time).dt.tz_localize(None).dt.normalize()
+    return meta

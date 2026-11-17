@@ -56,3 +56,27 @@ Full run (157 runs x 4 systems, 4-8 parallel reads): roughly 15-25 h of download
   XiHe 0.48 [0.16, 0.68], GLONET 0.52 [0.31, 0.74], persistence 0.73. Paired differences WenHai-XiHe +0.27
   [+0.09, +0.56], WenHai-GLONET +0.24 [+0.03, +0.40], GLO12-XiHe +0.27 [+0.11, +0.55], GLO12-GLONET +0.23
   [+0.08, +0.37]. One season, four comparisons, no multiple-testing correction: a signal to test, not a result.
+
+## Check: is the weak core real or our measure? (scripts/poc/s7d_metric_checks.py)
+
+The first measure (per-pair ratio at the depth of the largest observed anomaly, then the median) is unbiased for
+noise alone (a synthetic perfect forecast plus 0.3-0.8 C noise scores 0.97-1.00), but it also penalises small
+vertical or horizontal offsets of the core. Two measures without that penalty disagree with it:
+
+| | per-pair (first) | band 100-400 m composite | band regression slope |
+|---|---|---|---|
+| GLO12 lead 0, anticyclones (n=18) | 0.74 | 0.89 | 0.92 |
+| GLO12 lead 0, cyclones (n=21) | 0.63 | 0.98 | 1.01 |
+| Persistence lead 1-9, anticyclones | 0.77 | 0.96 | 0.98 |
+| Lead 7-9 anticyclone slope: GLO12 / WenHai / XiHe / GLONET | 0.76 / 0.76 / 0.48 / 0.52 | 0.64 / 0.70 / 0.64 / 0.58 | 0.65 / 0.73 / 0.75 / 0.71 |
+
+Corrections to the earlier notes:
+- "The initial state is 25-35% too weak" does not hold: with the band and slope measures the GLO12 initial state
+  is within ~10% of Argo (small sample).
+- "Persistence is weak too" came from the measure, not from the field.
+- The two-group split (WenHai/GLO12 vs XiHe/GLONET) disappears with the slope measure (anticyclone differences
+  -0.10 to +0.02, all intervals cross zero); for cyclones WenHai is the lowest. Not robust.
+What survives: at lead 7-9 all forecasts score below persistence on the slope measure (about 0.65-0.75 vs 0.89 for
+anticyclones), i.e. the forecast eddy signal decays relative to a frozen initial state. Intervals still overlap.
+Decision for the full run: fix the primary measure in advance (band composite and slope), keep the per-pair
+measure as a secondary diagnostic of core depth/shape.

@@ -12,7 +12,7 @@ import glob, os, sys
 import numpy as np, pandas as pd, xarray as xr
 sys.path.insert(0, os.path.dirname(__file__))
 from common import DEPTHS
-from s5_extract import load_profiles
+from common import load_profiles
 
 MIN_CORE = 0.5  # degC
 

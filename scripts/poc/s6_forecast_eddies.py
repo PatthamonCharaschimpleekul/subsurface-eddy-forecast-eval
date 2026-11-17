@@ -1,23 +1,17 @@
-"""S6: detect eddies in each forecast's sea level (zos minus that system's mean zos over the POC maps), then
-match every in-eddy Argo pair to the nearest forecast eddy of the same polarity.
-Output: data/poc/s6_matches.csv  (system, start, lead, platform_number, cycle_number, matched, pos_err_km,
-amp_f, radius_f, n_eddies)
+"""S6 (v2): detect eddies in every saved forecast sea-level map (and in the GLO12 nowcast used for persistence).
+Sea level anomaly = zos minus that system's mean zos over all its maps in the period, block-averaged to 1/4 deg
+(the observed grid) before py-eddy-tracker. Output: data/poc2/s6_eddies.csv with one row per detected eddy:
+system, start, valid, sign (+1 anticyclone), lon, lat, radius_km, amp_m.
 
-  python scripts/poc/s6_forecast_eddies.py data/poc data/pilot/argo_2024_eddy_class_pet.csv
+  python scripts/poc/s6_forecast_eddies.py data/poc2
 """
-import glob, os, sys, datetime, logging
+import glob, os, sys, logging
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from py_eddy_tracker.dataset.grid import RegularGridDataset
+from s5_extract import unpack, Z_SCALE
 
 logging.getLogger("pet").setLevel(logging.ERROR)
-R_EARTH = 6371.0
-
-
-def km(lon1, lat1, lon2, lat2):
-    p1, p2 = np.deg2rad(lat1), np.deg2rad(lat2)
-    a = np.sin((p2 - p1) / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(np.deg2rad(lon2 - lon1) / 2) ** 2
-    return 2 * R_EARTH * np.arcsin(np.sqrt(a))
 
 
 def detect(sla, lat, lon, date):
@@ -42,40 +36,40 @@ def detect(sla, lat, lon, date):
     return out
 
 
-def main(out, obs_class):
-    obs = pd.read_csv(obs_class)
-    obs = obs[obs.kind_pet.isin(["anticyclone", "cyclone"])].set_index(["platform_number", "cycle_number"])
+def obs_mean_sla(obs_dir, days):
+    """Mean observed SLA (NOAA blended, 1993-2012 reference) over the given days."""
+    import xarray as xr
+    files = sorted({f"{obs_dir}/sla_{d.year}_{d.month:02d}.nc" for d in days})
+    sla = xr.concat([xr.open_dataset(f).sla for f in files], dim="time")
+    sla = sla.sel(time=~sla.indexes["time"].duplicated())
+    return sla.sel(time=sla.time.dt.floor("D").isin(np.array(days, dtype="datetime64[ns]"))).mean("time")
+
+
+def main(out, obs_dir="data/pilot"):
+    import xarray as xr
     rows = []
-    for system in ["glo12", "wenhai", "xihe", "glonet"]:
+    for system in ["glo12", "wenhai", "xihe", "glonet", "nowcast"]:
         files = sorted(glob.glob(f"{out}/fc/{system}_*.npz"))
+        if not files:
+            continue
         maps = [np.load(f) for f in files]
-        stack = np.concatenate([m["zos"][np.isin(m["zos_leads"], range(1, 10))] for m in maps])
-        mean = np.nanmean(stack, axis=0)  # shortcut: POC-period mean as reference; full run uses the 3-year mean
+        days = sorted({pd.Timestamp(t) for m in maps for t in m["times"]})
+        # Give the model sea level the observed reference: zos - model period mean + observed period-mean SLA.
+        # Otherwise eddies that persist through the period vanish from the model SLA but not from the observed SLA.
+        mean_model = np.nanmean(np.concatenate([unpack(m["zos"], Z_SCALE) for m in maps]), axis=0)
+        om = obs_mean_sla(obs_dir, days).interp(latitude=xr.DataArray(maps[0]["lat"], dims="latitude"),
+                                                longitude=xr.DataArray(maps[0]["lon"], dims="longitude")).values
+        mean = mean_model - np.where(np.isfinite(om), om, 0.0)
         for f, m in zip(files, maps):
-            start = pd.Timestamp(os.path.basename(f).split("_")[1][:8])
-            keys, leads = m["keys"], m["lead"]
-            for k in range(1, 10):
-                sel = [i for i in np.flatnonzero(leads == k) if tuple(keys[i]) in obs.index]
-                if not sel:
-                    continue
-                zi = int(np.flatnonzero(m["zos_leads"] == k)[0])
-                day = (start + pd.Timedelta(days=k)).to_pydatetime()
-                ed = detect(m["zos"][zi] - mean, m["lat"], m["lon"], day)
-                for i in sel:
-                    o = obs.loc[tuple(keys[i])]
-                    o = o.iloc[0] if isinstance(o, pd.DataFrame) else o
-                    sign = 1 if o.kind_pet == "anticyclone" else -1
-                    cand = [e for e in ed if e[0] == sign]
-                    d = np.array([km(o.lon_c_pet, o.lat_c_pet, e[1], e[2]) for e in cand]) if cand else np.array([])
-                    j = int(np.argmin(d)) if len(d) else None
-                    ok = j is not None and d[j] <= max(o.radius_pet, 50.0)
-                    rows.append(dict(system=system, start=start.date(), lead=k, platform_number=keys[i][0],
-                                     cycle_number=keys[i][1], matched=ok, pos_err_km=d[j] if ok else np.nan,
-                                     amp_f=cand[j][3] if ok else np.nan, radius_f=cand[j][4] if ok else np.nan,
-                                     n_eddies=len(ed)))
-        print(system, "done", flush=True)
-    pd.DataFrame(rows).to_csv(f"{out}/s6_matches.csv", index=False)
+            start = os.path.basename(f).split("_")[1][:8]
+            Z = unpack(m["zos"], Z_SCALE)
+            for k, valid in enumerate(pd.to_datetime(m["times"])):
+                for sign, lo, la, amp, r in detect(Z[k] - mean, m["lat"], m["lon"], valid.to_pydatetime()):
+                    rows.append(dict(system=system, start=start, valid=valid.date(), sign=sign, lon=lo, lat=la,
+                                     radius_km=r, amp_m=amp))
+        print(system, "done", len(files), "runs", flush=True)
+    pd.DataFrame(rows).to_csv(f"{out}/s6_eddies.csv", index=False)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:3])
