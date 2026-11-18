@@ -35,7 +35,7 @@ Update this table whenever a results doc is written. ⬜ not started · 🟡 in 
 | Paper | figures, draft (GRL or JGR: Oceans) | ⬜ | |
 
 **Current results (2024, temperature):** XiHe cyclones too weak (strength 0.74, -0.13 vs GLO12 and persistence);
-WenHai keeps anticyclones better than persistence at lead 7-9 days; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; no system makes eddies shallower; surface
+WenHai keeps anticyclones better than persistence at lead 7-9 days; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; no system makes eddies shallower; surface
 amplitude and RMSE do not predict subsurface eddy strength. Details: [RESULTS_2024](docs/RESULTS_2024.md).
 
 ## Setup
