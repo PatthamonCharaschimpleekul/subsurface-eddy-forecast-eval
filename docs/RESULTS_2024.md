@@ -186,3 +186,11 @@ XiHe cyclones -26%. New measure: heat per cm of eddy-mean SSH, (mean T'f/mean T'
 0.95-1.04 for all systems except XiHe anticyclones 1.13 [1.07, 1.19] (SSH 0.76 of observed, interior 0.86), which
 reconciles the detector-amplitude result (41-54%) with the unchanged dT'/deta' slope (slope with intercept measures
 co-variation only).
+
+## Denominator check and GLONET core (s7m_residual_core.py, 2026-11-18)
+R2 can drop because total error is smaller. Residual SD = SD(dT')*sqrt(1-R2), all eddies and leads, minus persistence
+(0.76 C): XiHe +0.06 [+0.01, +0.10], GLONET +0.08 [+0.02, +0.12] (XiHe anticyclones +0.09, GLONET cyclones +0.16;
+at 1-3 d +0.08 and +0.07); WenHai -0.05, LangYa -0.01, GLONET anticyclones -0.05 (CI includes 0). So real decoupling
+(extra subsurface error the surface does not show) only in XiHe and GLONET; WenHai/LangYa R2 drops = smaller errors.
+GLONET cyclones by distance from observed centre: core (r/R<0.5) T 0.80 vs eta 0.89, rim T 0.97 vs eta 0.86 -> it
+flattens the cold core, not the sea level; explains through-origin 0.79 and low slope vs eddy-mean ratio ~0.96.

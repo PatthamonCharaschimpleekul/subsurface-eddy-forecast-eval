@@ -70,8 +70,8 @@ s += [P("Subsurface Structure of Mesoscale Eddies in AI and Physics-Based Ocean 
 s += [P("Key Points", h1),
       B("Argo composites of 1,841 in-eddy profiles show that forecasts keep 85-92% of the subsurface eddy anomaly; "
         "XiHe cyclones lose a quarter of their heat content"),
-      B("AI forecasts keep the observed heat per centimetre of sea level, but their subsurface errors are less tied to "
-        "their surface errors than in GLO12"),
+      B("AI forecasts keep the observed heat per centimetre of sea level, but XiHe and GLONET carry subsurface errors "
+        "unrelated to their surface errors, which GLO12 does not"),
       B("Surface eddy scores and profile RMSE therefore do not indicate how well AI forecasts reproduce eddies below the surface")]
 
 s += [P("Abstract", h1), P(
@@ -89,8 +89,9 @@ s += [P("Abstract", h1), P(
     "anomalies (about 270-290 kJ/cm2) by 10-19%, and XiHe cyclones by 26%. All systems keep the observed amount of "
     "subsurface heat per centimetre of sea level within about 10%, except GLONET cyclones (24% less). However, in GLO12 "
     "the surface error explains as much of the subsurface error as in persistence (R2 about 0.5), whereas in the AI "
-    "systems it explains 0.05-0.28 less, most for XiHe and GLONET: AI subsurface errors are partly decoupled from "
-    "their surface errors. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
+    "systems it explains 0.05-0.28 less. For XiHe and GLONET this is real decoupling: they carry 0.06-0.08 °C more "
+    "subsurface error unrelated to the surface than persistence, already at 1-3 day leads; for WenHai and LangYa it "
+    "only reflects smaller total errors. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
     "lowest RMSEs, has the weakest cyclones. Surface eddy scores and bulk metrics are therefore not a reliable guide to "
     "the subsurface skill of AI forecasts.")]
 
@@ -319,16 +320,35 @@ s += [P("3.6 Coupling between sea level and subsurface heat", h2), P(
       "(1.13 [1.07, 1.19]): their sea level anomaly is weakened (0.76) more than their interior (0.86). This is the "
       "same decoupling seen with the detector amplitude in Section 3.4, smaller in size because eta' is less sensitive "
       "to smoothing. XiHe cyclones are weak at both levels (0.72 and 0.74), so their weakness comes from weak surface "
-      "eddies carried consistently down. GLONET cyclones keep the surface signal (0.88) but put less heat under it."),
+      "eddies carried consistently down."),
+    P("GLONET cyclones need care, because the three subsurface measures differ: the eddy-mean ratio of T' is 0.84, the "
+      "regression through the origin of Table 2 is 0.79, and the slope dT'/deta' is 24% low, while the heat per "
+      "centimetre (0.96) looks normal. The measures weight the eddy differently. The mean ratio weights all profiles "
+      "equally; the regression through the origin weights profiles by their observed anomaly, i.e. towards the core; "
+      "and the slope with intercept measures the change from rim to core. Splitting the profiles by distance from the "
+      "observed centre shows where GLONET loses heat: in the core (r/R &lt; 0.5) its anomaly is 0.80 of observed while "
+      "its sea level anomaly is 0.89, whereas at the rim (0.5-1) the anomaly is 0.97 against 0.86. GLONET thus flattens "
+      "the cold core of cyclones without flattening their sea level, which lowers the core-weighted measures and the "
+      "spread of T' (standard deviation 0.81 of observed, against 0.99 for eta') but leaves the eddy-mean ratio close "
+      "to 1. This is consistent with its coarser grid (1/4° and six levels in 90-460 m), which we have not tested "
+      "directly. The other systems show no such core-rim contrast."),
     P("The errors behave differently (Figure 7b, Table 4). In persistence, whose errors come only from the eddy having "
       "moved or changed since the initial day, the surface error explains 47-59% of the subsurface error variance. "
       "GLO12 is the same (difference from persistence -0.01 [-0.08, +0.05]). In every AI system the share is lower: "
       "by 0.05-0.06 for WenHai and LangYa, 0.11 for XiHe and 0.20 for GLONET over all eddies, and by up to 0.22-0.28 for "
       "XiHe and GLONET in single eddy types. The XiHe, GLONET and WenHai-anticyclone reductions hold with floats, "
       "eddy-weeks and weeks as resampling units and keep their sign when any month is left out; the LangYa reduction "
-      "(-0.05 to -0.07) is borderline, and GLO12 never differs from persistence. A larger part of the AI subsurface error "
-      "is therefore unrelated to the surface error, so a correct surface eddy in an AI forecast is weaker evidence of a "
-      "correct interior than it is in the physics-based forecast."),
+      "(-0.05 to -0.07) is borderline, and GLO12 never differs from persistence."),
+    P("A lower R2 can also arise from a smaller total subsurface error, because R2 = 1 - Var(residual)/Var(dT'). We "
+      "therefore also compare the residual standard deviation, SD(dT') x (1 - R2)<super>1/2</super>, the part of the "
+      "subsurface error not related to the surface error. Over all eddies and leads it is 0.76 °C in persistence. XiHe "
+      "and GLONET carry more of it: +0.06 [+0.01, +0.10] and +0.08 [+0.02, +0.12] °C, with +0.09 °C for XiHe "
+      "anticyclones and +0.16 °C for GLONET cyclones, and the excess is already present at 1-3 days (+0.08 and +0.07 °C; "
+      "XiHe's total error is then also larger). For WenHai (-0.05 °C), LangYa (-0.01 °C) and GLONET anticyclones (-0.05 °C, "
+      "interval including zero) the lower R2 comes from smaller total errors instead. Real decoupling, in the sense of "
+      "extra subsurface error that the surface does not show, is therefore found in XiHe and GLONET and not in WenHai "
+      "or LangYa. For those two systems a correct surface eddy is weaker evidence of a correct interior than it is in "
+      "the physics-based forecast."),
     table([["R2 minus persistence", "Anticyclones", "Cyclones", "All eddies"],
            ["GLO12*", "+0.01 [-0.12, +0.09]", "-0.05 [-0.16, +0.03]", "-0.01 [-0.08, +0.05]"],
            ["WenHai", "<b>-0.12 [-0.18, -0.06]</b>", "-0.05 [-0.15, +0.02]", "-0.06 [-0.13, -0.01]"],
@@ -359,10 +379,11 @@ s += [fig("fig6_example_cyclone.png", 165, "<b>Figure 6.</b> Example: zonal temp
 s += [P("4 Discussion", h1), P(
     "The main result is that forecast skill below the surface is not predicted by the metrics in current use, and "
     "that this is a property of the AI systems rather than of forecasting in general. The AI systems have learned the "
-    "mean relation between sea level and subsurface heat (Figure 7a), but their errors at the two levels are less "
-    "tied together than in GLO12 (Table 4). In a physics-based model, hydrostatic and geostrophic balance bind sea "
+    "mean relation between sea level and subsurface heat (Figure 7a), but XiHe and GLONET carry subsurface errors "
+    "that are not tied to their surface errors, which GLO12 does not (Table 4 and the residual analysis). In a physics-based model, hydrostatic and geostrophic balance bind sea "
     "level to the density of the water column, so an error in the interior usually shows up at the surface; GLO12's "
-    "errors are as coherent as those of persistence. An AI model has no such constraint: it can predict surface and "
+    "errors are as coherent as those of persistence. An AI model has no such constraint, although WenHai and LangYa "
+    "show that it can still be learned to a large degree: it can predict surface and "
     "interior fields that are each plausible but not mutually consistent at a given place and time. A system can "
     "then lose half of an eddy's surface amplitude and keep its interior (XiHe anticyclones), or keep the "
     "surface and lose the interior (GLONET cyclones). This suggests that physical consistency terms, for example "
@@ -395,9 +416,9 @@ s += [P("5 Conclusions", h1), P(
     "In the Kuroshio Extension in 2024, AI and physics-based forecasts keep 85-92% of the observed subsurface eddy "
     "temperature anomaly over 1-9 days (XiHe and GLONET cyclones 74-81%), and none makes eddies shallower. XiHe reproduces cyclones about 13% weaker than "
     "GLO12 and persistence, and WenHai is the only system that clearly beats persistence for anticyclones at 7-9 "
-    "days. The AI systems keep the mean relation between sea level and subsurface heat, but their subsurface errors "
-    "are less tied to their surface errors than in the physics-based GLO12, so surface eddy amplitude and profile RMSE "
-    "do not indicate which AI forecast gets the eddy interior right. Argo "
+    "days. The AI systems keep the mean relation between sea level and subsurface heat, but XiHe and GLONET carry "
+    "0.06-0.08 °C of subsurface error unrelated to their surface errors, which the physics-based GLO12 does not, so "
+    "surface eddy amplitude and profile RMSE do not indicate which AI forecast gets the eddy interior right. Argo "
     "composites in eddy coordinates provide a practical test for this, which new AI forecast systems can be checked "
     "against.")]
 
