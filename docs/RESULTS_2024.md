@@ -56,8 +56,8 @@ The float bootstrap is the widest of the three (floats stay inside one eddy for 
 | XiHe - GLO12, cyclone, all, point (-0.13, unpaired) | p<0.01 | p<0.01 | p<0.01 | - | **robust** |
 | XiHe - persistence, cyclone, all, shifted (-0.17) | 0.01 | <0.01 | <0.01 | -0.24 to -0.14 | **robust** |
 | WenHai - persistence, anticyclone, 7-9, point (+0.11) | <0.01 | 0.01 | <0.01 | +0.08 to +0.13 | **robust** |
-| WenHai - persistence, anticyclone, 7-9, shifted (+0.09) | 0.03 | 0.04 | 0.01 | +0.06 to +0.11 | **robust** |
-| GLONET - persistence, cyclone, all, point (-0.08) | 0.03 | <0.01 | <0.01 | -0.10 to -0.07 | robust, small |
+| WenHai - persistence, anticyclone, 7-9, shifted (+0.09) | 0.04 | 0.08 | 0.04 | +0.06 to +0.11 | borderline after adding LangYa (more tests, stricter Holm) |
+| GLONET - persistence, cyclone, all, point (-0.08) | 0.05 | <0.01 | 0.01 | -0.10 to -0.07 | borderline, small |
 | GLONET - GLO12, cyclone, all (-0.08, unpaired) | 1.00 | <0.01 | <0.01 | - | not robust (float) |
 | WenHai - persistence, cyclone, all, point (-0.03) | <0.01 | 0.08 | 0.05 | - | not robust; too small anyway |
 
@@ -76,7 +76,7 @@ Changed or not yet done:
 | Core-depth error | done (s7g, section A below) | composite centroid; argmax core too noisy to use |
 | Depth 0-500 m | scored 100-450 m | lite download; anticyclone core at 220 m, cyclone at 350 m are inside |
 | Surface vs subsurface error for the same eddies (figure 3, by-product) | done (s7g, section B below) | |
-| LangYa (2024) | not included | it covers 2024; adds one more AI system at extra download |
+| LangYa (2024) | included (52 runs, ~4 GB, leads 1-7) | see LangYa section |
 | GLO36V1 | not included | 2023 only; needs 2023 |
 | META3 cross-check of eddy counts | not done | optional |
 | Reproduce OceanBench Class-4 RMSE (step 6 check) | regional RMSE done (s7g, section C) | not the same region/depth as OceanBench, so only the pattern is compared |
@@ -107,3 +107,32 @@ and shared with the initial state, so **no system makes eddies shallower**; expe
 (1.04-1.26 C) than GLO12 (1.21-1.40) and persistence (1.01-1.36); bias +0.02 to +0.12 C. This matches the published
 pattern (AI beats GLO12 on RMSE). Yet XiHe, with one of the lowest RMSEs at 7-9 days, has the weakest cyclones:
 **lower RMSE does not mean better eddy structure**, which is why eddy-specific verification is needed.
+
+## LangYa (added 2026-11-18; 52 runs, 7 lead days, so lead group 7-9 = lead 7 only)
+Matched 89% of eddies, centre error 24 km. Strength (all leads, slope): anticyclone 0.88 point / 0.89 shifted,
+cyclone 0.88 / 0.88, the same as GLO12 (0.88/0.91, 0.87/0.90). No LangYa difference vs GLO12 or persistence survives
+all three bootstrap units. CRPS close to persistence. Core depth like the others. LangYa joins the "no systematic
+difference" group. Adding it raises the number of tests, so Holm is stricter: the WenHai shifted result and the GLONET
+cyclone result became borderline (table above); the XiHe cyclone result and the WenHai point result are unchanged.
+
+## Win rate (s7i_win_rate.py): how often is a forecast closer to Argo than persistence?
+Error = temperature RMSE over 100-450 m at the profile (point sampling). Paired on the same profile, run and valid day.
+50% = no better than holding the initial state. Selected (95% CI by float; full table docs/full2024/s7i_win_rate.txt):
+
+| | anticyclone all | anticyclone 7-9 | cyclone all | cyclone 7-9 | outside all |
+|---|---|---|---|---|---|
+| GLO12 | 51% | 53% | 56% | **62%** | 48% |
+| WenHai | **55%** | **56%** | 54% | **60%** | 51% |
+| XiHe | 48% | 51% | 46% (37% at 1-3) | 55% | **53%** |
+| GLONET | **41%** | 48% | **43%** | 50% | **42%** |
+| LangYa | 49% | 49% | 52% | 59% (n=147) | 50% |
+Bold = CI excludes 50% (GLONET bold = worse than persistence).
+
+Which forecast is closest when all six are available (AI lead 2-7; no-skill share 16.7% each): no system is closest
+much more often than chance. GLO12 and persistence ~19-21% in eddies; XiHe 23% outside eddies; **WenHai only 11-12%
+everywhere**, although it beats persistence most consistently. WenHai is rarely the single best but seldom far off
+(smooth, middle-of-the-pack fields); XiHe is more often either best or worst.
+
+What this means for "which forecast is more likely right on the day": on average, inside eddies WenHai (and at 7-9
+days GLO12) beat persistence in 55-62% of cases; GLONET loses to persistence in ~58% of cases; nothing wins by much in
+the first days. Per case the advantage is small (a 55% win rate is close to a coin toss).

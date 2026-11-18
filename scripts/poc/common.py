@@ -9,7 +9,7 @@ DEPTHS = np.arange(10.0, 501.0, 10.0)        # common analysis depths (m)
 ZMAX_READ = 560.0                              # read forecast levels down to here
 POC_STARTS = pd.date_range("2024-01-03", "2024-03-27", freq="7D")  # 13 weekly runs
 LEADS = range(1, 10)                           # scored lead days; lead 0 = nowcast, never scored
-SYSTEMS = ["glo12", "wenhai", "xihe", "glonet"]
+SYSTEMS = ["glo12", "wenhai", "xihe", "glonet", "langya"]  # LangYa: 2024 only, 7 lead days
 B = "https://s3.waw3-1.cloudferro.com/oceanbench-bucket"
 
 
@@ -21,7 +21,7 @@ def open_forecast(system, start, variables=("thetao", "zos")):
         m = fsspec.get_mapper(url)
         ds = xr.merge([xr.open_zarr(m, group=v, consolidated=True)[[v]] for v in variables])
     else:
-        path = {"wenhai": "wenhai/v2", "xihe": "xihe", "glonet": "glonet"}[system]
+        path = {"wenhai": "wenhai/v2", "xihe": "xihe", "glonet": "glonet", "langya": "langya"}[system]
         ds = xr.open_zarr(fsspec.get_mapper(f"{B}/public/ml-forecast-outputs/{path}/{d}.zarr"), consolidated=True)[list(variables)]
     ds = ds.isel(time=slice(0, 10))
     t0 = pd.Timestamp(ds.time.values[0]).normalize()

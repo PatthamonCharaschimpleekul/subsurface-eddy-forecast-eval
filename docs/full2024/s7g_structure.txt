@@ -4,97 +4,113 @@
    wenhai      n= 937  Argo core 220 m, error  +20 [ -50,  +50]   Argo centroid 273 m, error  -0.2 [ -2.9,  +3.9]
    xihe        n= 937  Argo core 220 m, error  +20 [ -10,  +90]   Argo centroid 273 m, error  +1.5 [ -2.0,  +6.7]
    glonet      n= 929  Argo core 220 m, error  +50 [-130, +230]   Argo centroid 273 m, error  -0.2 [ -3.6,  +4.3]
-   persistence n= 937  Argo core 220 m, error  +20 [ -50,  +50]   Argo centroid 273 m, error  -0.4 [ -3.1,  +3.2]
+   langya      n= 739  Argo core 220 m, error  +20 [ -50,  +40]   Argo centroid 272 m, error  -0.8 [ -3.4,  +2.9]
+   persistence n= 937  Argo core 220 m, error  +20 [ -50,  +50]   Argo centroid 273 m, error  -0.4 [ -2.8,  +3.3]
 -- anticyclone, lead all, shifted
-   glo12       n= 766  Argo core 220 m, error  +20 [ -40, +100]   Argo centroid 273 m, error  +0.5 [ -2.6,  +6.1]
-   wenhai      n= 764  Argo core 220 m, error  +20 [ -30, +140]   Argo centroid 272 m, error  +1.5 [ -1.6,  +7.3]
-   xihe        n= 538  Argo core 240 m, error  +10 [ -10,  +90]   Argo centroid 271 m, error  +2.5 [ -0.7,  +7.9]
-   glonet      n= 670  Argo core 220 m, error  +50 [-120, +250]   Argo centroid 271 m, error  +2.2 [ -1.2,  +7.2]
-   persistence n= 801  Argo core 240 m, error   +0 [ -50, +140]   Argo centroid 274 m, error  +0.1 [ -2.5,  +4.9]
+   glo12       n= 766  Argo core 220 m, error  +20 [ -40, +100]   Argo centroid 273 m, error  +0.5 [ -2.6,  +6.0]
+   wenhai      n= 764  Argo core 220 m, error  +20 [ -30, +110]   Argo centroid 272 m, error  +1.5 [ -1.5,  +7.3]
+   xihe        n= 538  Argo core 240 m, error  +10 [ -20,  +90]   Argo centroid 271 m, error  +2.5 [ -0.6,  +7.9]
+   glonet      n= 670  Argo core 220 m, error  +50 [-120, +250]   Argo centroid 271 m, error  +2.2 [ -1.2,  +7.3]
+   langya      n= 620  Argo core 220 m, error  +20 [ -30,  +90]   Argo centroid 272 m, error  +0.8 [ -1.5,  +4.8]
+   persistence n= 801  Argo core 240 m, error   +0 [ -50, +140]   Argo centroid 274 m, error  +0.1 [ -2.7,  +4.1]
 -- anticyclone, lead 1-3, point
-   glo12       n= 303  Argo core 220 m, error  +20 [ -80, +160]   Argo centroid 276 m, error  +0.4 [ -3.5,  +6.9]
-   wenhai      n= 303  Argo core 240 m, error   +0 [ -90,  +70]   Argo centroid 276 m, error  -0.8 [ -3.7,  +3.0]
-   xihe        n= 303  Argo core 240 m, error  +30 [ -90,  +70]   Argo centroid 276 m, error  -0.8 [ -4.3,  +3.9]
-   glonet      n= 301  Argo core 240 m, error  +30 [-130, +250]   Argo centroid 276 m, error  -0.9 [ -3.8,  +3.3]
-   persistence n= 303  Argo core 240 m, error   +0 [-100,  +50]   Argo centroid 276 m, error  -1.2 [ -3.6,  +2.3]
+   glo12       n= 303  Argo core 220 m, error  +20 [ -70, +160]   Argo centroid 276 m, error  +0.4 [ -3.5,  +6.9]
+   wenhai      n= 303  Argo core 240 m, error   +0 [ -90,  +70]   Argo centroid 276 m, error  -0.8 [ -3.6,  +3.7]
+   xihe        n= 303  Argo core 240 m, error  +30 [ -90,  +70]   Argo centroid 276 m, error  -0.8 [ -4.4,  +4.2]
+   glonet      n= 301  Argo core 240 m, error  +30 [-130, +250]   Argo centroid 276 m, error  -0.9 [ -3.9,  +3.5]
+   langya      n= 303  Argo core 240 m, error   +0 [-100,  +50]   Argo centroid 276 m, error  -1.9 [ -4.7,  +1.9]
+   persistence n= 303  Argo core 240 m, error   +0 [ -90,  +50]   Argo centroid 276 m, error  -1.2 [ -3.7,  +2.0]
 -- anticyclone, lead 1-3, shifted
-   glo12       n= 252  Argo core 270 m, error  -30 [ -80, +100]   Argo centroid 275 m, error  -0.6 [ -3.9,  +4.4]
-   wenhai      n= 262  Argo core 230 m, error  +10 [ -50, +160]   Argo centroid 275 m, error  +1.1 [ -2.7,  +7.1]
-   xihe        n= 161  Argo core 200 m, error  +40 [ -60, +100]   Argo centroid 272 m, error  +1.3 [ -2.7,  +8.0]
-   glonet      n= 242  Argo core 220 m, error +230 [-130, +250]   Argo centroid 274 m, error  +0.1 [ -3.1,  +5.1]
-   persistence n= 265  Argo core 220 m, error  +20 [ -90, +110]   Argo centroid 276 m, error  -0.7 [ -3.4,  +3.5]
+   glo12       n= 252  Argo core 270 m, error  -30 [ -80,  +90]   Argo centroid 275 m, error  -0.6 [ -3.9,  +4.6]
+   wenhai      n= 262  Argo core 230 m, error  +10 [ -50, +160]   Argo centroid 275 m, error  +1.1 [ -2.5,  +7.2]
+   xihe        n= 161  Argo core 200 m, error  +40 [ -50, +100]   Argo centroid 272 m, error  +1.3 [ -2.5,  +8.0]
+   glonet      n= 242  Argo core 220 m, error +230 [-130, +250]   Argo centroid 274 m, error  +0.1 [ -2.8,  +4.4]
+   langya      n= 257  Argo core 220 m, error  +20 [ -60, +100]   Argo centroid 274 m, error  -0.4 [ -3.2,  +4.8]
+   persistence n= 265  Argo core 220 m, error  +20 [ -90, +160]   Argo centroid 276 m, error  -0.7 [ -3.5,  +3.8]
 -- anticyclone, lead 4-6, point
-   glo12       n= 340  Argo core 220 m, error  +10 [ -60,  +40]   Argo centroid 269 m, error  +0.4 [ -3.4,  +5.6]
-   wenhai      n= 337  Argo core 220 m, error  +20 [ -30,  +60]   Argo centroid 269 m, error  +1.4 [ -2.0,  +5.9]
-   xihe        n= 337  Argo core 220 m, error  +20 [ -50,  +70]   Argo centroid 269 m, error  +2.6 [ -1.4,  +7.6]
-   glonet      n= 333  Argo core 220 m, error -100 [-140, +180]   Argo centroid 270 m, error  +1.1 [ -3.1,  +6.2]
-   persistence n= 337  Argo core 220 m, error  -20 [ -60,  +50]   Argo centroid 269 m, error  -0.1 [ -3.1,  +3.2]
+   glo12       n= 340  Argo core 220 m, error  +10 [ -60,  +40]   Argo centroid 269 m, error  +0.4 [ -3.5,  +5.3]
+   wenhai      n= 337  Argo core 220 m, error  +20 [ -40,  +60]   Argo centroid 269 m, error  +1.4 [ -1.9,  +5.8]
+   xihe        n= 337  Argo core 220 m, error  +20 [ -50,  +70]   Argo centroid 269 m, error  +2.6 [ -1.2,  +7.4]
+   glonet      n= 333  Argo core 220 m, error -100 [-140, +170]   Argo centroid 270 m, error  +1.1 [ -2.8,  +6.5]
+   langya      n= 336  Argo core 220 m, error  +20 [ -50,  +50]   Argo centroid 269 m, error  +0.1 [ -2.9,  +4.6]
+   persistence n= 337  Argo core 220 m, error  -20 [ -60,  +50]   Argo centroid 269 m, error  -0.1 [ -2.9,  +3.2]
 -- anticyclone, lead 4-6, shifted
-   glo12       n= 265  Argo core 220 m, error  +10 [ -30, +130]   Argo centroid 268 m, error  +3.1 [ -1.9, +12.3]
-   wenhai      n= 274  Argo core 220 m, error   +0 [ -20, +100]   Argo centroid 268 m, error  +2.6 [ -1.0,  +9.2]
-   xihe        n= 196  Argo core 220 m, error  +20 [ -40,  +60]   Argo centroid 269 m, error  +3.1 [ -1.2, +10.4]
-   glonet      n= 239  Argo core 200 m, error  -70 [-120, +230]   Argo centroid 268 m, error  +3.7 [ -0.9,  +9.6]
-   persistence n= 285  Argo core 220 m, error   +0 [ -50,  +40]   Argo centroid 270 m, error  -0.4 [ -3.4,  +3.6]
+   glo12       n= 265  Argo core 220 m, error  +10 [ -20, +130]   Argo centroid 268 m, error  +3.1 [ -1.8, +11.6]
+   wenhai      n= 274  Argo core 220 m, error   +0 [ -20, +100]   Argo centroid 268 m, error  +2.6 [ -0.8,  +9.5]
+   xihe        n= 196  Argo core 220 m, error  +20 [ -40,  +80]   Argo centroid 269 m, error  +3.1 [ -1.6, +10.0]
+   glonet      n= 239  Argo core 200 m, error  -70 [-120, +210]   Argo centroid 268 m, error  +3.7 [ -0.6,  +9.6]
+   langya      n= 280  Argo core 220 m, error  +20 [ -40,  +50]   Argo centroid 270 m, error  +0.6 [ -1.5,  +3.6]
+   persistence n= 285  Argo core 220 m, error   +0 [ -60,  +40]   Argo centroid 270 m, error  -0.4 [ -3.4,  +3.5]
 -- anticyclone, lead 7-9, point
-   glo12       n= 308  Argo core 240 m, error  +30 [ -60, +160]   Argo centroid 276 m, error  +1.4 [ -3.0,  +7.6]
-   wenhai      n= 297  Argo core 240 m, error   +0 [ -80,  +70]   Argo centroid 274 m, error  -1.6 [ -5.1,  +3.9]
-   xihe        n= 297  Argo core 240 m, error  +50 [ -40, +170]   Argo centroid 274 m, error  +2.8 [ -1.4,  +9.5]
-   glonet      n= 295  Argo core 240 m, error  +50 [-160, +120]   Argo centroid 275 m, error  -1.1 [ -5.9,  +6.1]
-   persistence n= 297  Argo core 240 m, error  +10 [ -70, +170]   Argo centroid 274 m, error  +0.4 [ -4.7,  +9.1]
+   glo12       n= 308  Argo core 240 m, error  +30 [ -60, +160]   Argo centroid 276 m, error  +1.4 [ -2.8,  +8.3]
+   wenhai      n= 297  Argo core 240 m, error   +0 [ -80,  +60]   Argo centroid 274 m, error  -1.6 [ -4.9,  +3.9]
+   xihe        n= 297  Argo core 240 m, error  +50 [ -50, +170]   Argo centroid 274 m, error  +2.8 [ -1.4, +10.5]
+   glonet      n= 295  Argo core 240 m, error  +50 [-150, +120]   Argo centroid 275 m, error  -1.1 [ -5.7,  +6.7]
+   langya      n= 100  Argo core 240 m, error   +0 [-120, +190]   Argo centroid 273 m, error  -0.5 [ -9.2,  +9.9]
+   persistence n= 297  Argo core 240 m, error  +10 [ -60, +160]   Argo centroid 274 m, error  +0.4 [ -4.7,  +8.4]
 -- anticyclone, lead 7-9, shifted
-   glo12       n= 249  Argo core 230 m, error  -10 [ -90,  +60]   Argo centroid 275 m, error  -1.3 [ -4.8,  +4.6]
-   wenhai      n= 228  Argo core 240 m, error  +30 [ -60, +120]   Argo centroid 274 m, error  +0.3 [ -2.6,  +6.9]
-   xihe        n= 181  Argo core 240 m, error  +40 [ -50, +140]   Argo centroid 274 m, error  +2.9 [ -1.0,  +9.1]
-   glonet      n= 189  Argo core 230 m, error  +60 [-120, +170]   Argo centroid 270 m, error  +3.1 [ -1.4, +11.0]
-   persistence n= 251  Argo core 240 m, error  +50 [ -50, +180]   Argo centroid 275 m, error  +1.7 [ -2.4,  +8.7]
+   glo12       n= 249  Argo core 230 m, error  -10 [ -80,  +80]   Argo centroid 275 m, error  -1.3 [ -4.8,  +4.2]
+   wenhai      n= 228  Argo core 240 m, error  +30 [ -60, +110]   Argo centroid 274 m, error  +0.3 [ -2.8,  +6.5]
+   xihe        n= 181  Argo core 240 m, error  +40 [ -50, +130]   Argo centroid 274 m, error  +2.9 [ -1.3,  +9.1]
+   glonet      n= 189  Argo core 230 m, error  +60 [-120, +170]   Argo centroid 270 m, error  +3.1 [ -1.3, +10.1]
+   langya      n=  83  Argo core 240 m, error  +60 [ -60, +280]   Argo centroid 273 m, error  +6.0 [ -1.7, +18.5]
+   persistence n= 251  Argo core 240 m, error  +50 [ -50, +180]   Argo centroid 275 m, error  +1.7 [ -2.3,  +8.9]
 -- cyclone, lead all, point
-   glo12       n=1339  Argo core 350 m, error   +0 [ -30, +260]   Argo centroid 284 m, error  +5.6 [ +3.4, +12.5]
-   wenhai      n=1336  Argo core 350 m, error   +0 [ -10, +270]   Argo centroid 284 m, error  +5.4 [ +3.6, +10.9]
-   xihe        n=1336  Argo core 350 m, error  +50 [ -10, +260]   Argo centroid 284 m, error  +6.7 [ +4.4, +13.9]
-   glonet      n=1324  Argo core 350 m, error   +0 [ -50, +210]   Argo centroid 284 m, error  +6.7 [ +4.3,  +9.2]
-   persistence n=1336  Argo core 350 m, error   +0 [ -40, +260]   Argo centroid 284 m, error  +3.4 [ +2.0,  +7.7]
+   glo12       n=1339  Argo core 350 m, error   +0 [ -20, +260]   Argo centroid 284 m, error  +5.6 [ +3.4, +12.0]
+   wenhai      n=1336  Argo core 350 m, error   +0 [ -10, +270]   Argo centroid 284 m, error  +5.4 [ +3.5, +10.5]
+   xihe        n=1336  Argo core 350 m, error  +50 [ -10, +230]   Argo centroid 284 m, error  +6.7 [ +4.3, +14.1]
+   glonet      n=1324  Argo core 350 m, error   +0 [ -60, +180]   Argo centroid 284 m, error  +6.7 [ +4.5,  +9.2]
+   langya      n=1044  Argo core 350 m, error   +0 [ -30, +230]   Argo centroid 284 m, error  +4.2 [ +2.6,  +8.7]
+   persistence n=1336  Argo core 350 m, error   +0 [ -40, +230]   Argo centroid 284 m, error  +3.4 [ +1.9,  +7.2]
 -- cyclone, lead all, shifted
-   glo12       n=1215  Argo core 350 m, error   +0 [ -30, +171]   Argo centroid 285 m, error  +3.2 [ +1.4,  +8.2]
-   wenhai      n=1212  Argo core 350 m, error   +0 [ -10,  +80]   Argo centroid 285 m, error  +3.6 [ +2.1,  +8.0]
-   xihe        n= 927  Argo core 350 m, error  +50 [ -10, +152]   Argo centroid 285 m, error  +6.3 [ +4.1, +12.9]
-   glonet      n=1100  Argo core 360 m, error  -10 [ -60,  +10]   Argo centroid 286 m, error  +5.5 [ +3.8,  +8.4]
-   persistence n=1226  Argo core 350 m, error   +0 [ -40, +180]   Argo centroid 285 m, error  +1.7 [ +0.2,  +5.8]
+   glo12       n=1215  Argo core 350 m, error   +0 [ -20, +170]   Argo centroid 285 m, error  +3.2 [ +1.3,  +8.1]
+   wenhai      n=1212  Argo core 350 m, error   +0 [ -10, +200]   Argo centroid 285 m, error  +3.6 [ +2.1,  +7.7]
+   xihe        n= 927  Argo core 350 m, error  +50 [ -10, +220]   Argo centroid 285 m, error  +6.3 [ +3.9, +13.1]
+   glonet      n=1100  Argo core 360 m, error  -10 [ -60,  +10]   Argo centroid 286 m, error  +5.5 [ +3.8,  +8.6]
+   langya      n= 965  Argo core 350 m, error   +0 [ -10,  +80]   Argo centroid 285 m, error  +3.8 [ +2.1,  +8.7]
+   persistence n=1226  Argo core 350 m, error   +0 [ -40, +200]   Argo centroid 285 m, error  +1.7 [ +0.1,  +5.7]
 -- cyclone, lead 1-3, point
-   glo12       n= 435  Argo core 360 m, error  -10 [ -40, +240]   Argo centroid 285 m, error  +5.5 [ +3.1, +12.4]
-   wenhai      n= 425  Argo core 350 m, error   +0 [ -30, +270]   Argo centroid 284 m, error  +4.4 [ +2.5,  +9.4]
-   xihe        n= 425  Argo core 350 m, error  +10 [ -10, +270]   Argo centroid 284 m, error  +7.0 [ +4.6, +14.2]
-   glonet      n= 421  Argo core 350 m, error   +0 [ -50, +240]   Argo centroid 284 m, error  +6.1 [ +2.7,  +8.6]
-   persistence n= 425  Argo core 350 m, error   +0 [ -40, +250]   Argo centroid 284 m, error  +3.3 [ +1.5,  +8.2]
+   glo12       n= 435  Argo core 360 m, error  -10 [ -40, +210]   Argo centroid 285 m, error  +5.5 [ +3.0, +12.7]
+   wenhai      n= 425  Argo core 350 m, error   +0 [ -30, +270]   Argo centroid 284 m, error  +4.4 [ +2.6,  +9.5]
+   xihe        n= 425  Argo core 350 m, error  +10 [ -10, +260]   Argo centroid 284 m, error  +7.0 [ +4.7, +14.0]
+   glonet      n= 421  Argo core 350 m, error   +0 [ -50, +240]   Argo centroid 284 m, error  +6.1 [ +3.0,  +8.7]
+   langya      n= 425  Argo core 350 m, error   +0 [ -40, +260]   Argo centroid 284 m, error  +4.7 [ +3.1,  +9.4]
+   persistence n= 425  Argo core 350 m, error   +0 [ -40, +260]   Argo centroid 284 m, error  +3.3 [ +1.6,  +7.9]
 -- cyclone, lead 1-3, shifted
-   glo12       n= 401  Argo core 360 m, error  -10 [ -30, +260]   Argo centroid 285 m, error  +3.5 [ +1.3,  +9.4]
-   wenhai      n= 394  Argo core 350 m, error   +0 [ -20, +250]   Argo centroid 284 m, error  +4.2 [ +2.5,  +9.2]
-   xihe        n= 318  Argo core 350 m, error  +50 [  +0, +260]   Argo centroid 286 m, error  +6.7 [ +4.1, +15.3]
-   glonet      n= 375  Argo core 350 m, error   +0 [ -60,  +60]   Argo centroid 285 m, error  +5.6 [ +3.0,  +8.7]
-   persistence n= 397  Argo core 350 m, error   +0 [ -20, +280]   Argo centroid 285 m, error  +2.7 [ +0.9,  +7.5]
+   glo12       n= 401  Argo core 360 m, error  -10 [ -30, +221]   Argo centroid 285 m, error  +3.5 [ +1.4,  +9.8]
+   wenhai      n= 394  Argo core 350 m, error   +0 [ -10, +260]   Argo centroid 284 m, error  +4.2 [ +2.5,  +8.9]
+   xihe        n= 318  Argo core 350 m, error  +50 [  +0,  +80]   Argo centroid 286 m, error  +6.7 [ +4.1, +15.2]
+   glonet      n= 375  Argo core 350 m, error   +0 [ -50,  +60]   Argo centroid 285 m, error  +5.6 [ +3.1,  +8.1]
+   langya      n= 396  Argo core 350 m, error   +0 [ -10, +280]   Argo centroid 285 m, error  +4.6 [ +2.8,  +9.2]
+   persistence n= 397  Argo core 350 m, error   +0 [ -20, +290]   Argo centroid 285 m, error  +2.7 [ +0.8,  +7.9]
 -- cyclone, lead 4-6, point
-   glo12       n= 467  Argo core 350 m, error   +0 [ -10, +300]   Argo centroid 283 m, error  +6.0 [ +3.7, +13.0]
+   glo12       n= 467  Argo core 350 m, error   +0 [ -10, +270]   Argo centroid 283 m, error  +6.0 [ +3.6, +13.2]
    wenhai      n= 476  Argo core 350 m, error  +10 [ -10, +270]   Argo centroid 284 m, error  +6.8 [ +4.5, +13.5]
-   xihe        n= 476  Argo core 350 m, error  +50 [ -10, +290]   Argo centroid 284 m, error  +8.4 [ +5.6, +16.9]
-   glonet      n= 472  Argo core 360 m, error  -10 [ -60, +130]   Argo centroid 284 m, error  +8.5 [ +6.4, +12.0]
+   xihe        n= 476  Argo core 350 m, error  +50 [ -10, +290]   Argo centroid 284 m, error  +8.4 [ +5.6, +17.0]
+   glonet      n= 472  Argo core 360 m, error  -10 [ -60, +200]   Argo centroid 284 m, error  +8.5 [ +6.5, +12.3]
+   langya      n= 476  Argo core 350 m, error   +0 [ -40, +260]   Argo centroid 284 m, error  +4.4 [ +2.5,  +9.8]
    persistence n= 476  Argo core 350 m, error   +0 [ -40, +250]   Argo centroid 284 m, error  +4.0 [ +2.2,  +8.8]
 -- cyclone, lead 4-6, shifted
-   glo12       n= 427  Argo core 350 m, error   +0 [ -30, +160]   Argo centroid 284 m, error  +2.5 [ +0.9,  +6.1]
+   glo12       n= 427  Argo core 350 m, error   +0 [ -20,  +80]   Argo centroid 284 m, error  +2.5 [ +0.9,  +6.0]
    wenhai      n= 429  Argo core 360 m, error  -10 [ -30,  +80]   Argo centroid 285 m, error  +4.0 [ +2.2,  +9.5]
-   xihe        n= 349  Argo core 350 m, error  +50 [ -40, +240]   Argo centroid 285 m, error  +6.9 [ +4.7, +14.0]
-   glonet      n= 398  Argo core 360 m, error   +0 [ -50,  +30]   Argo centroid 286 m, error  +6.4 [ +4.8, +10.5]
-   persistence n= 433  Argo core 360 m, error  -10 [ -40,  +80]   Argo centroid 285 m, error  +2.8 [ +0.6,  +8.4]
+   xihe        n= 349  Argo core 350 m, error  +50 [ -40, +190]   Argo centroid 285 m, error  +6.9 [ +4.7, +13.7]
+   glonet      n= 398  Argo core 360 m, error   +0 [ -50,  +30]   Argo centroid 286 m, error  +6.4 [ +4.7, +10.4]
+   langya      n= 436  Argo core 350 m, error   +0 [ -30,  +80]   Argo centroid 285 m, error  +3.7 [ +1.6,  +9.4]
+   persistence n= 433  Argo core 360 m, error  -10 [ -40,  +80]   Argo centroid 285 m, error  +2.8 [ +0.6,  +8.3]
 -- cyclone, lead 7-9, point
-   glo12       n= 437  Argo core 350 m, error   +0 [ -30, +260]   Argo centroid 285 m, error  +5.1 [ +2.7, +12.4]
-   wenhai      n= 435  Argo core 350 m, error   +0 [ -10, +270]   Argo centroid 285 m, error  +4.8 [ +2.8, +10.1]
-   xihe        n= 435  Argo core 350 m, error   +0 [ -20, +250]   Argo centroid 285 m, error  +4.7 [ +2.5, +11.2]
-   glonet      n= 431  Argo core 350 m, error   +0 [ -50, +210]   Argo centroid 285 m, error  +5.5 [ +2.2,  +8.4]
-   persistence n= 435  Argo core 350 m, error   +0 [ -40, +260]   Argo centroid 285 m, error  +3.0 [ +0.1,  +7.3]
+   glo12       n= 437  Argo core 350 m, error   +0 [ -30, +270]   Argo centroid 285 m, error  +5.1 [ +2.8, +12.0]
+   wenhai      n= 435  Argo core 350 m, error   +0 [ -10, +270]   Argo centroid 285 m, error  +4.8 [ +3.0, +10.9]
+   xihe        n= 435  Argo core 350 m, error   +0 [ -20, +260]   Argo centroid 285 m, error  +4.7 [ +2.5, +11.5]
+   glonet      n= 431  Argo core 350 m, error   +0 [ -60, +200]   Argo centroid 285 m, error  +5.5 [ +2.3,  +8.1]
+   langya      n= 143  Argo core 350 m, error   +0 [ -70, +170]   Argo centroid 285 m, error  +1.8 [ -1.9,  +7.6]
+   persistence n= 435  Argo core 350 m, error   +0 [ -40, +200]   Argo centroid 285 m, error  +3.0 [ +0.2,  +7.5]
 -- cyclone, lead 7-9, shifted
-   glo12       n= 387  Argo core 350 m, error   +0 [ -20, +280]   Argo centroid 285 m, error  +3.7 [ +1.2, +10.8]
-   wenhai      n= 389  Argo core 350 m, error   +0 [ -40,  +80]   Argo centroid 286 m, error  +2.5 [ +1.0,  +6.3]
-   xihe        n= 260  Argo core 350 m, error   +0 [ -30,  +80]   Argo centroid 285 m, error  +5.0 [ +2.7, +11.7]
-   glonet      n= 327  Argo core 360 m, error  -10 [ -60,   +0]   Argo centroid 288 m, error  +4.3 [ +0.7,  +6.8]
-   persistence n= 396  Argo core 350 m, error   +0 [ -40,  +50]   Argo centroid 285 m, error  -0.3 [ -2.4,  +3.0]
+   glo12       n= 387  Argo core 350 m, error   +0 [ -30, +280]   Argo centroid 285 m, error  +3.7 [ +1.2, +10.7]
+   wenhai      n= 389  Argo core 350 m, error   +0 [ -30,  +80]   Argo centroid 286 m, error  +2.5 [ +1.0,  +6.5]
+   xihe        n= 260  Argo core 350 m, error   +0 [ -30,  +80]   Argo centroid 285 m, error  +5.0 [ +2.8, +11.7]
+   glonet      n= 327  Argo core 360 m, error  -10 [ -60,  +10]   Argo centroid 288 m, error  +4.3 [ +0.6,  +7.7]
+   langya      n= 133  Argo core 350 m, error   +0 [ -50, +220]   Argo centroid 285 m, error  +1.6 [ -1.4,  +7.7]
+   persistence n= 396  Argo core 350 m, error   +0 [ -50,  +50]   Argo centroid 285 m, error  -0.3 [ -2.4,  +2.7]
 
 == B. SURFACE vs SUBSURFACE for the same eddies (matched pairs, shifted sampling)
        kind      system leads   n  surface_amp_ratio  centre_err_km  subsurface_slope
@@ -104,6 +120,9 @@ anticyclone       glo12   7-9 249               0.80          37.00             
 anticyclone      glonet   1-3 242               0.79          25.08              0.89
 anticyclone      glonet   4-6 241               0.78          29.62              0.88
 anticyclone      glonet   7-9 189               0.71          33.23              0.88
+anticyclone      langya   1-3 257               0.83          24.65              0.90
+anticyclone      langya   4-6 281               0.83          26.89              0.91
+anticyclone      langya   7-9  83               0.83          33.56              0.76
 anticyclone persistence   1-3 265               0.87          25.81              0.94
 anticyclone persistence   4-6 285               0.83          28.02              0.94
 anticyclone persistence   7-9 251               0.85          33.79              0.83
@@ -119,6 +138,9 @@ anticyclone        xihe   7-9 181               0.42          33.83             
     cyclone      glonet   1-3 390               0.91          17.46              0.82
     cyclone      glonet   4-6 409               0.90          19.36              0.82
     cyclone      glonet   7-9 339               0.90          21.58              0.78
+    cyclone      langya   1-3 411               0.93          20.88              0.85
+    cyclone      langya   4-6 448               0.94          22.51              0.90
+    cyclone      langya   7-9 137               0.93          25.84              0.93
     cyclone persistence   1-3 412               0.93          18.38              0.91
     cyclone persistence   4-6 445               0.94          23.11              0.91
     cyclone persistence   7-9 409               0.96          33.11              0.94
@@ -128,19 +150,20 @@ anticyclone        xihe   7-9 181               0.42          33.83             
     cyclone        xihe   1-3 332               0.72          18.07              0.75
     cyclone        xihe   4-6 361               0.67          18.15              0.75
     cyclone        xihe   7-9 269               0.58          23.33              0.74
-anticyclone: across system x lead group, Spearman(surface amp ratio, subsurface slope) = +0.21 (p=0.44, n=15)
-cyclone: across system x lead group, Spearman(surface amp ratio, subsurface slope) = +0.77 (p=0.00, n=15)
+anticyclone: across system x lead group, Spearman(surface amp ratio, subsurface slope) = +0.09 (p=0.74, n=18)
+cyclone: across system x lead group, Spearman(surface amp ratio, subsurface slope) = +0.75 (p=0.00, n=18)
 Pairs binned by surface amplitude ratio (terciles, all systems pooled): subsurface slope [95% CI by float]
-   anticyclone surface amp ratio low  (median 0.28, n=1183): slope 0.96 [0.92, 0.99]
-   anticyclone surface amp ratio mid  (median 0.78, n=1182): slope 0.90 [0.85, 0.93]
-   anticyclone surface amp ratio high (median 1.10, n=1182): slope 0.89 [0.80, 0.93]
-   cyclone     surface amp ratio low  (median 0.50, n=1959): slope 0.83 [0.80, 0.89]
-   cyclone     surface amp ratio mid  (median 0.88, n=1957): slope 0.92 [0.84, 0.94]
-   cyclone     surface amp ratio high (median 1.10, n=1958): slope 0.81 [0.72, 0.83]
+   anticyclone surface amp ratio low  (median 0.30, n=1390): slope 0.96 [0.92, 0.99]
+   anticyclone surface amp ratio mid  (median 0.79, n=1389): slope 0.90 [0.85, 0.93]
+   anticyclone surface amp ratio high (median 1.10, n=1389): slope 0.89 [0.80, 0.93]
+   cyclone     surface amp ratio low  (median 0.51, n=2290): slope 0.85 [0.82, 0.90]
+   cyclone     surface amp ratio mid  (median 0.88, n=2290): slope 0.93 [0.84, 0.95]
+   cyclone     surface amp ratio high (median 1.10, n=2290): slope 0.81 [0.70, 0.83]
 
 == C. Temperature RMSE / bias at all Argo profiles, 100-450 m, by lead 1-9 (Class-4 style)
    glo12       RMSE 1.00 1.05 1.10 1.08 1.36 1.24 1.21 1.40 1.39   bias +0.05 C
    wenhai      RMSE 0.96 0.95 1.04 1.03 1.04 1.26 1.18 1.20 1.23   bias +0.08 C
    xihe        RMSE 1.07 0.99 1.04 1.03 1.04 1.24 1.13 1.21 1.18   bias +0.12 C
    glonet      RMSE 0.99 0.99 1.07 1.05 1.05 1.26 1.14 1.19 1.25   bias +0.02 C
+   langya      RMSE 1.03 1.00 1.02 0.99 0.98 1.24 1.16 nan nan   bias -0.00 C
    persistence RMSE 0.96 1.01 1.06 1.04 1.01 1.24 1.25 1.29 1.36   bias +0.03 C

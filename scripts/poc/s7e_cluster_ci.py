@@ -50,7 +50,7 @@ def main(out, obs_class):
     pairs = pairs.join(meta[["week", "eddy_week"]], on="row")
     pairs["float"] = pairs.platform_number
 
-    comps = [(a, b) for a in ["wenhai", "xihe", "glonet"] for b in ["glo12", "persistence"]] + [("glo12", "persistence")]
+    comps = [(a, b) for a in ["wenhai", "xihe", "glonet", "langya"] for b in ["glo12", "persistence"]] + [("glo12", "persistence")]
     rows = []
     for kd in ["anticyclone", "cyclone"]:
         for lg in ["all", "7-9"]:

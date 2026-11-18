@@ -13,7 +13,7 @@ import sys
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-SYSTEMS = ["glo12", "wenhai", "xihe", "glonet", "persistence"]
+SYSTEMS = ["glo12", "wenhai", "xihe", "glonet", "langya", "persistence"]
 rng = np.random.default_rng(0)
 NB = 1000
 

@@ -11,6 +11,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from py_eddy_tracker.dataset.grid import RegularGridDataset
 from s5_extract import unpack, Z_SCALE
+from common import SYSTEMS
 
 logging.getLogger("pet").setLevel(logging.ERROR)
 HIGHPASS_KM = 700  # META 4.0 / Lombardi et al. (2026)
@@ -46,7 +47,7 @@ def detect(ssh, lat, lon, date, contours=False):
 
 def main(out):
     rows = []
-    for system in ["glo12", "wenhai", "xihe", "glonet", "nowcast"]:
+    for system in SYSTEMS + ["nowcast"]:
         files = sorted(glob.glob(f"{out}/fc/{system}_*.npz"))
         for f in files:
             m = np.load(f)

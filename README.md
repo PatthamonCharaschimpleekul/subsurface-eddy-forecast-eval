@@ -27,13 +27,13 @@ Update this table whenever a results doc is written. ⬜ not started · 🟡 in 
 | S7 Evaluation | `s7_eval.py`: strength, CRPS, RMSE | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md) |
 | S7 Robustness | `s7e_cluster_ci.py`, `s7f_leave_month_out.py` | ✅ headline results hold under 3 bootstrap units and leave-one-month-out | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#robustness-of-the-slope-differences-s7e_cluster_cipy-s7f_leave_month_outpy) |
 | S7 Structure | `s7g_structure.py`: core depth, surface vs subsurface | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#structure-surface-vs-subsurface-rmse-s7g_structurepy-docsfull2024s7g_) |
-| Advisor update | short summary of 2024 results | ⬜ | |
-| Replication | 2023 and 2025 (about 21 GB per year) | ⬜ only if 2024 temperature results are OK | |
+| Advisor update | short summary of 2024 results | skipped (user decision, 2026-11-18) | |
+| Replication | 2023 and 2025 (about 28 GB per year) | ⬜ only if 2024 temperature results are OK | |
 | Salinity | forecast S + Argo S | ⬜ after 2024 temperature | |
 | Paper | figures, draft (GRL or JGR: Oceans) | ⬜ | |
 
 **Current results (2024, temperature):** XiHe cyclones too weak (strength 0.74, -0.13 vs GLO12 and persistence);
-WenHai keeps anticyclones better than persistence at lead 7-9 days; no system makes eddies shallower; surface
+WenHai keeps anticyclones better than persistence at lead 7-9 days; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; no system makes eddies shallower; surface
 amplitude and RMSE do not predict subsurface eddy strength. Details: [RESULTS_2024](docs/RESULTS_2024.md).
 
 ## Setup

@@ -24,7 +24,7 @@ from s5_extract import unpack, T_SCALE
 from s7_metrics import climatology_at, background, measures
 
 BAND = (DEPTHS >= 100) & (DEPTHS <= 400)
-SYSTEMS = ["glo12", "wenhai", "xihe", "glonet", "persistence"]
+SYSTEMS = ["glo12", "wenhai", "xihe", "glonet", "langya", "persistence"]
 rng = np.random.default_rng(0)
 
 
@@ -245,7 +245,7 @@ def main(out, obs_class, rg_dir="data/obs/rg"):
         say(S.round(2).to_string(index=False))
 
     say("\n== PAIRED DIFFERENCES in slope (same pairs), lead 1-9 and 7-9, point and shifted; Holm-adjusted p")
-    comps = [(a, b) for a in ["wenhai", "xihe", "glonet"] for b in ["glo12", "persistence"]] + [("glo12", "persistence")]
+    comps = [(a, b) for a in ["wenhai", "xihe", "glonet", "langya"] for b in ["glo12", "persistence"]] + [("glo12", "persistence")]
     for kd in ["anticyclone", "cyclone"]:
         for lg in ["all", "7-9"]:
             for samp in ["point", "shifted"]:
