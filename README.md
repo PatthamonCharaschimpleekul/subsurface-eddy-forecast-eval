@@ -29,13 +29,14 @@ Update this table whenever a results doc is written. ⬜ not started · 🟡 in 
 | S7 Structure | `s7g_structure.py`: core depth, surface vs subsurface | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#structure-surface-vs-subsurface-rmse-s7g_structurepy-docsfull2024s7g_) |
 | S7 Example section | `s7h_example_section.py` (proposal figure 4) | ✅ working version | 2026-11-18 · [figures](docs/full2024/) |
 | S7 Win rate | `s7i_win_rate.py`: how often each forecast beats persistence / is closest | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#win-rate-s7i_win_ratepy-how-often-is-a-forecast-closer-to-argo-than-persistence) |
+| S7 SSH-heat coupling | `s7j_ssh_heat.py`, `s7k_r2_diff.py`: heat per cm SSH, error coupling, eddy heat content | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#sea-level-vs-subsurface-heat-and-eddy-heat-content-s7j_ssh_heatpy-s7k_r2_diffpy) |
 | Advisor update | short summary of 2024 results | skipped (user decision, 2026-11-18) | |
 | Replication | 2023 and 2025 (about 28 GB per year) | ⬜ only if 2024 temperature results are OK | |
 | Salinity | forecast S + Argo S | ⬜ after 2024 temperature | |
 | Paper | `s8_figures.py`, `docs/manuscript/make_manuscript.py` | 🟡 draft manuscript from 2024 temperature | 2026-11-18 · [PDF](docs/manuscript/Manuscript_Subsurface_Eddies_2024.pdf) |
 
 **Current results (2024, temperature):** XiHe cyclones too weak (strength 0.74, -0.13 vs GLO12 and persistence);
-WenHai keeps anticyclones better than persistence at lead 7-9 days; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; no system makes eddies shallower; surface
+WenHai keeps anticyclones better than persistence at lead 7-9 days; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; no system makes eddies shallower; AI systems keep the mean SSH-heat relation but their subsurface errors are less tied to their surface errors than in GLO12; surface
 amplitude and RMSE do not predict subsurface eddy strength. Details: [RESULTS_2024](docs/RESULTS_2024.md).
 
 ## Setup

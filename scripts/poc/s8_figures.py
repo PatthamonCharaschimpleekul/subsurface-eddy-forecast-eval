@@ -76,3 +76,25 @@ if __name__ == "__main__":
     out, dst, *duacs = sys.argv[1:]
     os.makedirs(dst, exist_ok=True)
     fig_map(out, dst, duacs); fig_strength(out, dst); fig_win(out, dst)
+
+
+def fig_coupling(out, dst):
+    """fig7: SSH-heat coupling slope (forecast vs Argo) and share of subsurface error explained by surface error."""
+    C = pd.read_csv(f"{out}/s7j_coupling.csv")
+    fig, axs = plt.subplots(1, 2, figsize=(7.5, 3))
+    for j, kd in enumerate(["anticyclone", "cyclone"]):
+        g = C[C.kind == kd].set_index("system").reindex(SYS); x = np.arange(len(SYS)) + (j - 0.5) * 0.3
+        c = "#c0392b" if kd == "anticyclone" else "#2471a3"
+        axs[0].errorbar(x, g.b_fc, yerr=[g.b_fc - g.b_fc_lo, g.b_fc_hi - g.b_fc], fmt="o", ms=4, capsize=2, color=c, label=f"{kd}s")
+        axs[0].hlines(g.b_obs, x - 0.13, x + 0.13, color=c, lw=2, alpha=0.5)
+        axs[1].errorbar(x, g.r2_err, yerr=[g.r2_err - g.r2_lo, g.r2_hi - g.r2_err], fmt="o", ms=4, capsize=2, color=c, label=f"{kd}s")
+    for ax in axs:
+        ax.set_xticks(range(len(SYS))); ax.set_xticklabels([LAB[s] for s in SYS], rotation=30, fontsize=8)
+    axs[0].set_ylabel("dT'/d$\eta$' (°C per cm)"); axs[0].set_title("(a) heat per cm of SSH (bars: Argo + DUACS)")
+    axs[1].set_ylabel("R$^2$"); axs[1].set_title("(b) subsurface error explained by surface error")
+    axs[1].legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2:
+    fig_coupling(sys.argv[1], sys.argv[2])

@@ -136,3 +136,22 @@ everywhere**, although it beats persistence most consistently. WenHai is rarely 
 What this means for "which forecast is more likely right on the day": on average, inside eddies WenHai (and at 7-9
 days GLO12) beat persistence in 55-62% of cases; GLONET loses to persistence in ~58% of cases; nothing wins by much in
 the first days. Per case the advantage is small (a 55% win rate is close to a coin toss).
+
+## Sea level vs subsurface heat, and eddy heat content (s7j_ssh_heat.py, s7k_r2_diff.py)
+eta' = local SSH anomaly (field minus Gaussian large-scale part, sigma 130 km); T' = 100-450 m mean anomaly.
+Observed pair DUACS + Argo; forecast pair = the forecast's own zos and T at the same place and valid day.
+
+**Coupling kept on average.** Argo/DUACS: 0.14 C per cm (anticyclones, r 0.74), 0.12 C per cm (cyclones, r 0.91).
+All forecasts within 0.01 C/cm, except GLONET cyclones 0.096 (23% less, CI excludes 0). XiHe keeps the coupling but
+reproduces only 69-79% of the observed eta' (others 88-95%): its weak cyclones come from weak SSH eddies.
+
+**Errors decoupled in AI.** R2 of subsurface error on surface error: persistence 0.50-0.60, GLO12 the same
+(-0.01 [-0.07, +0.05]); AI lower on the same pairs: WenHai -0.06, LangYa -0.05, XiHe -0.11, GLONET -0.21 (all eddies;
+XiHe/GLONET up to -0.24/-0.28 in one eddy type, Holm p<0.01). Physics-based errors stay coherent between surface and
+interior (hydrostatic/geostrophic balance); AI errors partly do not.
+
+**Heat content, 100-450 m (kJ/cm2).** Argo eddies +310 (anticyclones), -337 (cyclones). Forecasts underestimate by
+12-18% (anticyclones) and 10-15% (cyclones); XiHe cyclones 25% (83 kJ/cm2). Persistence deficit in anticyclones grows
+from 7% (1-3 d) to 26% (7-9 d); WenHai 15% at 7-9 d. RMSE 104-215 kJ/cm2, as large as the signal.
+
+Not yet checked for these two analyses: other bootstrap units and leave-one-month-out.
