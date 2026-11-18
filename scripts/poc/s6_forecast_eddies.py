@@ -1,7 +1,8 @@
-"""S6 (v2): detect eddies in every saved forecast sea-level map (and in the GLO12 nowcast used for persistence).
-Sea level anomaly = zos minus that system's mean zos over all its maps in the period, block-averaged to 1/4 deg
-(the observed grid) before py-eddy-tracker. Output: data/poc2/s6_eddies.csv with one row per detected eddy:
-system, start, valid, sign (+1 anticyclone), lon, lat, radius_km, amp_m.
+"""S6 (v3): one eddy detector for observations and forecasts, following Lombardi et al. (2026) and the AVISO
+META 4.0 atlas: detect on absolute sea level (observed ADT, model zos) so no reference mean is needed, on a common
+1/4 deg grid, with the same py-eddy-tracker settings (700 km high-pass, 2 mm contour step).
+Output: data/poc2/s6_eddies.csv, one row per forecast eddy: system, start, valid, sign (+1 anticyclone), lon, lat,
+radius_km, amp_m.
 
   python scripts/poc/s6_forecast_eddies.py data/poc2
 """
@@ -12,64 +13,53 @@ from py_eddy_tracker.dataset.grid import RegularGridDataset
 from s5_extract import unpack, Z_SCALE
 
 logging.getLogger("pet").setLevel(logging.ERROR)
+HIGHPASS_KM = 700  # META 4.0 / Lombardi et al. (2026)
 
 
-def detect(sla, lat, lon, date):
-    """sla (lat, lon) in m -> list of (sign, lon_c, lat_c, amp_m, radius_km)."""
-    # Block-average 1/12 deg fields to 1/4 deg, the grid of the observed sea level, so that every system is
-    # detected at the same resolution as the truth (at 1/12 deg small-scale extrema split large eddies).
+def to_quarter_degree(field, lat, lon):
+    """Block-average to 1/4 deg (1/12 -> 3x3, 1/8 -> 2x2); 1/4 deg input is returned unchanged."""
     f = int(round(0.25 / float(abs(lat[1] - lat[0]))))
-    if f > 1:
-        ny, nx = (sla.shape[0] // f) * f, (sla.shape[1] // f) * f
-        with np.errstate(all="ignore"):
-            sla = np.nanmean(sla[:ny, :nx].reshape(ny // f, f, nx // f, f), axis=(1, 3))
-        lat = lat[:ny].reshape(-1, f).mean(1); lon = lon[:nx].reshape(-1, f).mean(1)
+    if f <= 1:
+        return field, lat, lon
+    ny, nx = (field.shape[0] // f) * f, (field.shape[1] // f) * f
+    with np.errstate(all="ignore"):
+        field = np.nanmean(field[:ny, :nx].reshape(ny // f, f, nx // f, f), axis=(1, 3))
+    return field, lat[:ny].reshape(-1, f).mean(1), lon[:nx].reshape(-1, f).mean(1)
+
+
+def detect(ssh, lat, lon, date, contours=False):
+    """Absolute sea level (lat, lon) in m -> list of (sign, lon_c, lat_c, amp_m, radius_km[, contour_lon, contour_lat])."""
+    ssh, lat, lon = to_quarter_degree(ssh, lat, lon)
     g = RegularGridDataset.with_array(coordinates=("lon", "lat"),
-                                      datas=dict(sla=np.ma.masked_invalid(sla.T), lon=lon, lat=lat), centered=True)
-    g.add_uv("sla")
-    g.bessel_high_filter("sla", 500)
-    a, c = g.eddy_identification("sla", "u", "v", date, 0.002, pixel_limit=(5, 2000), shape_error=55,
+                                      datas=dict(h=np.ma.masked_invalid(ssh.T), lon=lon, lat=lat), centered=True)
+    g.add_uv("h")
+    g.bessel_high_filter("h", HIGHPASS_KM)
+    a, c = g.eddy_identification("h", "u", "v", date, 0.002, pixel_limit=(5, 2000), shape_error=55,
                                  force_height_unit="m", force_speed_unit="m/s")
     out = []
     for sign, obs in ((1, a), (-1, c)):
-        out += [(sign, obs.lon[k], obs.lat[k], obs.amplitude[k], obs.radius_e[k] / 1e3) for k in range(len(obs))]
+        for k in range(len(obs)):
+            row = (sign, obs.lon[k], obs.lat[k], obs.amplitude[k], obs.radius_e[k] / 1e3)
+            out.append(row + ((obs.contour_lon_e[k], obs.contour_lat_e[k]) if contours else ()))
     return out
 
 
-def obs_mean_sla(obs_dir, days):
-    """Mean observed SLA (NOAA blended, 1993-2012 reference) over the given days."""
-    import xarray as xr
-    files = sorted({f"{obs_dir}/sla_{d.year}_{d.month:02d}.nc" for d in days})
-    sla = xr.concat([xr.open_dataset(f).sla for f in files], dim="time")
-    sla = sla.sel(time=~sla.indexes["time"].duplicated())
-    return sla.sel(time=sla.time.dt.floor("D").isin(np.array(days, dtype="datetime64[ns]"))).mean("time")
-
-
-def main(out, obs_dir="data/pilot"):
-    import xarray as xr
+def main(out):
     rows = []
     for system in ["glo12", "wenhai", "xihe", "glonet", "nowcast"]:
         files = sorted(glob.glob(f"{out}/fc/{system}_*.npz"))
-        if not files:
-            continue
-        maps = [np.load(f) for f in files]
-        days = sorted({pd.Timestamp(t) for m in maps for t in m["times"]})
-        # Give the model sea level the observed reference: zos - model period mean + observed period-mean SLA.
-        # Otherwise eddies that persist through the period vanish from the model SLA but not from the observed SLA.
-        mean_model = np.nanmean(np.concatenate([unpack(m["zos"], Z_SCALE) for m in maps]), axis=0)
-        om = obs_mean_sla(obs_dir, days).interp(latitude=xr.DataArray(maps[0]["lat"], dims="latitude"),
-                                                longitude=xr.DataArray(maps[0]["lon"], dims="longitude")).values
-        mean = mean_model - np.where(np.isfinite(om), om, 0.0)
-        for f, m in zip(files, maps):
+        for f in files:
+            m = np.load(f)
             start = os.path.basename(f).split("_")[1][:8]
             Z = unpack(m["zos"], Z_SCALE)
             for k, valid in enumerate(pd.to_datetime(m["times"])):
-                for sign, lo, la, amp, r in detect(Z[k] - mean, m["lat"], m["lon"], valid.to_pydatetime()):
+                for sign, lo, la, amp, r in detect(Z[k], m["lat"], m["lon"], valid.to_pydatetime()):
                     rows.append(dict(system=system, start=start, valid=valid.date(), sign=sign, lon=lo, lat=la,
                                      radius_km=r, amp_m=amp))
-        print(system, "done", len(files), "runs", flush=True)
+        if files:
+            print(system, "done", len(files), "runs", flush=True)
     pd.DataFrame(rows).to_csv(f"{out}/s6_eddies.csv", index=False)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(sys.argv[1])

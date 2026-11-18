@@ -36,20 +36,56 @@ def from_km(dx, dy, lon0, lat0):
     return lon0 + dx / (111.32 * np.cos(np.deg2rad(lat0))), lat0 + dy / 110.57
 
 
-def sample(field, depth, lat, lon, pts):
-    """field (depth, lat, lon) -> profiles on DEPTHS at pts [(lat, lon)], bilinear in space."""
+HIRA_KM = 25.0  # neighbourhood radius for HiRA (Crocker et al. 2020)
+_o = np.arange(-HIRA_KM, HIRA_KM + 0.1, HIRA_KM / 2)
+HIRA_OFFSETS = [(dx, dy) for dx in _o for dy in _o if np.hypot(dx, dy) <= HIRA_KM + 1e-6]  # 13 members
+
+
+def sample(field, depth, lat, lon, pts, depths=DEPTHS):
+    """field (depth, lat, lon) -> values on `depths` at pts [(lat, lon)]; trilinear, NaN outside the data."""
     f = RegularGridInterpolator((depth, lat, lon), field, bounds_error=False, fill_value=np.nan)
-    out = []
-    for la, lo in pts:
-        col = f(np.column_stack([depth, np.full(len(depth), la), np.full(len(depth), lo)]))
-        col[col < -2.5] = np.nan  # physically impossible sea-water temperature (seen at some GLONET coast points)
-        out.append(to_depths(depth, col))
-    return np.array(out)
+    pts = np.asarray(pts, float).reshape(-1, 2)
+    q = np.column_stack([np.repeat(depths[None, :], len(pts), 0).ravel(),
+                         np.repeat(pts[:, 0], len(depths)), np.repeat(pts[:, 1], len(depths))])
+    out = f(q).reshape(len(pts), len(depths))
+    out[out < -2.5] = np.nan  # physically impossible sea-water temperature (seen at some GLONET coast points)
+    return out
+
+
+def hira_band(field, depth, lat, lon, pts):
+    """HiRA pseudo-ensemble: 100-400 m band-mean temperature at 13 points within HIRA_KM of each profile."""
+    members = []
+    for dx, dy in HIRA_OFFSETS:
+        p = [(la + dy / 110.57, lo + dx / (111.32 * np.cos(np.deg2rad(la)))) for la, lo in pts]
+        members.append(np.nanmean(sample(field, depth, lat, lon, p, DEPTHS[BAND]), axis=1))
+    return np.array(members).T  # (n_profiles, 13)
+
+
+def crps_ens(ens, y):
+    """CRPS of an ensemble against a scalar observation (NaN members ignored)."""
+    e = ens[np.isfinite(ens)]
+    if len(e) < 5 or not np.isfinite(y):
+        return np.nan
+    return np.mean(np.abs(e - y)) - 0.5 * np.mean(np.abs(e[:, None] - e[None, :]))
+
+
+def rg_anomaly_at(meta, rg_dir):
+    """Roemmich-Gilson monthly Argo temperature anomaly (vs 2004-2018) at each profile on DEPTHS.
+    shortcut: dbar taken as m and RG (2004-2018 base) added to WOA23 (1991-2020 base); both offsets are small
+    against eddy anomalies of 1 C and identical for observations and forecasts."""
+    out = np.full((len(meta), len(DEPTHS)), np.nan)
+    for (y, mth), g in meta.groupby([meta.day.dt.year, meta.day.dt.month]):
+        ds = xr.open_dataset(f"{rg_dir}/RG_ArgoClim_{y}{mth:02d}_2019.nc", decode_times=False)
+        a = ds.ARGO_TEMPERATURE_ANOMALY.isel(TIME=0).rename(PRESSURE="depth", LATITUDE="lat", LONGITUDE="lon")
+        lon = np.where(g.longitude.values < a.lon.min().item(), g.longitude.values + 360, g.longitude.values)
+        v = a.interp(lat=xr.DataArray(g.latitude.values, dims="p"), lon=xr.DataArray(lon, dims="p")).interp(depth=DEPTHS)
+        out[meta.index.get_indexer(g.index)] = v.transpose("p", "depth").values
+    return out
 
 
 def build_pairs(out, meta, obs, eddies):
     """One row per (system, profile, lead) with forecast profiles at the point and, if matched, shifted."""
-    rows, Tp, Ts = [], [], []
+    rows, Tp, Ts, Hb = [], [], [], []
     day_rows = {d: g for d, g in meta.groupby("day")}
     for system in SYSTEMS:
         src = "nowcast" if system == "persistence" else system
@@ -92,9 +128,10 @@ def build_pairs(out, meta, obs, eddies):
                                      platform_number=key[0], matched=matched, centre_err_km=d_km))
                 Tp.append(sample(T[k], m["depth"], m["lat"], m["lon"], pts))
                 Ts.append(sample(T[k], m["depth"], m["lat"], m["lon"], spts))
+                Hb.append(hira_band(T[k], m["depth"], m["lat"], m["lon"], pts))
                 rows += info
         print(system, "pairs so far", len(rows), flush=True)
-    return pd.DataFrame(rows), np.concatenate(Tp), np.concatenate(Ts)
+    return pd.DataFrame(rows), np.concatenate(Tp), np.concatenate(Ts), np.concatenate(Hb)
 
 
 def band(A):
@@ -122,7 +159,7 @@ def holm(p):
     return adj
 
 
-def main(out, obs_class):
+def main(out, obs_class, rg_dir="data/obs/rg"):
     meta = load_profiles(out).reset_index(drop=True)
     Tobs = np.load(f"{out}/argo_profiles.npz", allow_pickle=True)["T"]
     cls = pd.read_csv(obs_class)
@@ -132,28 +169,30 @@ def main(out, obs_class):
            for (_, r), s in zip(cls.iterrows(), strong)}
     kinds = np.array([obs.get((int(p), int(c)), {"kind": "outside"})["kind"] for p, c in zip(meta.platform_number, meta.cycle_number)])
     clim = climatology_at(meta, xr.open_dataset(f"{out}/woa23_theta.nc"))
-    bg = background(meta, Tobs - clim, kinds)
-    C = clim + bg
+    # Primary reference: WOA23 + local background from outside-eddy Argo profiles (eddy-free by construction).
+    # The Roemmich-Gilson monthly field was tested as the background but in this dense-Argo region it keeps about
+    # half of each eddy's own anomaly (+1.4-1.9 C at anticyclone profiles vs +0.5-0.9 C outside), so it is kept
+    # only as a sensitivity reference (column slope_ref_rg).
+    C = clim + background(meta, Tobs - clim, kinds)
     Aobs = Tobs - C
+    rg = rg_anomaly_at(meta, rg_dir)
+    C_loc = clim + np.where(np.isfinite(rg), rg, 0.0)
 
     eddies = pd.read_csv(f"{out}/s6_eddies.csv"); eddies["valid"] = pd.to_datetime(eddies.valid).dt.date
-    pairs, Tp, Ts = build_pairs(out, meta, obs, eddies)
+    pairs, Tp, Ts, Hb = build_pairs(out, meta, obs, eddies)
     lead0 = pairs[(pairs.lead == 0) & (pairs.kind != "outside")]
     keep = (pairs.lead >= 1).values
-    pairs, Tp, Ts = pairs[keep].reset_index(drop=True), Tp[keep], Ts[keep]
+    pairs, Tp, Ts, Hb = pairs[keep].reset_index(drop=True), Tp[keep], Ts[keep], Hb[keep]
     rows = pairs.row.values
     pairs["lead_group"] = pd.cut(pairs.lead, [0, 3, 6, 9], labels=["1-3", "4-6", "7-9"])
     Ao_all = Aobs[rows]
     Af = {"point": Tp - C[rows], "shifted": Ts - C[rows]}
     # sensitivity references
     Ao_woa, Af_woa = Tobs[rows] - clim[rows], Tp - clim[rows]
-    own = {}
-    for s in SYSTEMS:
-        arr = np.full_like(Aobs, np.nan); sel = pairs.system.values == s
-        for i in np.unique(rows[sel]):
-            arr[i] = np.nanmean((Tp - clim[rows])[sel & (rows == i)], axis=0)
-        own[s] = background(meta, arr, kinds)
-    Af_own = np.array([Tp[j] - clim[r] - own[s][r] for j, (s, r) in enumerate(zip(pairs.system, rows))])
+    Ao_loc, Af_loc = Tobs[rows] - C_loc[rows], Tp - C_loc[rows]
+    # HiRA: CRPS of the 21-point neighbourhood band-mean temperature against the observed band mean
+    obs_band = np.nanmean(Tobs[rows][:, BAND], axis=1)
+    pairs["crps"] = [crps_ens(h, y) for h, y in zip(Hb, obs_band)]
 
     lines = []
     def say(*a):
@@ -194,10 +233,10 @@ def main(out, obs_class):
                     bs = boot(lambda pick: stats(*[np.concatenate([x[fl == p] for p in pick]) for x in (bo, bf)])[1], uf)
                     cur = np.nanmedian([measures(a, b)[0] for a, b in zip(Ao_all[sel], Af[samp][sel])])
                     r_woa = stats(band(Ao_woa[sel]), band(Af_woa[sel]))[1] if samp == "point" else np.nan
-                    r_own = stats(band(Ao_all[sel]), band(Af_own[sel]))[1] if samp == "point" else np.nan
+                    r_loc = stats(band(Ao_loc[sel]), band(Af_loc[sel]))[1] if samp == "point" else np.nan
                     summary.append(dict(kind=kd, leads=lg, sampling=samp, system=s, n=int(sel.sum()), floats=len(uf),
                                         band_ratio=r, slope=sl, slope_lo=np.nanpercentile(bs, 2.5), slope_hi=np.nanpercentile(bs, 97.5),
-                                        per_pair_core=cur, slope_ref_woa=r_woa, slope_ref_own=r_own))
+                                        per_pair_core=cur, slope_ref_woa=r_woa, slope_ref_rg=r_loc))
     S = pd.DataFrame(summary)
     with pd.option_context("display.width", 220, "display.max_rows", 400):
         say(S.round(2).to_string(index=False))
@@ -249,6 +288,35 @@ def main(out, obs_class):
                     say(f"-- {kd}, lead {lg}, {samp}")
                     for r, pa in zip(res, padj):
                         say(f"   {r[0]:7s} - {r[1]:11s} n={r[2]:4d}  {r[3]:+.2f} [{r[4]:+.2f}, {r[5]:+.2f}]  p_holm={pa:.2f}")
+    say(f"\n== HiRA: CRPS of 100-400 m band-mean temperature, {len(HIRA_OFFSETS)}-point neighbourhood within {HIRA_KM:.0f} km "
+        "(lower is better) [95% CI by float]; difference vs persistence (paired for AI, unpaired for GLO12)")
+    for kd in ["anticyclone", "cyclone", "outside"]:
+        for lg in ["all", "7-9"]:
+            say(f"-- {kd}, lead {lg}")
+            base = (pairs.kind == kd) & ((pairs.lead >= 7) if lg != "all" else True)
+            P = pairs[base & (pairs.system == "persistence")].set_index(["row", "lead"]).crps
+            for s in SYSTEMS:
+                d = pairs[base & (pairs.system == s)].dropna(subset=["crps"])
+                if len(d) < 10:
+                    continue
+                fl, v = d.platform_number.values, d.crps.values; uf = np.unique(fl)
+                bs = boot(lambda pick: np.mean(np.concatenate([v[fl == p] for p in pick])), uf)
+                txt = f"   {s:11s} n={len(d):4d}  CRPS {v.mean():.3f} [{np.percentile(bs, 2.5):.3f}, {np.percentile(bs, 97.5):.3f}]"
+                if s != "persistence":
+                    m = d.set_index(["row", "lead"]).crps.to_frame("a").join(P.rename("b"), how="inner").dropna()
+                    if len(m) >= 10:  # paired (AI systems share leads with persistence)
+                        fm = d.set_index(["row", "lead"]).loc[m.index].platform_number.values
+                        dd = (m.a - m.b).values
+                        bd = boot(lambda pick: np.mean(np.concatenate([dd[fm == p] for p in pick])), np.unique(fm))
+                        txt += f"   minus persistence {dd.mean():+.3f} [{np.percentile(bd, 2.5):+.3f}, {np.percentile(bd, 97.5):+.3f}] (paired n={len(m)})"
+                    else:  # GLO12: no shared profile-lead pairs
+                        pv = pairs[base & (pairs.system == "persistence")].dropna(subset=["crps"])
+                        pf, pvv = pv.platform_number.values, pv.crps.values
+                        bd = boot(lambda pick: np.mean(np.concatenate([v[fl == p] for p in pick])) - np.mean(np.concatenate([pvv[pf == p] for p in pick])),
+                                  np.unique(np.r_[fl, pf]))
+                        txt += f"   minus persistence {v.mean() - pvv.mean():+.3f} [{np.nanpercentile(bd, 2.5):+.3f}, {np.nanpercentile(bd, 97.5):+.3f}] (unpaired)"
+                say(txt)
+
     S.to_csv(f"{out}/s7_eval_summary.csv", index=False)
     pairs.to_csv(f"{out}/s7_eval_pairs.csv", index=False)
     open(f"{out}/s7_eval_report.txt", "w").write("\n".join(lines))
@@ -270,4 +338,4 @@ def main(out, obs_class):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

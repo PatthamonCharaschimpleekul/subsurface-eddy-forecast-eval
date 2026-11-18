@@ -110,3 +110,29 @@ Results (13 runs, Jan-Mar 2024; band slope, lead 1-9)
 
 Open risks: one season, small groups at lead 7-9 (20-70 pairs); point vs grid-cell representation not measured;
 sea-level reference uses the 13-week period mean; GLONET's coarse vertical levels distort the top 100 m.
+
+# POC v3 (18 Nov 2026): methods aligned with the literature
+Report docs/poc3/s7_eval_report.txt, table docs/poc3/s7_eval_summary.csv, figure docs/poc3/s7_eval_composites.png.
+
+Changes from v2, each taken from published practice
+- Eddies detected on absolute sea level (observed DUACS ADT, model zos) with one shared detector, 1/4 deg grid,
+  700 km high-pass, 2 mm step (Lombardi et al. 2026; AVISO META 4.0). No reference mean needed.
+- Observed eddies from DUACS (Copernicus, multi-year L4), replacing NOAA blended SLA.
+- HiRA neighbourhood verification (Crocker et al. 2020): 13 forecast points within 25 km as a pseudo-ensemble,
+  CRPS of the 100-400 m band-mean temperature. Covers both double penalty and point-vs-grid representation.
+- Roemmich-Gilson monthly Argo field tested as background and rejected: at anticyclone profiles it is +1.4-1.9 C
+  vs +0.5-0.9 C outside, i.e. it keeps about half of each eddy. Kept as a sensitivity (column slope_ref_rg).
+  Primary stays WOA23 + local outside-eddy Argo background.
+
+Checks: observed anticyclones +1.97 C (max 200 m), cyclones -1.20 C (max 400 m); synthetic perfect forecast 1.00;
+position method floor 25-27 km at lead 0. Observed ADT 189 eddies per map; GLO12 154, WenHai 138, GLONET 115,
+XiHe 78 (fewer model eddies, as Lombardi et al. 2026 report for 1/4 deg models).
+
+Results that hold in both v2 and v3
+- Anticyclone strength (band slope, lead 1-9, point): GLO12 0.92, WenHai 0.92, XiHe 0.90, GLONET 0.88,
+  persistence 0.97. After displacement correction only GLONET stays below persistence (-0.09, Holm p = 0.01).
+- No AI system differs from GLO12 in anticyclone strength.
+- XiHe misses eddies rather than weakening them (matched for 49% of in-eddy pairs; others 72-84%).
+- No system beats persistence on HiRA CRPS in eddies within 9 days; for cyclones GLO12, WenHai and XiHe are worse
+  than persistence (+0.09 to +0.11 C CRPS, intervals above zero).
+Mixed, not robust: cyclone strength (GLONET higher than GLO12 at point sampling, +0.08, p = 0.01).
