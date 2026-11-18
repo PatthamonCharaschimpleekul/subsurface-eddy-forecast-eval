@@ -97,8 +97,8 @@ and shared with the initial state, so **no system makes eddies shallower**; expe
 - XiHe anticyclones: surface amplitude only 0.41-0.54 of DUACS, yet subsurface strength 0.92-0.93, as good as GLO12.
 - GLONET cyclones: surface amplitude 0.90 (normal), subsurface 0.78-0.82 (weak).
 - XiHe cyclones: surface 0.58-0.72 and subsurface 0.74-0.75 (both weak).
-- Across systems: Spearman(surface amplitude ratio, subsurface strength) = +0.77 for cyclones (p<0.01), +0.21 for
-  anticyclones (p=0.44). Per pair (pooled terciles) there is no monotonic link.
+- Across systems: Spearman(surface amplitude ratio, subsurface strength) = +0.75 for cyclones (p<0.01), +0.09 for
+  anticyclones (p=0.74), n=18 with LangYa. Per pair (pooled terciles) there is no monotonic link.
 - So **surface eddy amplitude is not a reliable guide to subsurface strength**, in both directions. This is the
   proposal's by-product question, and it now has an answer. Caveat: the low-surface-amplitude anticyclone group is
   mostly XiHe, and only eddies the forecast found are included (XiHe matched 65%).

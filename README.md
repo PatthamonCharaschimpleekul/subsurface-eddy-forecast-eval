@@ -32,7 +32,7 @@ Update this table whenever a results doc is written. ⬜ not started · 🟡 in 
 | Advisor update | short summary of 2024 results | skipped (user decision, 2026-11-18) | |
 | Replication | 2023 and 2025 (about 28 GB per year) | ⬜ only if 2024 temperature results are OK | |
 | Salinity | forecast S + Argo S | ⬜ after 2024 temperature | |
-| Paper | figures, draft (GRL or JGR: Oceans) | ⬜ | |
+| Paper | `s8_figures.py`, `docs/manuscript/make_manuscript.py` | 🟡 draft manuscript from 2024 temperature | 2026-11-18 · [PDF](docs/manuscript/Manuscript_Subsurface_Eddies_2024.pdf) |
 
 **Current results (2024, temperature):** XiHe cyclones too weak (strength 0.74, -0.13 vs GLO12 and persistence);
 WenHai keeps anticyclones better than persistence at lead 7-9 days; LangYa behaves like GLO12; WenHai beats persistence in 55-60% of in-eddy cases, GLONET loses in ~58%; no system makes eddies shallower; surface
