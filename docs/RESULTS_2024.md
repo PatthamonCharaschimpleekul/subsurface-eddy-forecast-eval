@@ -73,16 +73,37 @@ Changed or not yet done:
 | Period 2023-2025 | 2024 only (internet) | biggest gap: a second year is the replication test |
 | T and S | T only | salinity is in the plan's measures; S is stored in Argo, not downloaded for forecasts |
 | Primary measure: strength ratio at core depth | replaced by 100-400 m band composite + slope | core-depth ratio was shown biased (POC v1); keep as secondary, explain in Methods |
-| Core-depth error | not reported | data exist (only 100-450 m for lite runs, so cores above 100 m are out of reach) |
+| Core-depth error | done (s7g, section A below) | composite centroid; argmax core too noisy to use |
 | Depth 0-500 m | scored 100-450 m | lite download; anticyclone core at 220 m, cyclone at 350 m are inside |
-| Surface vs subsurface error for the same eddies (figure 3, by-product) | not done | data exist (zos amplitude, centre error, band slope) |
+| Surface vs subsurface error for the same eddies (figure 3, by-product) | done (s7g, section B below) | |
 | LangYa (2024) | not included | it covers 2024; adds one more AI system at extra download |
 | GLO36V1 | not included | 2023 only; needs 2023 |
 | META3 cross-check of eddy counts | not done | optional |
-| Reproduce OceanBench Class-4 RMSE (step 6 check) | not done | sanity check, cheap with existing pairs |
+| Reproduce OceanBench Class-4 RMSE (step 6 check) | regional RMSE done (s7g, section C) | not the same region/depth as OceanBench, so only the pattern is compared |
 | Leave-one-month-out (step 8 check) | done for headline results | all signs kept |
 | Example eddy cross-section (figure 4) | not done | |
 
 Competing expectations: (a) "AI weaker/shallower than physics" holds for XiHe cyclones only; (b) "no systematic
-difference" holds for WenHai and GLONET vs GLO12 in anticyclones. Depth (shallower) is untested until core-depth
-error is added.
+difference" holds for WenHai and GLONET vs GLO12 in anticyclones. Depth: no system is shallower (see A).
+
+## Structure, surface vs subsurface, RMSE (s7g_structure.py, docs/full2024/s7g_*)
+**A. Core depth (composite, 100-450 m).** Argo cores: anticyclone ~220-240 m, cyclone ~350 m. Depth of max anomaly
+is too flat to locate (CIs +-100 m), so the anomaly-weighted centroid is used. Anticyclones: no system differs from
+Argo (all within +-3 m, CIs include 0). Cyclones: every system, persistence included, puts the centroid 2-7 m deeper
+than Argo (CIs exclude 0); AI systems +5 to +7 m vs persistence +2 to +3 m. Physically negligible (< one 10 m level),
+and shared with the initial state, so **no system makes eddies shallower**; expectation (a) "shallower" not supported.
+
+**B. Surface vs subsurface for the same eddies (matched, shifted).**
+- XiHe anticyclones: surface amplitude only 0.41-0.54 of DUACS, yet subsurface strength 0.92-0.93, as good as GLO12.
+- GLONET cyclones: surface amplitude 0.90 (normal), subsurface 0.78-0.82 (weak).
+- XiHe cyclones: surface 0.58-0.72 and subsurface 0.74-0.75 (both weak).
+- Across systems: Spearman(surface amplitude ratio, subsurface strength) = +0.77 for cyclones (p<0.01), +0.21 for
+  anticyclones (p=0.44). Per pair (pooled terciles) there is no monotonic link.
+- So **surface eddy amplitude is not a reliable guide to subsurface strength**, in both directions. This is the
+  proposal's by-product question, and it now has an answer. Caveat: the low-surface-amplitude anticyclone group is
+  mostly XiHe, and only eddies the forecast found are included (XiHe matched 65%).
+
+**C. Temperature RMSE at all Argo profiles, 100-450 m (lead 1-9).** At leads 5-9 the AI systems have lower RMSE
+(1.04-1.26 C) than GLO12 (1.21-1.40) and persistence (1.01-1.36); bias +0.02 to +0.12 C. This matches the published
+pattern (AI beats GLO12 on RMSE). Yet XiHe, with one of the lowest RMSEs at 7-9 days, has the weakest cyclones:
+**lower RMSE does not mean better eddy structure**, which is why eddy-specific verification is needed.

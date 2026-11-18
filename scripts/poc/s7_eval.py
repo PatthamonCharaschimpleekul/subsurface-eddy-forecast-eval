@@ -112,7 +112,7 @@ def build_pairs(out, meta, obs, eddies):
                 for i, r in prof.iterrows():
                     key = (int(r.platform_number), int(r.cycle_number))
                     o = obs.get(key)
-                    shifted, d_km, matched = (r.latitude, r.longitude), np.nan, False
+                    shifted, d_km, matched, fc_amp = (r.latitude, r.longitude), np.nan, False, np.nan
                     if o is not None and o["kind"] != "outside":
                         cand = ed[ed.sign == (1 if o["kind"] == "anticyclone" else -1)]
                         if len(cand):
@@ -122,10 +122,11 @@ def build_pairs(out, meta, obs, eddies):
                                 c = cand.iloc[j]; s = float(np.clip(c.radius_km / o["radius"], 0.5, 2.0))
                                 px, py = km_offset(r.longitude, r.latitude, o["lon_c"], o["lat_c"])
                                 lo2, la2 = from_km(px * s, py * s, c.lon, c.lat)
-                                shifted, d_km, matched = (la2, lo2), dist[j], True
+                                shifted, d_km, matched, fc_amp = (la2, lo2), dist[j], True, c.amp_m
                     pts.append((r.latitude, r.longitude)); spts.append(shifted)
                     info.append(dict(system=system, start=start.date(), lead=lead, row=i, kind=o["kind"] if o else "outside",
-                                     platform_number=key[0], matched=matched, centre_err_km=d_km))
+                                     platform_number=key[0], matched=matched, centre_err_km=d_km, fc_amp_m=fc_amp,
+                                     obs_amp_m=o["amp"] if o else np.nan))
                 Tp.append(sample(T[k], m["depth"], m["lat"], m["lon"], pts))
                 Ts.append(sample(T[k], m["depth"], m["lat"], m["lon"], spts))
                 Hb.append(hira_band(T[k], m["depth"], m["lat"], m["lon"], pts))
@@ -165,7 +166,7 @@ def main(out, obs_class, rg_dir="data/obs/rg"):
     cls = pd.read_csv(obs_class)
     strong = (cls.radius_pet >= 50) & (cls.amp_pet >= 0.05) & cls.kind_pet.isin(["anticyclone", "cyclone"])
     obs = {(int(r.platform_number), int(r.cycle_number)):
-           dict(kind=r.kind_pet if s else "outside", lon_c=r.lon_c_pet, lat_c=r.lat_c_pet, radius=r.radius_pet)
+           dict(kind=r.kind_pet if s else "outside", lon_c=r.lon_c_pet, lat_c=r.lat_c_pet, radius=r.radius_pet, amp=r.amp_pet)
            for (_, r), s in zip(cls.iterrows(), strong)}
     kinds = np.array([obs.get((int(p), int(c)), {"kind": "outside"})["kind"] for p, c in zip(meta.platform_number, meta.cycle_number)])
     clim = climatology_at(meta, xr.open_dataset(f"{out}/woa23_theta.nc"))
@@ -322,6 +323,8 @@ def main(out, obs_class, rg_dir="data/obs/rg"):
     S.to_csv(f"{out}/s7_eval_summary.csv", index=False)
     pairs["band_obs"], pairs["band_point"], pairs["band_shifted"] = band(Ao_all), band(Af["point"]), band(Af["shifted"])
     pairs.to_csv(f"{out}/s7_eval_pairs.csv", index=False)  # band_* feed s7e_cluster_ci.py
+    np.savez_compressed(f"{out}/s7_eval_profiles.npz", Ao=Ao_all.astype("float32"), Ap=Af["point"].astype("float32"),
+                        As=Af["shifted"].astype("float32"), depths=DEPTHS)  # rows match s7_eval_pairs.csv; for s7g
     open(f"{out}/s7_eval_report.txt", "w").write("\n".join(lines))
 
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
