@@ -183,6 +183,8 @@ def main(out, obs_class, rg_dir="data/obs/rg"):
     lead0 = pairs[(pairs.lead == 0) & (pairs.kind != "outside")]
     keep = (pairs.lead >= 1).values
     pairs, Tp, Ts, Hb = pairs[keep].reset_index(drop=True), Tp[keep], Ts[keep], Hb[keep]
+    # full-year runs are stored lite (90-460 m); cut the Q1 full-depth runs the same way so every run counts alike (edge levels 90, 460 m fall between lite model levels)
+    Tp[:, (DEPTHS < 100) | (DEPTHS > 450)] = np.nan; Ts[:, (DEPTHS < 100) | (DEPTHS > 450)] = np.nan
     rows = pairs.row.values
     pairs["lead_group"] = pd.cut(pairs.lead, [0, 3, 6, 9], labels=["1-3", "4-6", "7-9"])
     Ao_all = Aobs[rows]

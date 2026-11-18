@@ -5,7 +5,7 @@ Outputs:
   data/poc2/obs_eddy_class.csv   per profile: platform_number, cycle_number, kind_pet, radius_pet, amp_pet,
                                  lon_c_pet, lat_c_pet (column names kept for s7)
 
-  python scripts/poc/s3_obs_eddies.py data/poc2 data/obs/duacs_my_2024q1.nc
+  python scripts/poc/s3_obs_eddies.py data/poc2 data/obs/duacs_my_2024q1.nc [more DUACS files]
 """
 import os, sys
 import numpy as np, pandas as pd, xarray as xr
@@ -15,9 +15,10 @@ from common import load_profiles
 from s6_forecast_eddies import detect
 
 
-def main(out, duacs):
+def main(out, *duacs_files):
     meta = load_profiles(out)
-    adt = xr.open_dataset(duacs).adt
+    adt = xr.concat([xr.open_dataset(f).adt for f in duacs_files], dim="time")
+    adt = adt.sel(time=~adt.indexes["time"].duplicated()).sortby("time")
     lat, lon = adt.latitude.values, adt.longitude.values
     rows, cls = [], []
     for day, prof in meta.groupby("day"):
@@ -49,4 +50,4 @@ def main(out, duacs):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:])

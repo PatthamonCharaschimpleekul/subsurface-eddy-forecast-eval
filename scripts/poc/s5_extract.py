@@ -47,24 +47,35 @@ def save(f, ds):
                         depth=ds.depth.values, lat=ds.latitude.values, lon=ds.longitude.values)
 
 
-def run_one(out, system, start):
+LITE_DEPTH = (90.0, 460.0)  # covers the 100-400 m band with one level either side
+
+
+def run_one(out, system, start, lite=False):
+    """lite: keep only what s7 scores, to save download (measured ~0.53 instead of ~1.6 GB per weekly run):
+    depths 90-460 m and lead 1-9 days from each system's own initial date (AI index 0-8, GLO12 index 1-9)."""
     f = f"{out}/fc/{system}_{start:%Y%m%d}.npz"
     if os.path.exists(f):
         return system, start, 0.0, "skip"
     t0 = time.time()
     ds = open_nowcast(start - pd.Timedelta(days=1)) if system == "nowcast" else open_forecast(system, start)
+    if lite:
+        ds = ds.sel(depth=slice(*LITE_DEPTH))
+        if system != "nowcast":
+            ds = ds.isel(time=slice(1, 10) if system == "glo12" else slice(0, 9))
     save(f, ds)
     return system, start, time.time() - t0, "ok"
 
 
-def main(out, workers):
+def main(out, workers, year=None):
     os.makedirs(f"{out}/fc", exist_ok=True)
-    jobs = [(s, st) for st in POC_STARTS for s in SYSTEMS + ["nowcast"]]
+    starts = POC_STARTS if year is None else pd.date_range(f"{year}-01-01", f"{year}-12-31", freq="W-WED")
+    jobs = [(s, st) for st in starts for s in SYSTEMS + ["nowcast"]]
+    lite = year is not None
 
     def with_retry(job, tries=3):
         for t in range(tries):  # the S3 server drops connections now and then
             try:
-                return run_one(out, *job)
+                return run_one(out, *job, lite=lite)
             except Exception as e:
                 if t == tries - 1:
                     return job[0], job[1], 0.0, f"failed: {type(e).__name__}: {e}"[:200]
@@ -78,4 +89,4 @@ def main(out, workers):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8)
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8, int(sys.argv[3]) if len(sys.argv) > 3 else None)
