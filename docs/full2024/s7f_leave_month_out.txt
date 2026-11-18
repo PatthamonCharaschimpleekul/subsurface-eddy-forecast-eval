@@ -1,0 +1,7 @@
+Slope difference (paired) with each calendar month left out: full / min / max over 12 drops
+
+cyclone     lead all point   xihe   - persistence n=1373  full -0.134  min -0.152  max -0.114  sign kept: True
+cyclone     lead all shifted xihe   - persistence n= 934  full -0.175  min -0.237  max -0.139  sign kept: True
+anticyclone lead 7-9 point   wenhai - persistence n= 297  full +0.109  min +0.075  max +0.128  sign kept: True
+anticyclone lead 7-9 shifted wenhai - persistence n= 206  full +0.091  min +0.055  max +0.110  sign kept: True
+cyclone     lead all point   glonet - persistence n=1373  full -0.085  min -0.103  max -0.065  sign kept: True

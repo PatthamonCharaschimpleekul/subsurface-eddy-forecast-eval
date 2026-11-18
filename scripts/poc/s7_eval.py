@@ -320,7 +320,8 @@ def main(out, obs_class, rg_dir="data/obs/rg"):
                 say(txt)
 
     S.to_csv(f"{out}/s7_eval_summary.csv", index=False)
-    pairs.to_csv(f"{out}/s7_eval_pairs.csv", index=False)
+    pairs["band_obs"], pairs["band_point"], pairs["band_shifted"] = band(Ao_all), band(Af["point"]), band(Af["shifted"])
+    pairs.to_csv(f"{out}/s7_eval_pairs.csv", index=False)  # band_* feed s7e_cluster_ci.py
     open(f"{out}/s7_eval_report.txt", "w").write("\n".join(lines))
 
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
