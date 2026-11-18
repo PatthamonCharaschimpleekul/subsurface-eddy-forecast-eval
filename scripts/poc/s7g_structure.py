@@ -1,10 +1,10 @@
 """S7g: the plan items still missing for 2024 temperature, all from s7_eval outputs (no download).
   A. Core depth: is the forecast eddy shallower or deeper than observed? Composite (not per-pair, which is biased by
-     core offsets) depth of max |anomaly| and anomaly-weighted mean depth (centroid), 100-450 m, forecast minus Argo,
+     core offsets) depth of max |anomaly| and anomaly-weighted mean depth (centroid), 100-400 m, forecast minus Argo,
      95% CI by float bootstrap. Same pairs for forecast and Argo.
   B. Surface vs subsurface for the same eddies (proposal by-product): matched pairs, surface amplitude ratio
      (forecast eddy zos amplitude / observed DUACS amplitude) against the subsurface band slope.
-  C. Class-4-style RMSE and bias of temperature at all Argo profiles, 100-450 m, by system and lead.
+  C. Class-4-style RMSE and bias of temperature at all Argo profiles, 100-400 m, by system and lead.
 Reads s7_eval_pairs.csv and s7_eval_profiles.npz (rows match).
 
   python scripts/poc/s7g_structure.py data/poc2
@@ -44,12 +44,12 @@ def main(out):
     pairs = pd.read_csv(f"{out}/s7_eval_pairs.csv")
     P = np.load(f"{out}/s7_eval_profiles.npz")
     assert len(P["Ao"]) == len(pairs)
-    D = P["depths"]; Z = (D >= 100) & (D <= 450); z = D[Z].astype(float)
+    D = P["depths"]; Z = (D >= 100) & (D <= 400); z = D[Z].astype(float)
     Ao, Ap, As = P["Ao"][:, Z], P["Ap"][:, Z], P["As"][:, Z]
     lines = []
     say = lambda s="": (print(s), lines.append(s))
 
-    say("== A. CORE DEPTH from composites, 100-450 m (forecast minus Argo, m; + = deeper) [95% CI by float]")
+    say("== A. CORE DEPTH from composites, 100-400 m (forecast minus Argo, m; + = deeper) [95% CI by float]")
     for kd in ["anticyclone", "cyclone"]:
         for lg in ["all", "1-3", "4-6", "7-9"]:
             for samp, Af in (("point", Ap), ("shifted", As)):
@@ -89,7 +89,7 @@ def main(out):
                 f"slope {slope(h):.2f} [{np.percentile(bs, 2.5):.2f}, {np.percentile(bs, 97.5):.2f}]")
     T.to_csv(f"{out}/s7g_surface_vs_subsurface.csv", index=False)
 
-    say("\n== C. Temperature RMSE / bias at all Argo profiles, 100-450 m, by lead 1-9 (Class-4 style)")
+    say("\n== C. Temperature RMSE / bias at all Argo profiles, 100-400 m, by lead 1-9 (Class-4 style)")
     E = Ap - Ao
     for s in SYSTEMS:
         r = [np.sqrt(np.nanmean(E[(pairs.system == s).values & (pairs.lead == L).values] ** 2)) for L in range(1, 10)]

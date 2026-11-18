@@ -1,5 +1,5 @@
 """S7i: win rate, "how often is a forecast closer to the Argo profile than another one?"
-Error of one forecast at one profile = RMSE of temperature over 100-450 m (point sampling, what a user gets there).
+Error of one forecast at one profile = RMSE of temperature over 100-400 m (point sampling, what a user gets there).
   A. Each system vs persistence on the same profile and lead (paired; GLO12 matched by run and valid day, so its own
      lead is one day shorter, see s7_eval). Win rate with 95% CI by float bootstrap; 50% = no better than persistence.
   B. Which system is closest: for each profile, run and valid day where all six forecasts exist (AI lead 2-7, since
@@ -24,7 +24,7 @@ def boot_share(win, fl):
 
 def main(out):
     pairs = pd.read_csv(f"{out}/s7_eval_pairs.csv")
-    P = np.load(f"{out}/s7_eval_profiles.npz"); D = P["depths"]; Z = (D >= 100) & (D <= 450)
+    P = np.load(f"{out}/s7_eval_profiles.npz"); D = P["depths"]; Z = (D >= 100) & (D <= 400)
     assert len(P["Ao"]) == len(pairs)
     pairs["err"] = np.sqrt(np.nanmean((P["Ap"][:, Z] - P["Ao"][:, Z]) ** 2, axis=1))
     pairs["start"] = pd.to_datetime(pairs.start)
@@ -35,7 +35,7 @@ def main(out):
     lines = []
     say = lambda s="": (print(s), lines.append(s))
 
-    say("== A. WIN RATE vs persistence: share of profiles where the system is closer to Argo (100-450 m RMSE)")
+    say("== A. WIN RATE vs persistence: share of profiles where the system is closer to Argo (100-400 m RMSE)")
     say("   (same profile, run and valid day; leads on the AI clock; ties count half) [95% CI by float]")
     key = ["row", "start", "valid"]
     per = pairs[pairs.system == "persistence"].set_index(key).err.rename("err_p")

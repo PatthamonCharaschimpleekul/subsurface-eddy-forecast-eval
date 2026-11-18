@@ -85,10 +85,10 @@ s += [P("Abstract", h1), P(
     "85-92% of the observed anomaly strength, except XiHe and GLONET cyclones (74-81%), and none makes eddies shallower. XiHe reproduces cyclones about 13% "
     "weaker than GLO12 and persistence, and this result is robust to the choice of resampling unit and to leaving out "
     "any month. WenHai is the only system that keeps anticyclones clearly better than persistence at 7-9 days "
-    "(regression slope +0.11; win rate 56%). In the 100-450 m layer the forecasts underestimate eddy heat content "
-    "anomalies (about 310-340 kJ/cm2) by 10-18%, and XiHe cyclones by 25%. All systems keep the observed amount of "
-    "subsurface heat per centimetre of sea level within about 10%, except GLONET cyclones (23% less). However, in GLO12 "
-    "the surface error explains as much of the subsurface error as in persistence (R2 about 0.55), whereas in the AI "
+    "(regression slope +0.11; win rate 57%). In the 100-400 m layer the forecasts underestimate eddy heat content "
+    "anomalies (about 270-290 kJ/cm2) by 10-19%, and XiHe cyclones by 26%. All systems keep the observed amount of "
+    "subsurface heat per centimetre of sea level within about 10%, except GLONET cyclones (24% less). However, in GLO12 "
+    "the surface error explains as much of the subsurface error as in persistence (R2 about 0.5), whereas in the AI "
     "systems it explains 0.05-0.28 less, most for XiHe and GLONET: AI subsurface errors are partly decoupled from "
     "their surface errors. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
     "lowest RMSEs, has the weakest cyclones. Surface eddy scores and bulk metrics are therefore not a reliable guide to "
@@ -148,8 +148,8 @@ s += [P("2 Data and Methods", h1), P("2.1 Forecasts", h2), P(
            ["LangYa", "AI (Yang et al., 2024)", "1/12°", "10", "1-7 d"],
            ["Persistence", "GLO12 nowcast held fixed", "1/12°", "10", "1-9 d"]],
           [24 * mm, 52 * mm, 16 * mm, 38 * mm, 22 * mm]),
-    P("<b>Table 1.</b> Forecast systems. All AI systems start from GLO12 nowcasts. The analysis uses 100-450 m because "
-      "April-December runs were stored for 90-460 m only; the observed cores (220 m and 350 m) lie inside.", cap)]
+    P("<b>Table 1.</b> Forecast systems. All AI systems start from GLO12 nowcasts. April-December runs were stored for 90-460 m "
+      "only, so all measures use the 100-400 m band; the observed cores (220 m and 350 m) lie inside.", cap)]
 
 s += [P("2.2 Observations and eddy detection", h2), P(
     "Eddies are detected daily in DUACS absolute dynamic topography (CMEMS multi-year L4 product; Taburet et al., "
@@ -184,7 +184,7 @@ s += [P("2.4 Measures and statistics", h2), P(
     "100-400 m mean anomaly across all profiles of one eddy type and lead group; 1 means the forecast keeps the full "
     "observed anomaly. A ratio at the observed core depth, planned originally, was found to be biased low by small "
     "core-depth offsets and is reported only as a secondary measure. Vertical structure is summarised by the "
-    "anomaly-weighted mean depth of the composite over 100-450 m. Accuracy is measured by profile RMSE over 100-450 m, "
+    "anomaly-weighted mean depth of the composite over 100-400 m. Accuracy is measured by profile RMSE over 100-400 m, "
     "by the CRPS (Hersbach, 2000) of the 100-400 m mean temperature with a 13-point neighbourhood within 25 km (HiRA; "
     "Mittermaier, 2014), and by the win rate, the share of profiles at which a system is closer to Argo than "
     "persistence. Confidence intervals are 95% block-bootstrap intervals with floats as blocks (1,000 resamples). "
@@ -194,12 +194,12 @@ s += [P("2.4 Measures and statistics", h2), P(
     "as resampling units, and keeps its sign when any one month is left out."),
     P("To relate surface and interior, we compute at every in-eddy profile the local sea surface height anomaly "
       "eta' (the field minus a Gaussian large-scale part with sigma = 130 km, half-power wavelength about 700 km like "
-      "the eddy filter) and the 100-450 m mean temperature anomaly T'. The observed pair uses DUACS and Argo; each "
+      "the eddy filter) and the 100-400 m mean temperature anomaly T'. The observed pair uses DUACS and Argo; each "
       "forecast pair uses the forecast's own sea surface height and temperature at the same place and valid day. The "
       "coupling coefficient dT'/deta' is the regression slope of T' on eta'. To test whether a forecast's subsurface "
       "error follows from its surface error, we regress the subsurface error (T'f - T'o) on the surface error "
       "(eta'f - eta'o) and report the explained variance R2. The heat content anomaly of the layer is "
-      "Q' = rho cp times the depth integral of T' over 100-450 m (rho cp = 4.09 x 10<super>6</super> J m<super>-3</super> K<super>-1</super>), "
+      "Q' = rho cp times the depth integral of T' over 100-400 m (rho cp = 4.09 x 10<super>6</super> J m<super>-3</super> K<super>-1</super>), "
       "given in kJ/cm<super>2</super>."),
     P("Two checks bound the method error. At lead 0 the GLO12 initial state matches 87% of observed eddies with a "
       "median centre error of 27 km (persistence 93%, 18 km), which sets the floor of position error from the "
@@ -214,7 +214,7 @@ s += [P("3 Results", h1), P("3.1 Observed eddy structure", h2), P(
 s += [fig("fig2_composites.png", 150, "<b>Figure 2.</b> Composite potential temperature anomaly profiles for Argo "
           "(black) and each forecast at the same profiles, all leads, for anticyclones (left) and cyclones (right), with "
           "point sampling (top) and displacement-corrected sampling (bottom; matched eddies only). Forecasts are scored "
-          "over 100-450 m.")]
+          "over 100-450 m (as stored); all measures use 100-400 m.")]
 
 s += [P("3.2 Strength of the subsurface anomaly", h2), P(
     "Over all leads, the forecasts keep 85-92% of the observed anomaly, with two exceptions (Table 2, Figure 3). XiHe "
@@ -227,7 +227,7 @@ s += [P("3.2 Strength of the subsurface anomaly", h2), P(
     "kept, which for XiHe are presumably its strongest. XiHe cyclones are weak under both (0.74 and 0.75), so even the "
     "eddies that survive XiHe's smoothing have lost a quarter of their subsurface anomaly. The deficit relative to "
     "persistence is present in every quarter of the year (-0.07 to -0.17, all intervals excluding zero)."),
-    P("The 100-450 m layer was imposed by the stored depth range. In the 13 January-March runs, which were stored at "
+    P("The 100-400 m band was fixed before the full-year run and fits the stored depth range. In the 13 January-March runs, which were stored at "
       "full depth, widening the layer to 10-500 m changes every system's strength by at most 0.02 and leaves the ranking "
       "unchanged; the 10-100 m and 400-500 m layers alone give strengths within about 0.1 of the 100-400 m value. The "
       "cyclone anomaly is still about -1.4 °C at 500 m in this subset, so the deep half of cyclones lies partly below the "
@@ -268,15 +268,15 @@ s += [P("Table 3 lists the main differences and how they fare under the robustne
 
 s += [P("3.3 Vertical structure", h2), P(
     "The depth of the maximum anomaly is too flat in the composites to be located better than about ±100 m, so we use "
-    "the anomaly-weighted mean depth. For anticyclones, no system differs from Argo by more than 3 m and all intervals "
-    "include zero. For cyclones, every system, persistence included, places the anomaly 2-7 m deeper than observed "
-    "(AI systems +4 to +7 m with point sampling, persistence +2 to +3 m). These offsets are smaller than the 10 m analysis levels and are "
+    "the anomaly-weighted mean depth. For anticyclones, no system differs from Argo by more than 2 m and all intervals "
+    "include zero. For cyclones, every system, persistence included, places the anomaly 1.5-7 m deeper than observed "
+    "(with point sampling GLO12 +4.9 m, AI systems +3.6 to +6.9 m, persistence +3.0 m). These offsets are smaller than the 10 m analysis levels and are "
     "shared with the initial state. No forecast makes eddies shallower.")]
 
 s += [P("3.4 Surface versus subsurface errors of the same eddies", h2), P(
     "For matched eddies we compare the surface amplitude ratio (forecast eddy amplitude over DUACS amplitude, both from "
-    "the same detector) with the subsurface strength (Figure 4). The two do not agree. XiHe anticyclones have only "
-    "41-54% of the observed surface amplitude, yet a subsurface strength of 0.92-0.93, as high as any system. GLONET "
+    "the same detector) with the subsurface strength (Figure 4). The two do not agree. XiHe anticyclones have a detector amplitude of only "
+    "41-54% of the observed one (Section 3.6 explains why this exceeds the sea level deficit at the profiles), yet a subsurface strength of 0.92-0.93, as high as any system. GLONET "
     "cyclones have a near-normal surface amplitude (0.90) but a subsurface strength of 0.78-0.82. Only XiHe cyclones "
     "are weak at both levels (0.58-0.72 and 0.74-0.75). Across systems and lead groups, surface amplitude and "
     "subsurface strength are correlated for cyclones (Spearman 0.75, p < 0.01, n = 18) but not for anticyclones "
@@ -287,59 +287,70 @@ s += [fig("fig4_surface_subsurface.png", 145, "<b>Figure 4.</b> Surface amplitud
           "Grey lines mark perfect agreement.")]
 
 s += [P("3.5 Accuracy at the profiles", h2), P(
-    "Profile RMSE over 100-450 m grows from about 1.0 °C at day 1 to 1.2-1.4 °C at day 9. From day 5 onward the AI "
-    "systems (1.04-1.26 °C) are below GLO12 (1.21-1.40 °C), in line with published bulk scores; biases are within "
-    "±0.12 °C. CRPS shows that inside anticyclones WenHai is the only system better than persistence (-0.06 over all "
+    "Profile RMSE over 100-400 m grows from about 1.0 °C at day 1 to 1.2-1.4 °C at day 9. From day 5 onward the AI "
+    "systems (1.00-1.31 °C) are mostly below GLO12 (1.23-1.44 °C), in line with published bulk scores; biases are within "
+    "±0.13 °C. CRPS shows that inside anticyclones WenHai is the only system better than persistence (-0.06 over all "
     "leads, -0.17 at 7-9 days, intervals excluding zero); GLONET is worse than persistence outside eddies (+0.08)."),
     P("The win rate gives the same ranking in a form closer to forecast use (Figure 5). Inside anticyclones WenHai is "
-      "closer to Argo than persistence in 55% of cases (56% at 7-9 days). Inside cyclones at 7-9 days GLO12 (62%) and "
-      "WenHai (60%) beat persistence. GLONET loses to persistence in 57-59% of cases inside and outside eddies, and "
+      "closer to Argo than persistence in 54% of cases over all leads (interval including 50%) and in 57% at 7-9 days. "
+      "Inside cyclones at 7-9 days GLO12 and WenHai (both 61%) beat persistence. GLONET loses to persistence in 58-59% of cases inside and outside eddies, and "
       "XiHe loses in 63% of cyclone cases at 1-3 days. When all six forecasts are available (AI leads 2-7), no system is "
-      "the closest much more often than the 16.7% expected by chance; WenHai is the closest in only 11-12% of cases "
+      "the closest much more often than the 16.7% expected by chance; WenHai is the closest in only 12% of cases "
       "although it beats persistence most consistently, while XiHe is the closest in 23% of outside-eddy cases. WenHai "
       "is thus rarely the best single forecast but seldom far off, consistent with smoother fields.")]
 s += [fig("fig5_win_rate.png", 155, "<b>Figure 5.</b> Win rate against persistence (share of profiles at which the "
-          "system is closer to Argo over 100-450 m, same profile, run and valid day) with 95% float-bootstrap intervals. "
+          "system is closer to Argo over 100-400 m, same profile, run and valid day) with 95% float-bootstrap intervals. "
           "50% = no better than persistence.")]
 s += [P("3.6 Coupling between sea level and subsurface heat", h2), P(
-    "Inside observed eddies, Argo and DUACS give 0.14 °C of 100-450 m mean anomaly per centimetre of sea surface "
-    "height anomaly in anticyclones and 0.12 °C/cm in cyclones (r = 0.74 and 0.91). The forecasts reproduce this "
-    "coupling (Figure 7a): their own slopes are within 0.01 °C/cm of the observed ones, except GLONET cyclones "
-    "(0.096 °C/cm, 23% less, interval excluding zero). The relation between surface and interior is therefore kept "
-    "on average. XiHe keeps the observed coupling but reproduces only 69-79% of the observed sea level anomaly at the "
-    "profiles (regression of forecast on observed eta'), against 88-95% for the other systems; its weak cyclones thus "
-    "come mainly from weak eddies at the surface, carried consistently down. GLONET instead keeps the surface signal "
-    "(91%) but puts less heat under it."),
+    "Inside observed eddies, Argo and DUACS give 0.140 °C of 100-400 m mean anomaly per centimetre of sea surface "
+    "height anomaly in anticyclones and 0.126 °C/cm in cyclones (r = 0.73 and 0.91). These slopes are fitted with an "
+    "intercept and so measure co-variation, not the ratio of the eddy-mean anomalies. The forecasts reproduce them "
+    "(Figure 7a): every slope is within 0.011 °C/cm of the observed one, except GLONET cyclones (0.096 °C/cm, 24% less, "
+    "interval excluding zero in all resampling units). The slight deficit of the other systems in cyclones (about "
+    "-0.01 °C/cm) is shared by persistence and therefore comes from the initial state."),
+    P("Three surface measures appear in this paper and should not be confused. The detector amplitude of Section 3.4 "
+      "(41-54% for XiHe anticyclones) is the height difference between an eddy's extremum and its outermost closed "
+      "contour, computed only for matched eddies; smoothing shrinks the outermost contour and lowers it strongly. The "
+      "sea level anomaly eta' at the Argo profiles is less sensitive: its eddy-mean ratio to the observed value is "
+      "0.76 (anticyclones) and 0.72 (cyclones) for XiHe, and 0.85-0.93 for the other systems. The ratio of mean "
+      "subsurface to mean surface anomaly, (mean T'f / mean T'o) / (mean eta'f / mean eta'o), then gives the heat per "
+      "centimetre of the forecast's own eddy-mean sea level relative to the observed value. It is 0.95-1.04 for all "
+      "systems and eddy types except XiHe anticyclones, which carry 13% more heat per centimetre than observed "
+      "(1.13 [1.07, 1.19]): their sea level anomaly is weakened (0.76) more than their interior (0.86). This is the "
+      "same decoupling seen with the detector amplitude in Section 3.4, smaller in size because eta' is less sensitive "
+      "to smoothing. XiHe cyclones are weak at both levels (0.72 and 0.74), so their weakness comes from weak surface "
+      "eddies carried consistently down. GLONET cyclones keep the surface signal (0.88) but put less heat under it."),
     P("The errors behave differently (Figure 7b, Table 4). In persistence, whose errors come only from the eddy having "
-      "moved or changed since the initial day, the surface error explains 50-60% of the subsurface error variance. "
-      "GLO12 is the same (difference from persistence -0.01 [-0.07, +0.05]). In every AI system the share is lower: "
-      "by 0.05-0.06 for WenHai and LangYa, 0.11 for XiHe and 0.21 for GLONET over all eddies, and by up to 0.24-0.28 for "
-      "XiHe and GLONET in single eddy types. The XiHe, GLONET and WenHai-anticyclone reductions hold with floats, eddy-weeks "
-      "and weeks as resampling units and keep their sign when any month is left out; the LangYa reduction (-0.05 to "
-      "-0.07) is borderline, and GLO12 never differs from persistence. A larger part of the AI subsurface error is therefore unrelated to the "
-      "surface error, so a correct surface eddy in an AI forecast is weaker evidence of a correct interior than it is "
-      "in the physics-based forecast."),
+      "moved or changed since the initial day, the surface error explains 47-59% of the subsurface error variance. "
+      "GLO12 is the same (difference from persistence -0.01 [-0.08, +0.05]). In every AI system the share is lower: "
+      "by 0.05-0.06 for WenHai and LangYa, 0.11 for XiHe and 0.20 for GLONET over all eddies, and by up to 0.22-0.28 for "
+      "XiHe and GLONET in single eddy types. The XiHe, GLONET and WenHai-anticyclone reductions hold with floats, "
+      "eddy-weeks and weeks as resampling units and keep their sign when any month is left out; the LangYa reduction "
+      "(-0.05 to -0.07) is borderline, and GLO12 never differs from persistence. A larger part of the AI subsurface error "
+      "is therefore unrelated to the surface error, so a correct surface eddy in an AI forecast is weaker evidence of a "
+      "correct interior than it is in the physics-based forecast."),
     table([["R2 minus persistence", "Anticyclones", "Cyclones", "All eddies"],
-           ["GLO12*", "+0.02 [-0.11, +0.09]", "-0.04 [-0.14, +0.03]", "-0.01 [-0.07, +0.05]"],
-           ["WenHai", "<b>-0.12 [-0.19, -0.05]</b>", "-0.04 [-0.15, +0.02]", "-0.06 [-0.13, -0.00]"],
-           ["XiHe", "<b>-0.24 [-0.32, -0.16]</b>", "<b>-0.14 [-0.31, -0.09]</b>", "<b>-0.11 [-0.23, -0.05]</b>"],
-           ["GLONET", "<b>-0.24 [-0.33, -0.14]</b>", "<b>-0.28 [-0.36, -0.23]</b>", "<b>-0.21 [-0.28, -0.17]</b>"],
-           ["LangYa", "-0.06 [-0.10, -0.01]", "-0.07 [-0.13, -0.01]", "-0.05 [-0.08, -0.01]"]],
+           ["GLO12*", "+0.01 [-0.12, +0.09]", "-0.05 [-0.16, +0.03]", "-0.01 [-0.08, +0.05]"],
+           ["WenHai", "<b>-0.12 [-0.18, -0.06]</b>", "-0.05 [-0.15, +0.02]", "-0.06 [-0.13, -0.01]"],
+           ["XiHe", "<b>-0.23 [-0.30, -0.15]</b>", "<b>-0.14 [-0.31, -0.08]</b>", "<b>-0.11 [-0.23, -0.05]</b>"],
+           ["GLONET", "<b>-0.22 [-0.31, -0.13]</b>", "<b>-0.28 [-0.35, -0.22]</b>", "<b>-0.20 [-0.28, -0.16]</b>"],
+           ["LangYa", "-0.05 [-0.10, -0.00]", "-0.07 [-0.12, -0.02]", "-0.05 [-0.08, -0.00]"]],
           [36 * mm, 42 * mm, 42 * mm, 42 * mm]),
     P("<b>Table 4.</b> Share of subsurface error variance explained by surface error (R2), each system minus "
       "persistence on the same pairs (GLO12 unpaired, *), with 95% float-bootstrap intervals. Bold: Holm-adjusted "
-      "p &lt; 0.01. Persistence R2 = 0.50 (anticyclones), 0.60 (cyclones), 0.58 (all).", cap)]
-s += [fig("fig7_coupling.png", 150, "<b>Figure 7.</b> (a) Coupling coefficient dT'/deta' in each forecast (dots, "
-          "95% float-bootstrap intervals) and in Argo with DUACS at the same profiles (bars). (b) Share of the forecast's "
-          "subsurface error variance explained by its surface error. All leads, point sampling.")]
+      "p &lt; 0.01 with floats as resampling unit. Persistence R2 = 0.47 (anticyclones), 0.59 (cyclones), 0.56 (all).", cap)]
+s += [fig("fig7_coupling.png", 150, "<b>Figure 7.</b> (a) Coupling coefficient dT'/deta' (regression with intercept, "
+          "100-400 m) in each forecast (dots, 95% float-bootstrap intervals) and in Argo with DUACS at the same profiles "
+          "(bars). (b) Share of the forecast's subsurface error variance explained by its surface error. All leads, point "
+          "sampling.")]
 s += [P("3.7 Heat content of eddies", h2), P(
-    "In the 100-450 m layer the observed eddies carry +310 kJ/cm<super>2</super> (anticyclones) and -337 kJ/cm<super>2</super> "
-    "(cyclones) relative to the background. All forecasts underestimate the magnitude: by 12-18% for anticyclones "
-    "(WenHai 12%, GLONET 18%) and by 10-15% for cyclones, except XiHe cyclones, which lose 25% (83 kJ/cm<super>2</super>, "
-    "interval 37-128). The persistence deficit grows with lead in anticyclones, from 7% at 1-3 days to 26% at 7-9 "
-    "days, while WenHai's reaches 15%. Root-mean-square heat content errors are 104-215 kJ/cm<super>2</super>, of the same "
-    "size as the eddy signal itself, which again shows that single-profile accuracy is low and that the composite, "
-    "not the individual eddy, is the scale at which these forecasts can be judged.")]
+    "In the 100-400 m layer the observed eddies carry +269 kJ/cm<super>2</super> (anticyclones) and -286 kJ/cm<super>2</super> "
+    "(cyclones) relative to the background. All forecasts underestimate the magnitude: by 12-19% for anticyclones "
+    "(WenHai 12%, GLONET 19%) and by 10-16% for cyclones, except XiHe cyclones, which lose 26% (73 kJ/cm<super>2</super>, "
+    "interval 33-112). The persistence deficit grows with lead in anticyclones, from 6% at 1-3 days to 26% at 7-9 "
+    "days, while WenHai's reaches 14%. Root-mean-square heat content errors are 95-192 kJ/cm<super>2</super>, of the "
+    "same size as the eddy signal itself, which again shows that single-profile accuracy is low and that the "
+    "composite, not the individual eddy, is the scale at which these forecasts can be judged.")]
 s += [fig("fig6_example_cyclone.png", 165, "<b>Figure 6.</b> Example: zonal temperature sections through an observed "
           "cyclone at 159.2°E, 33.5°N on 18 September 2024 (dashed lines: DUACS radius), with the Argo profiles of seven "
           "floats within ±2 days (left; any latitude inside the eddy) and each forecast at 7-8 day lead. The case was "
@@ -365,14 +376,14 @@ s += [P("4 Discussion", h1), P(
       "like the physics-based GLO12. The asymmetry between eddy types may reflect the deeper cyclone cores (350 m "
       "against 220 m), where AI systems may be less constrained by the surface fields they are trained to predict, "
       "but we cannot test this with one year of data. For XiHe the cause is clearer: it keeps the observed coupling but "
-      "reproduces only 69-79% of the eddy sea level signal and misses a third of the eddies, so its weak cyclones "
+      "reproduces only 72-76% of the eddy sea level signal and misses a third of the eddies, so its weak cyclones "
       "come from smoothing of the sea surface height field, carried consistently into the interior."),
     P("Persistence is a strong baseline below the surface: within six days no system beats it by much, and GLO12 does "
       "not beat it on temperature profiles either, as also found by Zhang et al. (2026). This is expected because the "
       "subsurface anomaly evolves slowly over a few days; only at 7-9 days, when real eddies have moved, do the best "
       "forecasts pull ahead."),
     P("Limitations. (1) One year and one region; replication with 2023 and 2025 is planned. (2) Temperature only; "
-      "salinity is planned. (3) The analysis uses 100-450 m; a full-depth subset (January-March) shows that this does "
+      "salinity is planned. (3) The analysis uses 100-400 m; a full-depth subset (January-March) shows that this does "
       "not change the conclusions, but the mixed layer and the deep part of cyclones are not assessed. (4) Eddies are "
       "detected from sea level, so eddies without a surface signal are missed, and amplitude ratios are relative to "
       "DUACS, which is itself smoothed. (5) GLO12 is compared unpaired because of its different initial date. "

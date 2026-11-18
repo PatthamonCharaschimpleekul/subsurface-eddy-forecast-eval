@@ -176,3 +176,13 @@ least three systems; 2023 would also be out of sample for these three.
 
 **Steric test size (HEAD only, one run, 2 lead days, 0-545 m, T+S+zos):** GLO12 407 MB, LangYa 116, XiHe 80,
 WenHai 40, GLONET 11; total ~654 MB per run. Every 4th week (13 runs) ~8.5 GB; 6 runs ~4 GB.
+
+## One band for all measures (2026-11-18, after review)
+Coupling, heat content, RMSE, win rate and core depth now all use 100-400 m (the primary band fixed before the
+full-year run); earlier sections of this file quote 100-450 m values for these analyses and are superseded by
+docs/full2024/s7g_*, s7i_*, s7j_*, s7k_* and by the manuscript. Changes that matter: WenHai's all-lead win rate in
+anticyclones is 54% with an interval including 50% (7-9 d: 57%, significant); heat content anomalies +269/-286 kJ/cm2,
+XiHe cyclones -26%. New measure: heat per cm of eddy-mean SSH, (mean T'f/mean T'o)/(mean eta'f/mean eta'o):
+0.95-1.04 for all systems except XiHe anticyclones 1.13 [1.07, 1.19] (SSH 0.76 of observed, interior 0.86), which
+reconciles the detector-amplitude result (41-54%) with the unchanged dT'/deta' slope (slope with intercept measures
+co-variation only).

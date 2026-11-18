@@ -1,11 +1,13 @@
 """S7j: does each forecast keep the observed link between sea surface height and subsurface heat inside eddies?
   1. Coupling. At every in-eddy Argo profile: eta' = local SSH anomaly (field minus a Gaussian large-scale part,
-     sigma 130 km, half-power wavelength ~700 km like the eddy detector), T' = 100-450 m mean temperature anomaly.
+     sigma 130 km, half-power wavelength ~700 km like the eddy detector), T' = 100-400 m mean temperature anomaly (the primary band of s7_eval).
      Observed pair: DUACS ADT + Argo. Forecast pair: forecast zos + forecast T at the same place and valid day.
-     Per system: regression slope dT'/deta' (C per cm) and correlation r, vs the observed ones.
+     Per system: regression slope dT'/deta' (C per cm, with intercept: co-variation only) and correlation r, vs the
+     observed ones; and the mean-ratio coupling (mean T'f / mean T'o) / (mean eta'f / mean eta'o), 1 = the forecast
+     carries the observed heat per cm of its own eddy-mean SSH anomaly.
      Error test: how much of the forecast subsurface error (T'f - T'o) is explained by its surface error
      (eta'f - eta'o)? R^2 of that regression; low R^2 = surface and subsurface errors are decoupled.
-  2. Heat content. Q' = rho*cp * integral of T' over 100-450 m (kJ/cm^2), forecast minus Argo: bias, RMSE,
+  2. Heat content. Q' = rho*cp * integral of T' over 100-400 m (kJ/cm^2), forecast minus Argo: bias, RMSE,
      relative error, by eddy type and lead group.
 All CIs: 95% float bootstrap. Local files only.
   python scripts/poc/s7j_ssh_heat.py data/poc2 data/obs/duacs_my_2024q1.nc data/obs/duacs_my_2024rest.nc
@@ -20,7 +22,7 @@ from s5_extract import unpack, Z_SCALE
 
 SIGMA_KM = 130.0
 RHO_CP = 1025 * 3990.0          # J m-3 K-1
-LAYER_M = 350.0                  # 100-450 m
+LAYER_M = 300.0                  # 100-400 m
 SYSTEMS = ["glo12", "wenhai", "xihe", "glonet", "langya", "persistence"]
 rng = np.random.default_rng(0)
 NB = 1000
@@ -58,7 +60,7 @@ def boot(fn, fl, *cols):
 
 def main(out, *duacs):
     pairs = pd.read_csv(f"{out}/s7_eval_pairs.csv")
-    P = np.load(f"{out}/s7_eval_profiles.npz"); D = P["depths"]; Z = (D >= 100) & (D <= 450)
+    P = np.load(f"{out}/s7_eval_profiles.npz"); D = P["depths"]; Z = (D >= 100) & (D <= 400)
     meta = load_profiles(out).reset_index(drop=True)
     pairs["lat"], pairs["lon"] = meta.latitude.values[pairs.row], meta.longitude.values[pairs.row]
     pairs["day"] = meta.day.values[pairs.row]
@@ -99,7 +101,7 @@ def main(out, *duacs):
 
     lines = []
     say = lambda s="": (print(s), lines.append(s))
-    say("== 1. SSH-HEAT COUPLING in eddies (all leads; eta' in cm, T' = 100-450 m mean anomaly in C) [95% CI by float]")
+    say("== 1. SSH-HEAT COUPLING in eddies (all leads; eta' in cm, T' = 100-400 m mean anomaly in C) [95% CI by float]")
     say("   'Argo' row uses DUACS eta' and Argo T' at the same profiles as the system below it.")
     rows = []
     for kd in ["anticyclone", "cyclone", "both"]:
@@ -109,19 +111,23 @@ def main(out, *duacs):
             fl = g.platform_number.values
             eo_, ef_, to_, tf_ = (g[c].values for c in ("eta_o", "eta_f", "To", "Tf"))
             bo, ro = ols(eo_, to_); bf, rf = ols(ef_, tf_)
+            mr = lambda a, b, c, d: (d.mean() / c.mean()) / (b.mean() / a.mean())
             ci = boot(lambda a, b, c, d: np.r_[ols(a, c)[0], ols(b, d)[0], ols(b, d)[0] - ols(a, c)[0], ols(b - a, d - c)[1] ** 2,
-                                               np.polyfit(a, b, 1)[0]], fl, eo_, ef_, to_, tf_)
+                                               np.polyfit(a, b, 1)[0], mr(a, b, c, d), b.mean() / a.mean(), d.mean() / c.mean()],
+                      fl, eo_, ef_, to_, tf_)
             r2 = ols(ef_ - eo_, tf_ - to_)[1] ** 2
             eta_slope = np.polyfit(eo_, ef_, 1)[0]
             say(f"   {s:11s} n={len(g):5d}  Argo dT/deta {bo:.3f} (r {ro:.2f})  forecast {bf:.3f} [{ci[0][1]:.3f},{ci[1][1]:.3f}] "
                 f"(r {rf:.2f})  diff {bf - bo:+.3f} [{ci[0][2]:+.3f},{ci[1][2]:+.3f}]   eta'f on eta'o {eta_slope:.2f}   "
-                f"R2(subsurface err ~ surface err) {r2:.2f} [{ci[0][3]:.2f},{ci[1][3]:.2f}]")
+                f"R2(subsurface err ~ surface err) {r2:.2f} [{ci[0][3]:.2f},{ci[1][3]:.2f}]   mean ratios eta {ef_.mean() / eo_.mean():.2f} "
+                f"T {tf_.mean() / to_.mean():.2f} -> heat per cm {mr(eo_, ef_, to_, tf_):.2f} [{ci[0][5]:.2f},{ci[1][5]:.2f}]")
             rows.append(dict(kind=kd, system=s, n=len(g), b_obs=bo, r_obs=ro, b_fc=bf, b_fc_lo=ci[0][1], b_fc_hi=ci[1][1], r_fc=rf,
                              b_diff=bf - bo, b_diff_lo=ci[0][2], b_diff_hi=ci[1][2], eta_slope=eta_slope, r2_err=r2,
-                             r2_lo=ci[0][3], r2_hi=ci[1][3]))
+                             r2_lo=ci[0][3], r2_hi=ci[1][3], eta_mean_ratio=ef_.mean() / eo_.mean(), T_mean_ratio=tf_.mean() / to_.mean(),
+                             heat_per_cm=mr(eo_, ef_, to_, tf_), heat_per_cm_lo=ci[0][5], heat_per_cm_hi=ci[1][5]))
     C = pd.DataFrame(rows); C.to_csv(f"{out}/s7j_coupling.csv", index=False)
 
-    say("\n== 2. HEAT CONTENT anomaly 100-450 m (kJ/cm2): forecast minus Argo [95% CI by float]")
+    say("\n== 2. HEAT CONTENT anomaly 100-400 m (kJ/cm2): forecast minus Argo [95% CI by float]")
     k = RHO_CP * LAYER_M / 1e7  # C -> kJ/cm2
     pairs["Qo"], pairs["Qf"] = k * pairs.To, k * pairs.Tf
     pairs["lead_group"] = pd.cut(pairs.lead, [0, 3, 6, 9], labels=["1-3", "4-6", "7-9"])
@@ -155,7 +161,7 @@ def main(out, *duacs):
         ax.plot(xx, b * xx + (y[ok].mean() - b * x[ok].mean()), "r", lw=1.2)
         ax.set_title(f"{name}\nslope {b:.3f} C/cm, r {r:.2f}", fontsize=8.5); ax.set_xlabel("eta' (cm)")
         ax.axhline(0, color="0.7", lw=0.6); ax.axvline(0, color="0.7", lw=0.6)
-    axs[0].set_ylabel("100-450 m T' (C)"); axs[0].set_xlim(-60, 60); axs[0].set_ylim(-6, 6)
+    axs[0].set_ylabel("100-400 m T' (C)"); axs[0].set_xlim(-60, 60); axs[0].set_ylim(-6, 6)
     fig.tight_layout(); fig.savefig(f"{out}/s7j_ssh_heat.png", dpi=150)
 
 
