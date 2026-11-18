@@ -1,19 +1,35 @@
-R^2(subsurface error ~ surface error): system minus persistence [95% CI by float], Holm within eddy type
+== A. R^2(subsurface error ~ surface error), system minus persistence: diff, then CI and Holm p per unit, month-out range
 -- anticyclone
-   glo12   - persistence* n=  952  +0.02 [-0.11, +0.09]  p_holm=0.77
-   wenhai  - persistence  n=  938  -0.12 [-0.19, -0.05]  p_holm=0.00
-   xihe    - persistence  n=  938  -0.24 [-0.32, -0.16]  p_holm=0.00
-   glonet  - persistence  n=  936  -0.24 [-0.33, -0.14]  p_holm=0.00
-   langya  - persistence  n=  741  -0.06 [-0.10, -0.01]  p_holm=0.05
+   glo12  * n=  952 +0.02  float[-0.11,+0.09] p=0.77  eddy_week[-0.09,+0.10] p=0.72  week[-0.09,+0.10] p=0.78  month-out -0.02..+0.06 sign kept False
+   wenhai   n=  938 -0.12  float[-0.18,-0.05] p=0.00  eddy_week[-0.21,-0.04] p=0.01  week[-0.21,-0.03] p=0.02  month-out -0.14..-0.07 sign kept True
+   xihe     n=  938 -0.24  float[-0.32,-0.16] p=0.00  eddy_week[-0.32,-0.17] p=0.00  week[-0.30,-0.17] p=0.00  month-out -0.26..-0.22 sign kept True
+   glonet   n=  936 -0.24  float[-0.33,-0.14] p=0.00  eddy_week[-0.31,-0.14] p=0.00  week[-0.32,-0.15] p=0.00  month-out -0.26..-0.20 sign kept True
+   langya   n=  741 -0.06  float[-0.11,-0.01] p=0.06  eddy_week[-0.11,-0.01] p=0.04  week[-0.11,-0.01] p=0.06  month-out -0.07..-0.04 sign kept True
 -- cyclone
-   glo12   - persistence* n= 1378  -0.04 [-0.14, +0.03]  p_holm=0.36
-   wenhai  - persistence  n= 1373  -0.04 [-0.15, +0.02]  p_holm=0.36
-   xihe    - persistence  n= 1373  -0.14 [-0.31, -0.09]  p_holm=0.00
-   glonet  - persistence  n= 1373  -0.28 [-0.36, -0.23]  p_holm=0.00
-   langya  - persistence  n= 1073  -0.07 [-0.13, -0.01]  p_holm=0.04
+   glo12  * n= 1378 -0.04  float[-0.14,+0.03] p=0.44  eddy_week[-0.13,+0.04] p=0.40  week[-0.13,+0.05] p=0.50  month-out -0.10..+0.00 sign kept False
+   wenhai   n= 1373 -0.04  float[-0.15,+0.02] p=0.44  eddy_week[-0.12,+0.02] p=0.40  week[-0.13,+0.03] p=0.50  month-out -0.10..-0.02 sign kept True
+   xihe     n= 1373 -0.14  float[-0.31,-0.08] p=0.00  eddy_week[-0.22,-0.07] p=0.00  week[-0.23,-0.05] p=0.00  month-out -0.19..-0.12 sign kept True
+   glonet   n= 1373 -0.28  float[-0.35,-0.23] p=0.00  eddy_week[-0.37,-0.20] p=0.00  week[-0.37,-0.21] p=0.00  month-out -0.33..-0.24 sign kept True
+   langya   n= 1073 -0.07  float[-0.12,-0.02] p=0.07  eddy_week[-0.12,-0.03] p=0.01  week[-0.11,-0.03] p=0.00  month-out -0.08..-0.05 sign kept True
 -- both
-   glo12   - persistence* n= 2330  -0.01 [-0.07, +0.05]  p_holm=0.83
-   wenhai  - persistence  n= 2311  -0.06 [-0.13, -0.00]  p_holm=0.07
-   xihe    - persistence  n= 2311  -0.11 [-0.23, -0.05]  p_holm=0.00
-   glonet  - persistence  n= 2309  -0.21 [-0.28, -0.17]  p_holm=0.00
-   langya  - persistence  n= 1814  -0.05 [-0.08, -0.01]  p_holm=0.07
+   glo12  * n= 2330 -0.01  float[-0.07,+0.05] p=0.86  eddy_week[-0.06,+0.05] p=0.85  week[-0.07,+0.05] p=0.77  month-out -0.03..+0.01 sign kept False
+   wenhai   n= 2311 -0.06  float[-0.13,-0.01] p=0.06  eddy_week[-0.12,-0.01] p=0.06  week[-0.13,+0.00] p=0.10  month-out -0.10..-0.04 sign kept True
+   xihe     n= 2311 -0.11  float[-0.23,-0.05] p=0.00  eddy_week[-0.17,-0.05] p=0.00  week[-0.17,-0.05] p=0.00  month-out -0.14..-0.10 sign kept True
+   glonet   n= 2309 -0.21  float[-0.29,-0.17] p=0.00  eddy_week[-0.27,-0.15] p=0.00  week[-0.28,-0.15] p=0.00  month-out -0.24..-0.18 sign kept True
+   langya   n= 1814 -0.05  float[-0.08,-0.01] p=0.06  eddy_week[-0.08,-0.02] p=0.01  week[-0.08,-0.02] p=0.02  month-out -0.05..-0.04 sign kept True
+
+== B. coupling slope dT'/deta', forecast minus Argo on the same pairs (C per cm)
+-- anticyclone
+   glo12       n=  952 -0.009  float[-0.022,+0.006] p=1.00  eddy_week[-0.018,-0.000] p=0.28  week[-0.017,-0.002] p=0.03  month-out -0.011..-0.008
+   wenhai      n=  938 -0.003  float[-0.014,+0.011] p=1.00  eddy_week[-0.012,+0.005] p=0.95  week[-0.010,+0.003] p=0.65  month-out -0.005..-0.001
+   xihe        n=  938 -0.001  float[-0.014,+0.013] p=1.00  eddy_week[-0.011,+0.009] p=0.95  week[-0.010,+0.007] p=0.75  month-out -0.003..+0.002
+   glonet      n=  936 -0.008  float[-0.018,+0.004] p=0.85  eddy_week[-0.017,-0.000] p=0.28  week[-0.015,-0.003] p=0.02  month-out -0.009..-0.006
+   langya      n=  741 -0.006  float[-0.019,+0.010] p=1.00  eddy_week[-0.017,+0.004] p=0.83  week[-0.014,+0.002] p=0.47  month-out -0.009..-0.003
+   persistence n=  938 -0.006  float[-0.017,+0.013] p=1.00  eddy_week[-0.015,+0.004] p=0.83  week[-0.012,+0.001] p=0.47  month-out -0.008..-0.002
+-- cyclone
+   glo12       n= 1378 -0.010  float[-0.020,-0.005] p=0.00  eddy_week[-0.016,-0.004] p=0.00  week[-0.017,-0.004] p=0.00  month-out -0.013..-0.006
+   wenhai      n= 1373 -0.010  float[-0.018,-0.006] p=0.00  eddy_week[-0.016,-0.005] p=0.00  week[-0.017,-0.004] p=0.01  month-out -0.013..-0.007
+   xihe        n= 1373 -0.009  float[-0.020,+0.001] p=0.08  eddy_week[-0.015,-0.002] p=0.01  week[-0.016,-0.002] p=0.02  month-out -0.012..-0.006
+   glonet      n= 1373 -0.028  float[-0.033,-0.017] p=0.00  eddy_week[-0.033,-0.023] p=0.00  week[-0.033,-0.023] p=0.00  month-out -0.029..-0.027
+   langya      n= 1073 -0.009  float[-0.015,-0.004] p=0.02  eddy_week[-0.014,-0.003] p=0.00  week[-0.015,-0.003] p=0.01  month-out -0.010..-0.005
+   persistence n= 1373 -0.009  float[-0.016,-0.003] p=0.02  eddy_week[-0.015,-0.003] p=0.01  week[-0.015,-0.002] p=0.02  month-out -0.011..-0.005

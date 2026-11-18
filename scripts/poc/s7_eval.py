@@ -83,14 +83,17 @@ def rg_anomaly_at(meta, rg_dir):
     return out
 
 
-def build_pairs(out, meta, obs, eddies):
-    """One row per (system, profile, lead) with forecast profiles at the point and, if matched, shifted."""
+def build_pairs(out, meta, obs, eddies, starts=None, systems=None):
+    """One row per (system, profile, lead) with forecast profiles at the point and, if matched, shifted.
+    starts / systems: optional subsets (used by s7l_depth_sensitivity)."""
     rows, Tp, Ts, Hb = [], [], [], []
     day_rows = {d: g for d, g in meta.groupby("day")}
-    for system in SYSTEMS:
+    for system in systems or SYSTEMS:
         src = "nowcast" if system == "persistence" else system
         for f in sorted(glob.glob(f"{out}/fc/{src}_*.npz")):
             start = pd.Timestamp(os.path.basename(f).split("_")[1][:8])
+            if starts is not None and start not in starts:
+                continue
             m = np.load(f)
             T = unpack(m["T"], T_SCALE); times = pd.to_datetime(m["times"])
             ic = start if system == "glo12" else start - pd.Timedelta(days=1)

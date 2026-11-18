@@ -155,3 +155,24 @@ interior (hydrostatic/geostrophic balance); AI errors partly do not.
 from 7% (1-3 d) to 26% (7-9 d); WenHai 15% at 7-9 d. RMSE 104-215 kJ/cm2, as large as the signal.
 
 Not yet checked for these two analyses: other bootstrap units and leave-one-month-out.
+
+## Robustness of the coupling results, depth sensitivity, training periods (2026-11-18)
+**Coupling (s7k_r2_diff.py, three resampling units + leave-one-month-out).** R2 reductions vs persistence hold under
+float, eddy-week and week units and keep their sign for every month left out: XiHe (-0.11 all, -0.24 AC, -0.14 C),
+GLONET (-0.21, -0.24, -0.28), WenHai anticyclones (-0.12). LangYa (-0.05 to -0.07) borderline; GLO12 never differs.
+Coupling slope: GLONET cyclones -0.028 C/cm robust in all units; the -0.01 C/cm of the other systems is shared by
+persistence (comes from the initial state).
+
+**XiHe cyclone deficit by quarter** (vs persistence): Q1 -0.08, Q2 -0.13, Q3 -0.07, Q4 -0.17, all CIs exclude 0.
+Vs GLO12 the gap is smaller in Q1 (0.74 vs 0.77) and largest in Q4 (0.74 vs 0.91); Q4 has the most pairs.
+
+**Depth sensitivity (s7l_depth_sensitivity.py, 13 full-depth Jan-Mar runs, LangYa excluded).** 10-500 m vs 100-400 m:
+every system's slope within 0.02, ranking unchanged; 10-100 m and 400-500 m layers within ~0.1. Argo cyclone anomaly
+still about -1.4 C at 500 m in this subset; below 541-644 m the AI systems have no data.
+
+**Training periods (web check).** XiHe GLORYS12 1993-2020; LangYa 1993-2019; GLONET 1993-2017 or 1993-2020 (two
+versions in Mercator slides; paper to confirm); WenHai not confirmed. So 2024 (and 2025) are out of sample for at
+least three systems; 2023 would also be out of sample for these three.
+
+**Steric test size (HEAD only, one run, 2 lead days, 0-545 m, T+S+zos):** GLO12 407 MB, LangYa 116, XiHe 80,
+WenHai 40, GLONET 11; total ~654 MB per run. Every 4th week (13 runs) ~8.5 GB; 6 runs ~4 GB.
