@@ -1,12 +1,40 @@
 # Subsurface structure of forecast eddies
 
 How well do AI and physics-based ocean forecasts reproduce the observed subsurface structure of mesoscale eddies
-over 1-10 day lead times? Kuroshio Extension (25-45N, 130-170E), 2023-2025, 0-500 m, Argo profiles inside
-satellite-detected eddies as truth. Target: AGU (GRL or JGR: Oceans).
+over 1-10 day lead times? Kuroshio Extension (25-45N, 130-170E), 0-500 m, Argo profiles inside satellite-detected
+eddies as truth (composite method: profiles are pooled in eddy coordinates and compared with the forecasts at the
+same places and times). Target: AGU (GRL or JGR: Oceans).
 
 - Plan and proposal: `docs/proposals/` (PDFs), `docs/PIPELINE.md`, `docs/POC_PLAN.md`
-- Scripts: `scripts/`
+- Results: `docs/POC_RESULTS.md` (Jan-Mar 2024), `docs/RESULTS_2024.md` (full year 2024)
+- Scripts: `scripts/` (pilot), `scripts/poc/` (pipeline S2-S7)
 - Data (not in git): `data/`
+
+## Status
+
+Update this table whenever a results doc is written. ⬜ not started · 🟡 in progress · ✅ done
+
+| Stage | Step / script | Status | Latest |
+|---|---|---|---|
+| Plan | proposal, research plan, `docs/PIPELINE.md` | ✅ advisor approved ("ok, you can have a try") | 2026-11-16 · [proposals](docs/proposals/) |
+| Pilot | `scripts/*.py`: data inventory, Argo-in-eddy counts 2023-2025 | ✅ 18,482 profiles, 4,329 in eddies; OceanBench 157/157 runs | 2026-11-16 · [below](#pilot-results-2023-2025) |
+| POC | S2-S7 on 13 runs (Jan-Mar 2024), v1 → v3 | ✅ method fixed: band/slope measure, equal-information leads, displacement correction, ADT detection, HiRA CRPS | 2026-11-18 · [POC_RESULTS](docs/POC_RESULTS.md) |
+| S2 Argo | `s2_argo_profiles.py`, `merge_argo.py` | ✅ 2024: 6,074 QC'd profiles · ⬜ 2023, 2025 | 2026-11-18 |
+| S3 Observed eddies | `s3_obs_eddies.py` (DUACS ADT) | ✅ 2024: 749 profiles in anticyclones, 1,092 in cyclones · ⬜ 2023, 2025 | 2026-11-18 |
+| S4 Climatology | `s4_woa.py` (WOA23) | ✅ 12 months | 2026-11-18 |
+| S5 Forecasts | `s5_extract.py` (GLO12, WenHai, XiHe, GLONET, nowcast) | ✅ 2024 temperature, 52 runs (Apr-Dec stored 90-460 m) · ⬜ 2023, 2025 · ⬜ salinity · ⬜ LangYa | 2026-11-18 |
+| S6 Forecast eddies | `s6_forecast_eddies.py` | ✅ 2024 | 2026-11-18 |
+| S7 Evaluation | `s7_eval.py`: strength, CRPS, RMSE | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md) |
+| S7 Robustness | `s7e_cluster_ci.py`, `s7f_leave_month_out.py` | ✅ headline results hold under 3 bootstrap units and leave-one-month-out | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#robustness-of-the-slope-differences-s7e_cluster_cipy-s7f_leave_month_outpy) |
+| S7 Structure | `s7g_structure.py`: core depth, surface vs subsurface | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#structure-surface-vs-subsurface-rmse-s7g_structurepy-docsfull2024s7g_) |
+| Advisor update | short summary of 2024 results | ⬜ | |
+| Replication | 2023 and 2025 (about 21 GB per year) | ⬜ only if 2024 temperature results are OK | |
+| Salinity | forecast S + Argo S | ⬜ after 2024 temperature | |
+| Paper | figures, draft (GRL or JGR: Oceans) | ⬜ | |
+
+**Current results (2024, temperature):** XiHe cyclones too weak (strength 0.74, -0.13 vs GLO12 and persistence);
+WenHai keeps anticyclones better than persistence at lead 7-9 days; no system makes eddies shallower; surface
+amplitude and RMSE do not predict subsurface eddy strength. Details: [RESULTS_2024](docs/RESULTS_2024.md).
 
 ## Setup
 
@@ -20,6 +48,20 @@ py -3.10 -m venv .venv
 
 `requirements.lock.txt` has the exact versions of a working environment.
 
+## Reproduce 2024
+
+DUACS ADT needs a Copernicus Marine account (files in `data/obs/`). Re-runs skip finished downloads.
+
+```bash
+.venv/Scripts/python scripts/poc/s5_extract.py data/poc2 4 2024
+.venv/Scripts/python scripts/poc/s3_obs_eddies.py data/poc2 data/obs/duacs_my_2024q1.nc data/obs/duacs_my_2024rest.nc
+.venv/Scripts/python scripts/poc/s6_forecast_eddies.py data/poc2
+.venv/Scripts/python scripts/poc/s7_eval.py data/poc2 data/poc2/obs_eddy_class.csv data/obs/rg
+.venv/Scripts/python scripts/poc/s7e_cluster_ci.py data/poc2 data/poc2/obs_eddy_class.csv
+.venv/Scripts/python scripts/poc/s7f_leave_month_out.py data/poc2
+.venv/Scripts/python scripts/poc/s7g_structure.py data/poc2
+```
+
 ## Reproduce the pilot
 
 ```bash
@@ -32,7 +74,9 @@ py -3.10 -m venv .venv
 `count_argo_in_eddies.py` (simplified detector) needs `argo_Y_eddy_class.csv`, which it writes; `pet_classify.py`
 reads that file, so run the simplified count first for each year.
 
-## Pilot results (2023-2025, py-eddy-tracker on NOAA blended SLA, Argo QC applied)
+## Pilot results (2023-2025)
+
+py-eddy-tracker on NOAA blended SLA, Argo QC applied.
 
 | | Count |
 |---|---|
