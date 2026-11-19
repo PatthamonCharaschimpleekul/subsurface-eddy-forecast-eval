@@ -1,20 +1,34 @@
-"""S8: manuscript figures that are not already written by s7_*.
-  fig1_map.png          study region: 2024 mean DUACS ADT contours and Argo profiles by eddy class
-  fig3_strength.png     subsurface strength (band slope, 95% CI) by lead group, system, eddy type, sampling
-  fig5_win_rate.png     win rate vs persistence by lead group
-Other figures are copied from s7 outputs by the manuscript builder.
+"""S8: manuscript figures (all except fig6, which s7h_example_section.py writes).
+  fig1_map.png                 study region: 2024 mean DUACS ADT contours and Argo profiles by eddy class
+  fig2_composites.png          composite anomaly profiles, Argo and each forecast
+  fig3_strength.png            heatmap: strength minus persistence by system and lead group
+  fig4_surface_subsurface.png  surface amplitude ratio vs subsurface strength, one point per system
+  fig5_win_rate.png            heatmap: win rate vs persistence by system and lead group
+  fig7_coupling.png            SSH-heat coupling and R2 of subsurface on surface error
+  fig8_steric.png              steric consistency, day 1 -> day 7, two regions
+Colours: validated colour-blind-safe categorical slots (dataviz reference palette, adjacent CVD dE >= 9.1) for the
+five forecast systems, grey for persistence (the reference), black for Argo; diverging blue-grey-red for differences.
+Every series also carries a text label (axis tick, direct label or cell value), so colour is never the only cue.
   python scripts/poc/s8_figures.py data/poc2 docs/manuscript data/obs/duacs_my_2024q1.nc data/obs/duacs_my_2024rest.nc
+  python scripts/poc/s8_figures.py data/poc2 docs/manuscript            (all but fig1)
 """
 import os, sys
 import numpy as np, pandas as pd, xarray as xr
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
 sys.path.insert(0, os.path.dirname(__file__))
 from common import BOX, load_profiles
 
 SYS = ["glo12", "wenhai", "xihe", "glonet", "langya", "persistence"]
+FC = SYS[:-1]
 LAB = {"glo12": "GLO12", "wenhai": "WenHai", "xihe": "XiHe", "glonet": "GLONET", "langya": "LangYa", "persistence": "Persistence"}
-COL = {"glo12": "#1f77b4", "wenhai": "#ff7f0e", "xihe": "#2ca02c", "glonet": "#d62728", "langya": "#9467bd", "persistence": "#555555"}
-plt.rcParams.update({"font.size": 9, "axes.titlesize": 9.5})
+COL = {"glo12": "#2a78d6", "wenhai": "#eb6834", "xihe": "#1baf7a", "glonet": "#eda100", "langya": "#e87ba4", "persistence": "#7a7a78"}
+WARM, COLD, MID, INK, MUTED = "#e34948", "#2a78d6", "#f0efec", "#1f1f1e", "#6b6b69"
+DIV = LinearSegmentedColormap.from_list("div", [WARM, MID, COLD])  # negative = red (worse), positive = blue (better)
+LEADS = ["1-3", "4-6", "7-9", "all"]
+plt.rcParams.update({"font.size": 9, "axes.titlesize": 9.5, "axes.edgecolor": "0.55", "axes.labelcolor": INK,
+                     "xtick.color": "0.35", "ytick.color": "0.35", "axes.spines.top": False, "axes.spines.right": False})
+rng = np.random.default_rng(0)
 
 
 def fig_map(out, dst, duacs):
@@ -25,57 +39,150 @@ def fig_map(out, dst, duacs):
     cs = ax.contour(adt.longitude, adt.latitude, adt, levels=np.arange(0, 2.0, 0.1), colors="0.6", linewidths=0.6)
     ax.clabel(cs, cs.levels[::3], fmt="%.1f", fontsize=6)
     out_ = ~strong | ~meta.kind_pet.isin(["anticyclone", "cyclone"])
-    ax.scatter(meta.longitude[out_], meta.latitude[out_], s=2, c="0.75", label=f"outside eddies (n={out_.sum()})")
-    for k, c in (("anticyclone", "#c0392b"), ("cyclone", "#2471a3")):
+    ax.scatter(meta.longitude[out_], meta.latitude[out_], s=2, c="0.78", label=f"outside eddies (n={out_.sum()})")
+    for k, c in (("anticyclone", WARM), ("cyclone", COLD)):
         s = strong & (meta.kind_pet == k)
         ax.scatter(meta.longitude[s], meta.latitude[s], s=4, c=c, label=f"inside {k}s (n={s.sum()})")
     ax.set_xlim(BOX["lon0"], BOX["lon1"]); ax.set_ylim(BOX["lat0"], BOX["lat1"])
     ax.set_xlabel("longitude (°E)"); ax.set_ylabel("latitude (°N)"); ax.set_aspect(1 / np.cos(np.radians(35)))
     ax.legend(loc="lower right", fontsize=7, markerscale=3, framealpha=0.9)
-    fig.tight_layout(); fig.savefig(f"{dst}/fig1_map.png", dpi=200)
+    fig.tight_layout(); fig.savefig(f"{dst}/fig1_map.png", dpi=200); plt.close(fig)
+
+
+def fig_composites(out, dst):
+    """fig2: composite anomaly profiles (all leads) at the same profiles; Argo black, persistence grey dashed."""
+    P = pd.read_csv(f"{out}/s7_eval_pairs.csv"); m = np.load(f"{out}/s7_eval_profiles.npz"); z = m["depths"]
+    fig, axs = plt.subplots(2, 2, figsize=(7, 6.4), sharey=True, sharex="col")
+    for col, kd in enumerate(["anticyclone", "cyclone"]):
+        for row, (samp, key) in enumerate([("point", "Ap"), ("displacement-corrected", "As")]):
+            ax = axs[row, col]; base = (P.kind == kd).values & (P.matched.values if row == 1 else True)
+            ax.axvline(0, color="0.8", lw=0.8)
+            ax.plot(np.nanmean(m["Ao"][base & (P.system == "glo12").values], 0), z, color="k", lw=2.4, label="Argo", zorder=5)
+            for s in SYS:
+                sel = base & (P.system == s).values
+                ax.plot(np.nanmean(m[key][sel], 0), z, color=COL[s], lw=1.6 if s != "persistence" else 1.4,
+                        ls="--" if s == "persistence" else "-", label=LAB[s])
+            ax.set_title(f"{kd}s, {samp} sampling"); ax.set_ylim(470, 0)
+            ax.axhspan(100, 400, color="0.94", zorder=0)
+    for ax in axs[1]: ax.set_xlabel("potential temperature anomaly (°C)")
+    for ax in axs[:, 0]: ax.set_ylabel("depth (m)")
+    h, l = axs[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=7, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(f"{dst}/fig2_composites.png", dpi=200); plt.close(fig)
+
+
+def _float_sums(g, f):
+    """per-float sums of obs*fc and obs^2 (for a through-origin slope), indexed by float"""
+    t = pd.DataFrame({"fl": g.platform_number.values, "of": g.band_obs.values * g[f].values, "oo": g.band_obs.values ** 2})
+    return t.groupby("fl")[["of", "oo"]].sum()
+
+
+def strength_diffs(out):
+    """strength (through-origin slope of forecast on observed band anomaly) of each system minus persistence, by
+    eddy type, sampling and lead group; 95% float bootstrap resampling the same floats for both. Cached to CSV."""
+    f = f"{out}/s8_strength_diff.csv"
+    if os.path.exists(f):
+        return pd.read_csv(f)
+    P = pd.read_csv(f"{out}/s7_eval_pairs.csv"); rows = []
+    for kd in ["anticyclone", "cyclone"]:
+        for samp, col in [("point", "band_point"), ("shifted", "band_shifted")]:
+            for lg in LEADS:
+                g = P[(P.kind == kd) & ((P.lead_group == lg) | (lg == "all"))].dropna(subset=["band_obs", col])
+                if samp == "shifted":
+                    g = g[g.matched]
+                ref = _float_sums(g[g.system == "persistence"], col)
+                for s in FC:
+                    a = _float_sums(g[g.system == s], col)
+                    ids = a.index.union(ref.index); A, R = a.reindex(ids, fill_value=0), ref.reindex(ids, fill_value=0)
+                    w = rng.multinomial(len(ids), np.full(len(ids), 1 / len(ids)), size=2000)
+                    d = (w @ A.of.values) / (w @ A.oo.values) - (w @ R.of.values) / (w @ R.oo.values)
+                    v = A.of.sum() / A.oo.sum() - R.of.sum() / R.oo.sum()
+                    rows.append(dict(kind=kd, sampling=samp, leads=lg, system=s, strength=A.of.sum() / A.oo.sum(),
+                                     diff=v, lo=np.percentile(d, 2.5), hi=np.percentile(d, 97.5)))
+    D = pd.DataFrame(rows); D.to_csv(f, index=False); return D
+
+
+def _heat(ax, M, sig, txt, vmax, title):
+    """one heatmap panel: rows = forecast systems, columns = lead groups; text in every cell"""
+    im = ax.imshow(M, cmap=DIV, vmin=-vmax, vmax=vmax, aspect="auto")
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            if np.isnan(M[i, j]):
+                ax.text(j, i, "n/a", ha="center", va="center", fontsize=7, color=MUTED); continue
+            strong = abs(M[i, j]) > 0.55 * vmax
+            ax.text(j, i, txt[i][j] + ("*" if sig[i, j] else ""), ha="center", va="center", fontsize=7.5,
+                    color="white" if strong else INK, fontweight="bold" if sig[i, j] else "normal")
+    ax.set_xticks(range(len(LEADS))); ax.set_xticklabels(["1-3 d", "4-6 d", "7-9 d", "all"])
+    ax.set_yticks(range(len(FC))); ax.set_yticklabels([LAB[s] for s in FC])
+    ax.axvline(2.5, color="white", lw=3)  # set the all-lead column apart
+    ax.set_title(title); ax.tick_params(length=0)
+    for sp in ax.spines.values(): sp.set_visible(False)
+    return im
 
 
 def fig_strength(out, dst):
-    S = pd.read_csv(f"{out}/s7_eval_summary.csv")
-    S = S[S.leads != "all"]
-    fig, axs = plt.subplots(2, 2, figsize=(7, 5.2), sharey=True, sharex=True)
+    D = strength_diffs(out)
+    fig, axs = plt.subplots(2, 2, figsize=(7, 5.0), gridspec_kw=dict(wspace=0.08, hspace=0.35))
     for i, kd in enumerate(["anticyclone", "cyclone"]):
         for j, samp in enumerate(["point", "shifted"]):
-            ax = axs[i, j]
-            for k, s in enumerate(SYS):
-                g = S[(S.kind == kd) & (S.sampling == samp) & (S.system == s)].set_index("leads").reindex(["1-3", "4-6", "7-9"])
-                x = np.arange(3) + (k - 2.5) * 0.09
-                ax.errorbar(x, g.slope, yerr=[g.slope - g.slope_lo, g.slope_hi - g.slope], fmt="o-", ms=3.5, lw=1,
-                            capsize=2, color=COL[s], label=LAB[s])
-            ax.axhline(1, color="0.7", lw=0.8)
-            ax.set_title(f"{kd}s, {'point' if samp == 'point' else 'displacement-corrected'} sampling")
-            ax.set_xticks(range(3)); ax.set_xticklabels(["1-3", "4-6", "7-9"])
-    for ax in axs[1]: ax.set_xlabel("lead (days)")
-    for ax in axs[:, 0]: ax.set_ylabel("strength (regression slope)")
-    axs[0, 1].legend(fontsize=7, ncol=2, loc="lower left")
-    fig.tight_layout(); fig.savefig(f"{dst}/fig3_strength.png", dpi=200)
+            g = D[(D.kind == kd) & (D.sampling == samp)].set_index(["system", "leads"])
+            M = np.array([[g.loc[(s, l), "diff"] for l in LEADS] for s in FC])
+            sig = np.array([[(g.loc[(s, l), "lo"] > 0) or (g.loc[(s, l), "hi"] < 0) for l in LEADS] for s in FC])
+            txt = [[f"{g.loc[(s, l), 'diff']:+.2f}" for l in LEADS] for s in FC]
+            im = _heat(axs[i, j], M, sig, txt, 0.2, f"{kd}s · {'point' if samp == 'point' else 'displacement-corrected'}")
+            if j == 1:
+                axs[i, j].set_yticklabels([])
+    cb = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.02)
+    cb.set_label("strength minus persistence\n(red: weaker, blue: stronger)", fontsize=8); cb.outline.set_visible(False)
+    fig.savefig(f"{dst}/fig3_strength.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 
 def fig_win(out, dst):
-    W = pd.read_csv(f"{out}/s7i_win_vs_persistence.csv"); W = W[W.leads != "all"]
-    fig, axs = plt.subplots(1, 3, figsize=(7.5, 2.8), sharey=True)
+    W = pd.read_csv(f"{out}/s7i_win_vs_persistence.csv")
+    fig, axs = plt.subplots(1, 3, figsize=(7.6, 2.5), sharey=True)
     for ax, kd in zip(axs, ["anticyclone", "cyclone", "outside"]):
-        for k, s in enumerate(SYS[:-1]):
-            g = W[(W.kind == kd) & (W.system == s)].set_index("leads").reindex(["1-3", "4-6", "7-9"])
-            x = np.arange(3) + (k - 2) * 0.09
-            ax.errorbar(x, 100 * g.win_vs_persistence, yerr=[100 * (g.win_vs_persistence - g.lo), 100 * (g.hi - g.win_vs_persistence)],
-                        fmt="o-", ms=3.5, lw=1, capsize=2, color=COL[s], label=LAB[s])
-        ax.axhline(50, color="0.5", lw=0.8, ls="--")
-        ax.set_title({"anticyclone": "inside anticyclones", "cyclone": "inside cyclones", "outside": "outside eddies"}[kd])
-        ax.set_xticks(range(3)); ax.set_xticklabels(["1-3", "4-6", "7-9"]); ax.set_xlabel("lead (days)")
-    axs[0].set_ylabel("win rate vs persistence (%)"); axs[0].legend(fontsize=6.5, loc="lower right")
-    fig.tight_layout(); fig.savefig(f"{dst}/fig5_win_rate.png", dpi=200)
+        g = W[W.kind == kd].set_index(["system", "leads"])
+        get = lambda s, l, c: g.loc[(s, l), c] if (s, l) in g.index else np.nan
+        M = np.array([[100 * get(s, l, "win_vs_persistence") - 50 for l in LEADS] for s in FC])
+        sig = np.array([[(get(s, l, "lo") > 0.5) or (get(s, l, "hi") < 0.5) for l in LEADS] for s in FC])
+        txt = [[f"{100 * get(s, l, 'win_vs_persistence'):.0f}%" for l in LEADS] for s in FC]
+        im = _heat(ax, M, sig, txt, 15, {"anticyclone": "inside anticyclones", "cyclone": "inside cyclones", "outside": "outside eddies"}[kd])
+    cb = fig.colorbar(im, ax=axs, shrink=0.9, pad=0.02)
+    cb.set_label("win rate minus 50%\n(blue: beats persistence)", fontsize=8); cb.outline.set_visible(False)
+    fig.savefig(f"{dst}/fig5_win_rate.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 
-if __name__ == "__main__":
-    out, dst, *duacs = sys.argv[1:]
-    os.makedirs(dst, exist_ok=True)
-    fig_map(out, dst, duacs); fig_strength(out, dst); fig_win(out, dst)
+def fig_surface(out, dst):
+    """fig4: one point per system (all leads, matched eddies): median surface amplitude ratio vs subsurface strength
+    (displacement-corrected), 95% float bootstrap on both axes, direct labels."""
+    P = pd.read_csv(f"{out}/s7_eval_pairs.csv")
+    M = P[P.matched & (P.kind != "outside")].dropna(subset=["band_obs", "band_shifted", "fc_amp_m", "obs_amp_m"]).copy()
+    M["ar"] = M.fc_amp_m / M.obs_amp_m
+    fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.4), sharey=True)
+    pos = {"anticyclone": {"xihe": (0.50, 0.955), "glonet": (0.62, 0.845), "langya": (0.92, 0.845), "wenhai": (0.66, 0.965),
+                           "glo12": (0.93, 0.975), "persistence": (0.95, 0.905)},
+           "cyclone": {"xihe": (0.75, 0.72), "glonet": (0.75, 0.80), "langya": (1.0, 0.84), "wenhai": (0.76, 0.93),
+                       "glo12": (1.0, 0.96), "persistence": (0.84, 0.995)}}
+    for ax, kd in zip(axs, ["anticyclone", "cyclone"]):
+        ax.axhline(1, color="0.85", lw=0.8); ax.axvline(1, color="0.85", lw=0.8)
+        ax.plot([0.3, 1.1], [0.3, 1.1], color="0.85", lw=0.8, ls=":")
+        for s in SYS:
+            g = M[(M.kind == kd) & (M.system == s)]; fl = g.platform_number.values; ids = np.unique(fl)
+            ix = {q: np.flatnonzero(fl == q) for q in ids}
+            fn = lambda j: (np.median(g.ar.values[j]), (g.band_obs.values[j] * g.band_shifted.values[j]).sum() / (g.band_obs.values[j] ** 2).sum())
+            x, y = fn(np.arange(len(g)))
+            bs = np.array([fn(np.concatenate([ix[q] for q in rng.choice(ids, len(ids))])) for _ in range(500)])
+            ex, ey = np.percentile(bs[:, 0], [2.5, 97.5]), np.percentile(bs[:, 1], [2.5, 97.5])
+            ax.errorbar(x, y, xerr=[[x - ex[0]], [ex[1] - x]], yerr=[[y - ey[0]], [ey[1] - y]], fmt="o", ms=6, color=COL[s],
+                        mec="white", mew=1, elinewidth=0.8, ecolor=COL[s], alpha=0.95, capsize=0, zorder=3)
+            tx, ty = pos[kd][s]
+            ax.annotate(LAB[s], (x, y), xytext=(tx, ty), fontsize=7.5, color=INK, ha="center", va="center",
+                        arrowprops=dict(arrowstyle="-", color="0.6", lw=0.6, shrinkA=2, shrinkB=4))
+        ax.set_xlim(0.35, 1.05); ax.set_ylim(0.65, 1.02)
+        ax.set_title(f"{kd}s (all leads, matched eddies)"); ax.set_xlabel("surface amplitude ratio (forecast / DUACS)")
+    axs[0].set_ylabel("subsurface strength\n(displacement-corrected)")
+    axs[0].text(0.37, 0.67, "dotted: equal surface and subsurface loss", fontsize=6.5, color=MUTED)
+    fig.tight_layout(); fig.savefig(f"{dst}/fig4_surface_subsurface.png", dpi=200); plt.close(fig)
 
 
 def fig_coupling(out, dst):
@@ -84,46 +191,49 @@ def fig_coupling(out, dst):
     fig, axs = plt.subplots(1, 2, figsize=(7.5, 3))
     for j, kd in enumerate(["anticyclone", "cyclone"]):
         g = C[C.kind == kd].set_index("system").reindex(SYS); x = np.arange(len(SYS)) + (j - 0.5) * 0.3
-        c = "#c0392b" if kd == "anticyclone" else "#2471a3"
-        axs[0].errorbar(x, g.b_fc, yerr=[g.b_fc - g.b_fc_lo, g.b_fc_hi - g.b_fc], fmt="o", ms=4, capsize=2, color=c, label=f"{kd}s")
-        axs[0].hlines(g.b_obs, x - 0.13, x + 0.13, color=c, lw=2, alpha=0.5)
-        axs[1].errorbar(x, g.r2_err, yerr=[g.r2_err - g.r2_lo, g.r2_hi - g.r2_err], fmt="o", ms=4, capsize=2, color=c, label=f"{kd}s")
+        c = WARM if kd == "anticyclone" else COLD
+        axs[0].errorbar(x, g.b_fc, yerr=[g.b_fc - g.b_fc_lo, g.b_fc_hi - g.b_fc], fmt="o", ms=4, capsize=0, color=c, label=f"{kd}s")
+        axs[0].hlines(g.b_obs, x - 0.13, x + 0.13, color=c, lw=2, alpha=0.45)
+        axs[1].errorbar(x, g.r2_err, yerr=[g.r2_err - g.r2_lo, g.r2_hi - g.r2_err], fmt="o", ms=4, capsize=0, color=c, label=f"{kd}s")
     for ax in axs:
         ax.set_xticks(range(len(SYS))); ax.set_xticklabels([LAB[s] for s in SYS], rotation=30, fontsize=8)
-    axs[0].set_ylabel("dT'/d$\eta$' (°C per cm)"); axs[0].set_title("(a) heat per cm of SSH (bars: Argo + DUACS)")
+    axs[0].set_ylabel("dT'/d$\\eta$' (°C per cm)"); axs[0].set_title("(a) heat per cm of SSH (bars: Argo + DUACS)")
     axs[1].set_ylabel("R$^2$"); axs[1].set_title("(b) subsurface error explained by surface error")
-    axs[1].legend(fontsize=7)
-    fig.tight_layout(); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200)
-
-
-if __name__ == "__main__" and len(sys.argv) > 2:
-    fig_coupling(sys.argv[1], sys.argv[2])
+    h, l = axs[1].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200); plt.close(fig)
 
 
 def fig_steric(out, dst):
-    """fig8: steric consistency in two regions (rows): share of eddy-scale SSH variance not explained by the forecast's
-    own steric height, and amplitude ratio SD(h')/SD(SSH'), day 1 (open) vs day 7 (filled)."""
-    sy = [s for s in SYS if s != "persistence"]
+    """fig8: steric consistency in two regions (rows), day 1 -> day 7 as an arrow per system: share of eddy-scale SSH
+    variance not explained by the forecast's own steric height, and amplitude ratio SD(h')/SD(SSH')."""
     fig, axs = plt.subplots(2, 2, figsize=(7.5, 5.4), sharex=True)
     for row, (tag, reg) in enumerate([("", "Kuroshio Extension"), ("_gs", "Gulf Stream")]):
         R = pd.read_csv(f"{out}/s7n_steric_fields{tag}.csv"); R = R[R["sub"] == "all"].copy(); R["amp"] = R.slope / R.r
-        for j, (k, lab) in enumerate([(0, "day 1"), (1, "day 7 (LangYa day 6)")]):
-            for i, s in enumerate(sy):
-                v = R[(R.system == s) & (R.k == k)].groupby("start")
-                for ax, c, scale in ((axs[row, 0], "unexplained", 100), (axs[row, 1], "amp", 1)):
-                    a = v[c].mean() * scale
+        for col, (c, scale) in enumerate([("unexplained", 100), ("amp", 1)]):
+            ax = axs[row, col]
+            for i, s in enumerate(FC):
+                v = []
+                for k, dx in ((0, -0.12), (1, 0.12)):
+                    a = R[(R.system == s) & (R.k == k)].groupby("start")[c].mean() * scale
                     bs = [a.sample(len(a), replace=True, random_state=n).mean() for n in range(500)]
-                    ax.errorbar(i + (j - 0.5) * 0.3, a.mean(), yerr=[[a.mean() - np.percentile(bs, 2.5)], [np.percentile(bs, 97.5) - a.mean()]],
-                                fmt="o" if k == 0 else "s", color=COL[s], mfc="white" if k == 0 else COL[s], ms=5, capsize=2,
-                                label=lab if (i == 0 and row == 0) else None)
-        p0, p1 = ("a", "b") if row == 0 else ("c", "d")
-        axs[row, 0].set_ylabel("%"); axs[row, 0].set_title(f"({p0}) {reg}: SSH variance not explained", fontsize=9)
-        axs[row, 1].set_ylabel("SD(steric) / SD(SSH)"); axs[row, 1].set_title(f"({p1}) {reg}: amplitude ratio", fontsize=9)
+                    ax.errorbar(i + dx, a.mean(), yerr=[[a.mean() - np.percentile(bs, 2.5)], [np.percentile(bs, 97.5) - a.mean()]],
+                                fmt="o" if k == 0 else "s", color=COL[s], mfc="white" if k == 0 else COL[s], ms=5, capsize=0, zorder=3)
+                    v.append(a.mean())
+                ax.annotate("", xy=(i + 0.12, v[1]), xytext=(i - 0.12, v[0]),
+                            arrowprops=dict(arrowstyle="-|>", color=COL[s], lw=1.2, shrinkA=4, shrinkB=4))
+            ax.set_title(f"({'abcd'[2 * row + col]}) {reg}: " + ("SSH variance not explained" if col == 0 else "amplitude ratio"), fontsize=9)
+            ax.set_ylabel("%" if col == 0 else "SD(steric) / SD(SSH)")
     for ax in axs[1]:
-        ax.set_xticks(range(len(sy))); ax.set_xticklabels([LAB[s] for s in sy], fontsize=8)
-    axs[0, 0].legend(fontsize=7, loc="upper left")
-    fig.tight_layout(); fig.savefig(f"{dst}/fig8_steric.png", dpi=200)
+        ax.set_xticks(range(len(FC))); ax.set_xticklabels([LAB[s] for s in FC], fontsize=8)
+    axs[0, 0].text(0.02, 0.95, "open: day 1  →  filled: day 7 (LangYa day 6)", transform=axs[0, 0].transAxes, fontsize=7, color=MUTED, va="top")
+    fig.tight_layout(); fig.savefig(f"{dst}/fig8_steric.png", dpi=200); plt.close(fig)
 
 
-if __name__ == "__main__" and len(sys.argv) > 2:
-    fig_steric(sys.argv[1], sys.argv[2])
+if __name__ == "__main__":
+    out, dst, *duacs = sys.argv[1:]
+    os.makedirs(dst, exist_ok=True)
+    if duacs:
+        fig_map(out, dst, duacs)
+    for fn in (fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_steric):
+        fn(out, dst); print(fn.__name__, "done", flush=True)

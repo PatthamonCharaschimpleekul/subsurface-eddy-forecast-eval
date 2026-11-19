@@ -232,8 +232,8 @@ s += [P("3 Results", h1), P("3.1 Observed eddy structure", h2), P(
     "and sign, but smaller amplitude.")]
 s += [fig("fig2_composites.png", 150, "<b>Figure 2.</b> Composite potential temperature anomaly profiles for Argo "
           "(black) and each forecast at the same profiles, all leads, for anticyclones (left) and cyclones (right), with "
-          "point sampling (top) and displacement-corrected sampling (bottom; matched eddies only). Forecasts are "
-          "plotted over the extracted 90-460 m range; all measures use 100-400 m.")]
+          "point sampling (top) and displacement-corrected sampling (bottom; matched eddies only); persistence dashed. "
+          "Forecasts are plotted over the extracted 90-460 m range; the shaded 100-400 m band is used in all measures.")]
 
 s += [P("3.2 Strength of the subsurface anomaly", h2), P(
     "Over all leads, the forecasts keep 85-92% of the observed anomaly, with two exceptions (Table 2, Figure 3). XiHe "
@@ -262,8 +262,10 @@ s += [P("3.2 Strength of the subsurface anomaly", h2), P(
     P("<b>Table 2.</b> Subsurface strength (regression slope of forecast on observed 100-400 m anomaly, all leads) with "
       "95% float-bootstrap intervals. 1 = observed strength. n = 741-952 pairs for anticyclones and 1,073-1,378 for "
       "cyclones (point sampling).", cap)]
-s += [fig("fig3_strength.png", 145, "<b>Figure 3.</b> Subsurface strength by lead group with 95% float-bootstrap "
-          "intervals. Symbols are offset horizontally for legibility. LangYa's 7-9 day group contains lead 7 only.")]
+s += [fig("fig3_strength.png", 145, "<b>Figure 3.</b> Subsurface strength of each forecast minus that of persistence, by "
+          "lead group and over all leads (red: weaker than persistence; blue: stronger). Bold with * marks a 95% "
+          "float-bootstrap interval that excludes zero (not corrected for multiple testing; the Holm-corrected tests are "
+          "in Table 3). LangYa's 7-9 day group contains lead 7 only. Absolute strengths are given in Table 2.")]
 
 s += [P("Table 3 lists the main differences and how they fare under the robustness checks. XiHe cyclones are 0.13 weaker than both "
         "GLO12 and persistence (0.15-0.17 after displacement correction), with p < 0.05 for every resampling unit and "
@@ -302,8 +304,9 @@ s += [P("3.4 Surface versus subsurface errors of the same eddies", h2), P(
     "(0.09, p = 0.74). Pooled over all pairs, binning by surface amplitude ratio shows no monotonic relation with "
     "subsurface strength.")]
 s += [fig("fig4_surface_subsurface.png", 145, "<b>Figure 4.</b> Surface amplitude ratio against subsurface strength "
-          "(displacement-corrected) for matched eddies; each line joins one system's lead groups 1-3, 4-6 and 7-9 days. "
-          "Grey lines mark perfect agreement.")]
+          "(displacement-corrected) for matched eddies, one point per system over all leads, with 95% float-bootstrap "
+          "intervals on both axes. Grey lines mark perfect agreement; the dotted line marks equal loss at the surface and "
+          "below it. XiHe anticyclones lose half of their surface amplitude but keep their interior.")]
 
 s += [P("3.5 Accuracy at the profiles", h2), P(
     "Profile RMSE over 100-400 m grows from about 1.0 °C at day 1 to 1.2-1.4 °C at day 9. From day 5 onward the AI "
@@ -318,8 +321,9 @@ s += [P("3.5 Accuracy at the profiles", h2), P(
       "although it beats persistence most consistently, while XiHe is the closest in 23% of outside-eddy cases. WenHai "
       "is thus rarely the best single forecast but seldom far off, consistent with smoother fields.")]
 s += [fig("fig5_win_rate.png", 155, "<b>Figure 5.</b> Win rate against persistence (share of profiles at which the "
-          "system is closer to Argo over 100-400 m, same profile, run and valid day) with 95% float-bootstrap intervals. "
-          "50% = no better than persistence.")]
+          "system is closer to Argo over 100-400 m, same profile, run and valid day), by lead group and over all leads. "
+          "Blue: beats persistence; red: loses to it; 50% = no better than persistence. Bold with * marks a 95% "
+          "float-bootstrap interval that excludes 50%.")]
 s += [fig("fig6_example_cyclone.png", 165, "<b>Figure 6.</b> Example: zonal temperature sections through an observed "
           "cyclone at 159.2°E, 33.5°N on 18 September 2024 (dashed lines: DUACS radius), with the Argo profiles of seven "
           "floats within ±2 days (left; any latitude inside the eddy) and each forecast at 7-8 day lead. The case was "
@@ -442,7 +446,7 @@ s += [P("3.8 Hydrostatic consistency of each forecast", h2), P(
 s += [fig("fig8_steric.png", 150, "<b>Figure 8.</b> Steric consistency of each forecast with itself in the Kuroshio Extension (a, b) and the "
           "Gulf Stream (c, d): (a, c) share of eddy-scale sea level variance not explained by the steric height of its own "
           "0-541 m temperature and salinity, and (b, d) amplitude ratio SD(steric height)/SD(sea level), at day 1 (open) "
-          "and day 7 (filled; LangYa day 6). Means over 13 runs with 95% bootstrap intervals over runs; paired "
+          "and day 7 (filled; LangYa day 6), joined by an arrow. Means over 13 runs with 95% bootstrap intervals over runs; paired "
           "differences from GLO12 are given in the text.")]
 s += [P("3.9 Salinity against Argo (pilot)", h2), P(
     "The fields stored for the steric test also allow a first check of forecast salinity against Argo without further "
