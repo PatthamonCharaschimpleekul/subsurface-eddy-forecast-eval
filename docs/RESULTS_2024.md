@@ -194,3 +194,12 @@ at 1-3 d +0.08 and +0.07); WenHai -0.05, LangYa -0.01, GLONET anticyclones -0.05
 (extra subsurface error the surface does not show) only in XiHe and GLONET; WenHai/LangYa R2 drops = smaller errors.
 GLONET cyclones by distance from observed centre: core (r/R<0.5) T 0.80 vs eta 0.89, rim T 0.97 vs eta 0.86 -> it
 flattens the cold core, not the sea level; explains through-origin 0.79 and low slope vs eddy-mean ratio ~0.96.
+
+## Steric consistency test (s5b_steric_extract.py, s7n_steric.py; 2026-11-19)
+13 runs (every 4th week), day 1 and day 7 (LangYa day 6), each forecast's own T, S (0-541 m) -> steric height,
+1/4 deg, same Gaussian high-pass as zos. Download ~8.5 GB (65 files).
+Share of eddy-scale SSH variance NOT explained by own steric height: GLO12 13% (day 1 and day 7), WenHai and LangYa
+the same (<=0.4 pt). XiHe day 7 20% (+7.0 [+5.3, +8.7] pt vs GLO12), GLONET 25% (+11.6 [+10.3, +13.0]); day 1 both
+close to GLO12. Steric per unit SSH: XiHe day 1 0.61 vs 0.56 (SSH damped relative to interior from day 1), GLONET day 7
+0.51 vs 0.56 (too little density anomaly under SSH). Mainly thermosteric; T-S correlation within 0.02 of GLO12.
+Independent confirmation of the residual-SD result: decoupling only in XiHe and GLONET, and it grows over the forecast.

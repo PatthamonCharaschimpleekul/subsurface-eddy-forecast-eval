@@ -30,6 +30,7 @@ Update this table whenever a results doc is written. ⬜ not started · 🟡 in 
 | S7 Example section | `s7h_example_section.py` (proposal figure 4) | ✅ working version | 2026-11-18 · [figures](docs/full2024/) |
 | S7 Win rate | `s7i_win_rate.py`: how often each forecast beats persistence / is closest | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#win-rate-s7i_win_ratepy-how-often-is-a-forecast-closer-to-argo-than-persistence) |
 | S7 SSH-heat coupling | `s7j_ssh_heat.py`, `s7k_r2_diff.py`: heat per cm SSH, error coupling, eddy heat content | ✅ 2024 temperature | 2026-11-18 · [RESULTS_2024](docs/RESULTS_2024.md#sea-level-vs-subsurface-heat-and-eddy-heat-content-s7j_ssh_heatpy-s7k_r2_diffpy) |
+| S7 Steric test | `s5b_steric_extract.py`, `s7n_steric.py`: each forecast's SSH vs its own T,S steric height | ✅ 13 runs, day 1 and 7 (~8.5 GB) | 2026-11-19 · [RESULTS_2024](docs/RESULTS_2024.md#steric-consistency-test-s5b_steric_extractpy-s7n_stericpy-2026-11-19) |
 | Advisor update | short summary of 2024 results | skipped (user decision, 2026-11-18) | |
 | Replication | 2023 and 2025 (about 28 GB per year) | ⬜ only if 2024 temperature results are OK | |
 | Salinity | forecast S + Argo S | ⬜ after 2024 temperature | |

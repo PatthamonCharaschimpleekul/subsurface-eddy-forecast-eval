@@ -70,8 +70,8 @@ s += [P("Subsurface Structure of Mesoscale Eddies in AI and Physics-Based Ocean 
 s += [P("Key Points", h1),
       B("Argo composites of 1,841 in-eddy profiles show that forecasts keep 85-92% of the subsurface eddy anomaly; "
         "XiHe cyclones lose a quarter of their heat content"),
-      B("AI forecasts keep the observed heat per centimetre of sea level, but XiHe and GLONET carry subsurface errors "
-        "unrelated to their surface errors, which GLO12 does not"),
+      B("XiHe and GLONET drift out of hydrostatic consistency: by day 7, 20-25% of their eddy-scale sea level is not "
+        "explained by their own temperature and salinity, against 13% in GLO12"),
       B("Surface eddy scores and profile RMSE therefore do not indicate how well AI forecasts reproduce eddies below the surface")]
 
 s += [P("Abstract", h1), P(
@@ -91,7 +91,10 @@ s += [P("Abstract", h1), P(
     "the surface error explains as much of the subsurface error as in persistence (R2 about 0.5), whereas in the AI "
     "systems it explains 0.05-0.28 less. For XiHe and GLONET this is real decoupling: they carry 0.06-0.08 °C more "
     "subsurface error unrelated to the surface than persistence, already at 1-3 day leads; for WenHai and LangYa it "
-    "only reflects smaller total errors. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
+    "only reflects smaller total errors. A steric test on the forecasts' own temperature and salinity confirms the "
+    "mechanism: in GLO12, WenHai and LangYa 13% of the eddy-scale sea level variance is not explained by the steric "
+    "height of the upper 541 m at both day 1 and day 7, whereas in XiHe and GLONET this share grows to 20% and 25% by "
+    "day 7. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
     "lowest RMSEs, has the weakest cyclones. Surface eddy scores and bulk metrics are therefore not a reliable guide to "
     "the subsurface skill of AI forecasts.")]
 
@@ -202,6 +205,17 @@ s += [P("2.4 Measures and statistics", h2), P(
       "(eta'f - eta'o) and report the explained variance R2. The heat content anomaly of the layer is "
       "Q' = rho cp times the depth integral of T' over 100-400 m (rho cp = 4.09 x 10<super>6</super> J m<super>-3</super> K<super>-1</super>), "
       "given in kJ/cm<super>2</super>."),
+    P("Finally, a steric test checks each forecast against itself, without observations. For 13 runs (every fourth "
+      "week of 2024) and two valid days per run (day 1 and day 7; day 6 for LangYa), we computed from each forecast's own "
+      "potential temperature and salinity the steric height of the 0-541 m column (the specific volume anomaly "
+      "integrated over pressure with TEOS-10, divided by g; all systems have a level at 541 m, so all are truncated "
+      "alike), and its thermosteric and halosteric parts (salinity or temperature held at the box-mean profile). "
+      "Steric height and the forecast's sea surface height were averaged to 1/4° and high-passed with the same filter "
+      "as eta', so no climatology is needed and the two sides are treated identically. Over all ocean points that "
+      "reach 541 m we report the share of sea level variance not explained by the steric height (1 - r<super>2</super>) and "
+      "the regression slope of steric height on sea level, and compare each AI system with GLO12 on the same runs "
+      "(bootstrap over runs). Sea level not explained by the upper 541 m includes deeper steric and barotropic "
+      "contributions, so the absolute values matter less than the difference from GLO12."),
     P("Two checks bound the method error. At lead 0 the GLO12 initial state matches 87% of observed eddies with a "
       "median centre error of 27 km (persistence 93%, 18 km), which sets the floor of position error from the "
       "detection itself. A synthetic forecast equal to the observed anomaly plus 0.5 °C noise returns a slope of "
@@ -371,6 +385,26 @@ s += [P("3.7 Heat content of eddies", h2), P(
     "days, while WenHai's reaches 14%. Root-mean-square heat content errors are 95-192 kJ/cm<super>2</super>, of the "
     "same size as the eddy signal itself, which again shows that single-profile accuracy is low and that the "
     "composite, not the individual eddy, is the scale at which these forecasts can be judged.")]
+s += [P("3.8 Hydrostatic consistency of each forecast", h2), P(
+    "The steric test asks whether each forecast's sea level agrees with the density of its own water column (Figure "
+    "8). In GLO12, 13% of the eddy-scale sea level variance is not explained by the steric height of the upper 541 m, "
+    "at day 1 and at day 7 alike; the rest of the sea level is carried by deeper layers and barotropic flow. WenHai "
+    "and LangYa are indistinguishable from GLO12 at both days (differences of at most 0.4 percentage points). XiHe "
+    "and GLONET start close to GLO12, since all systems start from the same analysis, but drift away during the "
+    "forecast: by day 7 the unexplained share is 20% in XiHe (+7.0 points [+5.3, +8.7] relative to GLO12) and 25% in "
+    "GLONET (+11.6 [+10.3, +13.0]); at eddy points (|eta'| &gt; 5 cm) the increases are +5.3 and +9.3 points. The "
+    "slope adds the direction. At day 1 XiHe already has 9% more steric height per unit sea level than GLO12 "
+    "(0.61 against 0.56), meaning its sea level is damped relative to its own interior from the first day, as found "
+    "for its anticyclones in Section 3.6. GLONET ends with 7% less steric height per unit sea level (0.51 against "
+    "0.56 at day 7), i.e. too little density anomaly under its eddies, as found for its cyclones. The decomposition "
+    "shows that the change is mainly thermosteric (XiHe +0.05, GLONET -0.03 relative to GLO12), with a smaller "
+    "halosteric compensation; the T-S relation in the 100-400 m layer differs from GLO12 by at most 0.02 in "
+    "correlation. These model-internal results, obtained from about 12,000 quarter-degree points per field rather than from "
+    "Argo profiles, single out the same two systems as the residual analysis of Section 3.6.")]
+s += [fig("fig8_steric.png", 150, "<b>Figure 8.</b> Steric consistency of each forecast with itself: (a) share of "
+          "eddy-scale sea level variance not explained by the steric height of its own 0-541 m temperature and salinity "
+          "and (b) regression slope of steric height on sea level, at day 1 (open) and day 7 (filled; LangYa day 6). "
+          "Means over 13 runs with 95% bootstrap intervals over runs; paired differences from GLO12 are given in the text.")]
 s += [fig("fig6_example_cyclone.png", 165, "<b>Figure 6.</b> Example: zonal temperature sections through an observed "
           "cyclone at 159.2°E, 33.5°N on 18 September 2024 (dashed lines: DUACS radius), with the Argo profiles of seven "
           "floats within ±2 days (left; any latitude inside the eddy) and each forecast at 7-8 day lead. The case was "
@@ -382,9 +416,10 @@ s += [P("4 Discussion", h1), P(
     "mean relation between sea level and subsurface heat (Figure 7a), but XiHe and GLONET carry subsurface errors "
     "that are not tied to their surface errors, which GLO12 does not (Table 4 and the residual analysis). In a physics-based model, hydrostatic and geostrophic balance bind sea "
     "level to the density of the water column, so an error in the interior usually shows up at the surface; GLO12's "
-    "errors are as coherent as those of persistence. An AI model has no such constraint, although WenHai and LangYa "
-    "show that it can still be learned to a large degree: it can predict surface and "
-    "interior fields that are each plausible but not mutually consistent at a given place and time. A system can "
+    "errors are as coherent as those of persistence. An AI model has no such constraint: it can predict surface and "
+    "interior fields that are each plausible but not mutually consistent at a given place and time. The steric test "
+    "shows that this happens, and when: XiHe and GLONET leave hydrostatic consistency during the forecast, while "
+    "WenHai and LangYa keep it as well as GLO12 does, so the consistency can be learned. A system can "
     "then lose half of an eddy's surface amplitude and keep its interior (XiHe anticyclones), or keep the "
     "surface and lose the interior (GLONET cyclones). This suggests that physical consistency terms, for example "
     "between sea level and the depth-integrated density anomaly, could improve AI ocean forecasts below the surface. Likewise, lower profile RMSE does not imply better eddy "
@@ -403,8 +438,8 @@ s += [P("4 Discussion", h1), P(
       "not beat it on temperature profiles either, as also found by Zhang et al. (2026). This is expected because the "
       "subsurface anomaly evolves slowly over a few days; only at 7-9 days, when real eddies have moved, do the best "
       "forecasts pull ahead."),
-    P("Limitations. (1) One year and one region; replication with 2023 and 2025 is planned. (2) Temperature only; "
-      "salinity is planned. (3) The analysis uses 100-400 m; a full-depth subset (January-March) shows that this does "
+    P("Limitations. (1) One year and one region; replication with 2023 and 2025 is planned. (2) Salinity enters only through the steric test; "
+      "forecast salinity is not yet verified against Argo. (3) The analysis uses 100-400 m; a full-depth subset (January-March) shows that this does "
       "not change the conclusions, but the mixed layer and the deep part of cyclones are not assessed. (4) Eddies are "
       "detected from sea level, so eddies without a surface signal are missed, and amplitude ratios are relative to "
       "DUACS, which is itself smoothed. (5) GLO12 is compared unpaired because of its different initial date. "
@@ -417,7 +452,8 @@ s += [P("5 Conclusions", h1), P(
     "temperature anomaly over 1-9 days (XiHe and GLONET cyclones 74-81%), and none makes eddies shallower. XiHe reproduces cyclones about 13% weaker than "
     "GLO12 and persistence, and WenHai is the only system that clearly beats persistence for anticyclones at 7-9 "
     "days. The AI systems keep the mean relation between sea level and subsurface heat, but XiHe and GLONET carry "
-    "0.06-0.08 °C of subsurface error unrelated to their surface errors, which the physics-based GLO12 does not, so "
+    "0.06-0.08 °C of subsurface error unrelated to their surface errors, which the physics-based GLO12 does not, and "
+    "their sea level drifts out of hydrostatic consistency with their own temperature and salinity within a week, so "
     "surface eddy amplitude and profile RMSE do not indicate which AI forecast gets the eddy interior right. Argo "
     "composites in eddy coordinates provide a practical test for this, which new AI forecast systems can be checked "
     "against.")]
