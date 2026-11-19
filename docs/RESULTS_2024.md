@@ -203,3 +203,11 @@ the same (<=0.4 pt). XiHe day 7 20% (+7.0 [+5.3, +8.7] pt vs GLO12), GLONET 25% 
 close to GLO12. Steric per unit SSH: XiHe day 1 0.61 vs 0.56 (SSH damped relative to interior from day 1), GLONET day 7
 0.51 vs 0.56 (too little density anomaly under SSH). Mainly thermosteric; T-S correlation within 0.02 of GLO12.
 Independent confirmation of the residual-SD result: decoupling only in XiHe and GLONET, and it grows over the forecast.
+
+### Steric slope split (2026-11-19, from s7n_steric_fields.csv)
+slope = r x amplitude ratio SD(h')/SD(zos'). Paired diff vs GLO12 [95% CI over 13 runs]:
+- XiHe day 1: r same (0.93), amplitude ratio 0.653 vs 0.600 (+0.053 [+0.045,+0.061]); thermosteric slope +0.086, halosteric -0.037.
+- XiHe day 7: r 0.895 vs 0.933 (-0.038); amplitude +0.017 [+0.010,+0.024] -> slope drop 0.61->0.55 is mostly the correlation loss.
+- GLONET day 7: r 0.869 vs 0.933 (-0.065); amplitude -0.004 [-0.015,+0.007] -> lower slope (0.51) is all correlation loss (spatial mismatch), not too little density anomaly.
+- WenHai, LangYa day 7: all diffs within 0.007.
+Manuscript 3.8 earlier quoted mixed-day thermosteric diffs (+0.05/-0.03, mean of both days); replaced.
