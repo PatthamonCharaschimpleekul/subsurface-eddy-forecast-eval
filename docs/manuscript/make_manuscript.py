@@ -262,10 +262,9 @@ s += [P("3.2 Strength of the subsurface anomaly", h2), P(
     P("<b>Table 2.</b> Subsurface strength (regression slope of forecast on observed 100-400 m anomaly, all leads) with "
       "95% float-bootstrap intervals. 1 = observed strength. n = 741-952 pairs for anticyclones and 1,073-1,378 for "
       "cyclones (point sampling).", cap)]
-s += [fig("fig3_strength.png", 145, "<b>Figure 3.</b> Subsurface strength of each forecast minus that of persistence, by "
-          "lead group and over all leads (red: weaker than persistence; blue: stronger). Bold with * marks a 95% "
-          "float-bootstrap interval that excludes zero (not corrected for multiple testing; the Holm-corrected tests are "
-          "in Table 3). LangYa's 7-9 day group contains lead 7 only. Absolute strengths are given in Table 2.")]
+s += [fig("fig3_strength.png", 145, "<b>Figure 3.</b> Subsurface strength (regression slope of forecast on observed 100-400 m "
+          "anomaly; 1 = the full observed anomaly) by lead group and over all leads; persistence in the bottom row. "
+          "LangYa's 7-9 day group contains lead 7 only. Intervals and tests are given in Tables 2 and 3.")]
 
 s += [P("Table 3 lists the main differences and how they fare under the robustness checks. XiHe cyclones are 0.13 weaker than both "
         "GLO12 and persistence (0.15-0.17 after displacement correction), with p < 0.05 for every resampling unit and "

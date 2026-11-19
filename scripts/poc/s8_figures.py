@@ -1,7 +1,7 @@
 """S8: manuscript figures (all except fig6, which s7h_example_section.py writes).
   fig1_map.png                 study region: 2024 mean DUACS ADT contours and Argo profiles by eddy class
   fig2_composites.png          composite anomaly profiles, Argo and each forecast
-  fig3_strength.png            heatmap: strength minus persistence by system and lead group
+  fig3_strength.png            heatmap: absolute strength by system and lead group
   fig4_surface_subsurface.png  surface amplitude ratio vs subsurface strength, one point per system
   fig5_win_rate.png            heatmap: win rate vs persistence by system and lead group
   fig7_coupling.png            SSH-heat coupling and R2 of subsurface on surface error
@@ -121,19 +121,27 @@ def _heat(ax, M, sig, txt, vmax, title):
 
 
 def fig_strength(out, dst):
-    D = strength_diffs(out)
-    fig, axs = plt.subplots(2, 2, figsize=(7, 5.0), gridspec_kw=dict(wspace=0.08, hspace=0.35))
+    """fig3: absolute subsurface strength (through-origin slope, 1 = full observed anomaly) by system and lead
+    group; persistence shown as its own row, no differences."""
+    S = pd.read_csv(f"{out}/s7_eval_summary.csv")
+    SEQ = LinearSegmentedColormap.from_list("seq", ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
+    fig, axs = plt.subplots(2, 2, figsize=(7, 5.4), gridspec_kw=dict(wspace=0.08, hspace=0.35))
     for i, kd in enumerate(["anticyclone", "cyclone"]):
         for j, samp in enumerate(["point", "shifted"]):
-            g = D[(D.kind == kd) & (D.sampling == samp)].set_index(["system", "leads"])
-            M = np.array([[g.loc[(s, l), "diff"] for l in LEADS] for s in FC])
-            sig = np.array([[(g.loc[(s, l), "lo"] > 0) or (g.loc[(s, l), "hi"] < 0) for l in LEADS] for s in FC])
-            txt = [[f"{g.loc[(s, l), 'diff']:+.2f}" for l in LEADS] for s in FC]
-            im = _heat(axs[i, j], M, sig, txt, 0.2, f"{kd}s · {'point' if samp == 'point' else 'displacement-corrected'}")
-            if j == 1:
-                axs[i, j].set_yticklabels([])
-    cb = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.02)
-    cb.set_label("strength minus persistence\n(red: weaker, blue: stronger)", fontsize=8); cb.outline.set_visible(False)
+            ax = axs[i, j]; g = S[(S.kind == kd) & (S.sampling == samp)].set_index(["system", "leads"])
+            M = np.array([[g.slope.get((s, l), np.nan) for l in LEADS] for s in SYS])
+            im = ax.imshow(M, cmap=SEQ, vmin=0.7, vmax=1.0, aspect="auto")
+            for a in range(M.shape[0]):
+                for b in range(M.shape[1]):
+                    ax.text(b, a, "n/a" if np.isnan(M[a, b]) else f"{M[a, b]:.2f}", ha="center", va="center", fontsize=7.5,
+                            color="white" if M[a, b] > 0.86 else INK)
+            ax.set_xticks(range(len(LEADS))); ax.set_xticklabels(["1-3 d", "4-6 d", "7-9 d", "all"])
+            ax.set_yticks(range(len(SYS))); ax.set_yticklabels([LAB[s] for s in SYS] if j == 0 else [])
+            ax.axvline(2.5, color="white", lw=3); ax.axhline(4.5, color="white", lw=3)  # set apart 'all' and persistence
+            ax.set_title(f"{kd}s · {'point' if samp == 'point' else 'displacement-corrected'}"); ax.tick_params(length=0)
+            for sp in ax.spines.values(): sp.set_visible(False)
+    cb = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.02, extend="min")
+    cb.set_label("strength (1 = full observed anomaly)", fontsize=8); cb.outline.set_visible(False)
     fig.savefig(f"{dst}/fig3_strength.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 
