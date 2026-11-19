@@ -234,3 +234,9 @@ GS XiHe: day 1 unexplained 31% (LOWER than GLO12, r 0.83 vs 0.78), amplitude rat
 GS GLONET day 7: r 0.65 vs 0.79; amplitude +0.029 (small). -> drift of XiHe and GLONET replicates; WenHai/LangYa do not drift.
 Outputs: data/poc2/s7n_steric_gs.txt, s7n_steric_fields_gs.csv; Figure 8 now 2x2 (KE, GS; unexplained, amplitude ratio).
 Bug note: first GS run of s7n overwrote nothing (a parameter/loop-variable clash wrote *eddy files, deleted); fixed.
+
+### GLO12-coarse test (s7p, 2026-11-19): resolution vs architecture for GLONET
+GLO12 block-averaged to 1/4 deg and cut to GLONET levels (6 in 90-460 m; 9 in 0-541 m). Output data/poc2/s7p_glo12_coarse.txt.
+- Steric: GLO12-coarse = GLO12 (drift -0.03 KE, -0.06 GS points). GLONET drift vs GLO12-coarse +10.1 [+9.1,+11.2] KE, +15.7 [+14.4,+17.3] GS -> NOT a resolution effect.
+- Argo cyclones: coarsening alone 0.87 -> 0.82 (core 0.89 -> 0.83); GLONET vs GLO12-coarse -0.03 [-0.06,+0.06] (core -0.05, n.s.) -> most of GLONET's weaker cyclone interior IS resolution. GLONET rim mean ratio 0.96 vs 0.81 coarse (+0.15 [+0.08,+0.25]) is not. Anticyclones: coarsening -0.01.
+- Field movement day1->day7 (RMS of high-passed change, KE): zos' GLO12 7.0 cm, WenHai 5.4, XiHe 3.9, GLONET 5.8, LangYa 0.9; h' 4.8/3.8/3.4/3.6/0.7 cm; T' 0.80/0.63/0.50/0.58/0.11 C -> LangYa near-persistent above and below the surface.

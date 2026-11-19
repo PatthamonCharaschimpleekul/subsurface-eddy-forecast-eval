@@ -1,0 +1,46 @@
+== A. Steric test with GLO12-coarse (1/4 deg, GLONET levels); diff [95% CI over runs]
+-- Kuroshio Extension (levels used: glo12 32, glo12c 9)
+   glo12   day1 % 13.037 | day7 % 12.932 | drift d1->d7 -0.105 | r day7 0.933 | amp day7 0.595
+   glo12c  day1 % 13.168 (+0.131 [-0.028,+0.347]) | day7 % 13.038 (+0.106 [-0.041,+0.300]) | drift d1->d7 -0.130 (-0.025 [-0.071,+0.024]) | r day7 0.933 (-0.001 [-0.002,+0.000]) | amp day7 0.595 (-0.000 [-0.002,+0.001])
+   wenhai  day1 % 13.115 (+0.078 [-0.025,+0.171]) | day7 % 13.333 (+0.401 [+0.084,+0.739]) | drift d1->d7 0.218 (+0.323 [+0.075,+0.576]) | r day7 0.931 (-0.002 [-0.004,-0.000]) | amp day7 0.598 (+0.003 [+0.001,+0.004])
+   xihe    day1 % 13.049 (+0.012 [-0.862,+0.906]) | day7 % 19.911 (+6.979 [+5.320,+8.657]) | drift d1->d7 6.862 (+6.967 [+5.859,+7.976]) | r day7 0.895 (-0.038 [-0.048,-0.030]) | amp day7 0.612 (+0.017 [+0.010,+0.024])
+   glonet  day1 % 14.564 (+1.526 [+1.229,+1.887]) | day7 % 24.531 (+11.598 [+10.355,+13.011]) | drift d1->d7 9.967 (+10.072 [+9.037,+11.141]) | r day7 0.869 (-0.065 [-0.073,-0.058]) | amp day7 0.592 (-0.004 [-0.014,+0.007]) | drift vs glo12c +10.10 [+9.09,+11.15]
+   langya  day1 % 13.450 (+0.412 [+0.253,+0.583]) | day7 % 13.244 (+0.312 [-0.019,+0.620]) | drift d1->d7 -0.206 (-0.101 [-0.348,+0.140]) | r day7 0.931 (-0.002 [-0.003,+0.000]) | amp day7 0.595 (-0.001 [-0.003,+0.003])
+   RMS change day1->day7 (LangYa day 6) of high-passed fields: zos' (cm), steric h' (cm), 100-400 m T' (C)
+   glo12   zos' 6.98  h' 4.83  T' 0.797
+   glo12c  zos' 6.97  h' 4.83  T' 0.759
+   wenhai  zos' 5.38  h' 3.80  T' 0.628
+   xihe    zos' 3.94  h' 3.38  T' 0.503
+   glonet  zos' 5.78  h' 3.61  T' 0.578
+   langya  zos' 0.92  h' 0.68  T' 0.108
+-- Gulf Stream (levels used: glo12 32, glo12c 9)
+   glo12   day1 % 39.047 | day7 % 38.032 | drift d1->d7 -1.015 | r day7 0.787 | amp day7 0.444
+   glo12c  day1 % 38.834 (-0.213 [-0.437,+0.103]) | day7 % 37.761 (-0.272 [-0.528,+0.070]) | drift d1->d7 -1.073 (-0.058 [-0.136,+0.033]) | r day7 0.788 (+0.002 [-0.000,+0.003]) | amp day7 0.447 (+0.003 [+0.001,+0.005])
+   wenhai  day1 % 39.160 (+0.114 [-0.286,+0.501]) | day7 % 38.650 (+0.618 [-0.171,+1.384]) | drift d1->d7 -0.510 (+0.505 [-0.033,+1.051]) | r day7 0.783 (-0.004 [-0.009,+0.001]) | amp day7 0.453 (+0.009 [+0.003,+0.015])
+   xihe    day1 % 31.106 (-7.941 [-9.982,-5.792]) | day7 % 40.363 (+2.331 [+1.046,+3.746]) | drift d1->d7 9.257 (+10.272 [+8.950,+11.674]) | r day7 0.772 (-0.015 [-0.024,-0.007]) | amp day7 0.491 (+0.047 [+0.040,+0.053])
+   glonet  day1 % 43.049 (+4.002 [+3.418,+4.538]) | day7 % 57.684 (+19.652 [+18.169,+21.382]) | drift d1->d7 14.634 (+15.649 [+14.361,+17.222]) | r day7 0.650 (-0.137 [-0.150,-0.127]) | amp day7 0.473 (+0.029 [+0.018,+0.039]) | drift vs glo12c +15.71 [+14.42,+17.29]
+   langya  day1 % 40.539 (+1.492 [+0.543,+2.400]) | day7 % 39.937 (+1.904 [+0.393,+3.290]) | drift d1->d7 -0.602 (+0.412 [-0.677,+1.490]) | r day7 0.775 (-0.012 [-0.021,-0.003]) | amp day7 0.452 (+0.008 [+0.001,+0.015])
+   RMS change day1->day7 (LangYa day 6) of high-passed fields: zos' (cm), steric h' (cm), 100-400 m T' (C)
+   glo12   zos' 8.56  h' 4.54  T' 0.911
+   glo12c  zos' 8.56  h' 4.56  T' 0.903
+   wenhai  zos' 6.17  h' 3.57  T' 0.699
+   xihe    zos' 4.58  h' 3.69  T' 0.609
+   glonet  zos' 7.12  h' 4.40  T' 0.736
+   langya  zos' 1.37  h' 1.12  T' 0.155
+== B. Argo, point sampling, 100-400 m: GLO12 vs GLO12-coarse vs GLONET on the same profiles (all leads)
+
+== B. Argo, point sampling, 100-400 m (all leads); GLO12 vs GLO12-coarse paired, GLONET via float bootstrap
+-- anticyclone
+   all           strength   glo12 0.88  glo12c 0.87 (coarse-full -0.01 [-0.02,-0.01])  glonet 0.87 (glonet-coarse -0.01 [-0.03,+0.03])
+   all           mean ratio glo12 0.86  glo12c 0.85 (coarse-full -0.01 [-0.01,+0.00])  glonet 0.81 (glonet-coarse -0.04 [-0.08,-0.00])
+   core r/R<0.5  strength   glo12 0.88  glo12c 0.87 (coarse-full -0.01 [-0.02,-0.00])  glonet 0.86 (glonet-coarse -0.01 [-0.04,+0.06])
+   core r/R<0.5  mean ratio glo12 0.85  glo12c 0.84 (coarse-full -0.01 [-0.01,+0.00])  glonet 0.80 (glonet-coarse -0.04 [-0.09,+0.01])
+   rim 0.5-1     strength   glo12 0.89  glo12c 0.88 (coarse-full -0.01 [-0.02,-0.00])  glonet 0.87 (glonet-coarse -0.01 [-0.04,+0.05])
+   rim 0.5-1     mean ratio glo12 0.87  glo12c 0.86 (coarse-full -0.01 [-0.01,+0.00])  glonet 0.81 (glonet-coarse -0.05 [-0.09,-0.00])
+-- cyclone
+   all           strength   glo12 0.87  glo12c 0.82 (coarse-full -0.05 [-0.06,-0.02])  glonet 0.79 (glonet-coarse -0.03 [-0.06,+0.06])
+   all           mean ratio glo12 0.86  glo12c 0.81 (coarse-full -0.05 [-0.06,-0.02])  glonet 0.84 (glonet-coarse +0.03 [-0.03,+0.18])
+   core r/R<0.5  strength   glo12 0.89  glo12c 0.83 (coarse-full -0.06 [-0.07,-0.02])  glonet 0.79 (glonet-coarse -0.05 [-0.07,+0.06])
+   core r/R<0.5  mean ratio glo12 0.88  glo12c 0.83 (coarse-full -0.06 [-0.07,-0.02])  glonet 0.80 (glonet-coarse -0.02 [-0.06,+0.12])
+   rim 0.5-1     strength   glo12 0.79  glo12c 0.77 (coarse-full -0.02 [-0.03,-0.01])  glonet 0.79 (glonet-coarse +0.02 [-0.02,+0.07])
+   rim 0.5-1     mean ratio glo12 0.84  glo12c 0.81 (coarse-full -0.03 [-0.04,-0.01])  glonet 0.96 (glonet-coarse +0.15 [+0.08,+0.25])
