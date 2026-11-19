@@ -4,12 +4,14 @@ zos from the surface to 560 m, cut to the box. Measured size ~0.65 GB per run fo
   data/poc2/steric/{system}_{YYYYMMDD}.npz   T, S (time, depth, lat, lon) int16, zos (time, lat, lon), times, depth, lat, lon
 Re-running skips finished files.
   python scripts/poc/s5b_steric_extract.py data/poc2 4
+  REGION=gs python scripts/poc/s5b_steric_extract.py data/poc2 4    (Gulf Stream -> data/poc2/steric_gs)
 """
 import os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
-from common import SYSTEMS, open_forecast
+from common import SYSTEMS, open_forecast, REGION
+STERIC_DIR = "steric" if REGION == "ke" else f"steric_{REGION}"
 from s5_extract import pack, T_SCALE, Z_SCALE
 
 S_SCALE, S_OFFSET = 0.001, 30.0      # salinity stored as (S - 30) / 0.001
@@ -17,7 +19,7 @@ STARTS = pd.date_range("2024-01-03", "2024-12-31", freq="28D")
 
 
 def run_one(out, system, start):
-    f = f"{out}/steric/{system}_{start:%Y%m%d}.npz"
+    f = f"{out}/{STERIC_DIR}/{system}_{start:%Y%m%d}.npz"
     if os.path.exists(f):
         return system, start, 0.0, "skip"
     t0 = time.time()
@@ -33,7 +35,7 @@ def run_one(out, system, start):
 
 
 def main(out, workers=4):
-    os.makedirs(f"{out}/steric", exist_ok=True)
+    os.makedirs(f"{out}/{STERIC_DIR}", exist_ok=True)
     jobs = [(s, st) for st in STARTS for s in SYSTEMS]
 
     def with_retry(job, tries=3):

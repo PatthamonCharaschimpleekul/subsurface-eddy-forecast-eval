@@ -10,7 +10,8 @@ Per field: correlation r(zos', h'), regression slope of h' on zos' (with interce
 and the share of zos' variance not explained by h' (1 - r^2); all points and eddy points (|zos'| > 5 cm).
 Systems are compared with GLO12 on the same runs (paired by run, bootstrap over the 13 runs).
 Also the T-S relation: slope and correlation of the 100-400 m mean S' on T' (high-passed) at eddy points.
-  python scripts/poc/s7n_steric.py data/poc2
+  python scripts/poc/s7n_steric.py data/poc2            (Kuroshio Extension)
+  python scripts/poc/s7n_steric.py data/poc2 steric_gs  (Gulf Stream)
 """
 import glob, os, sys
 import numpy as np, pandas as pd, gsw
@@ -55,10 +56,10 @@ def regress(x, y):
     return c[0, 1] / c[0, 0], c[0, 1] / np.sqrt(c[0, 0] * c[1, 1]), ok.sum()
 
 
-def main(out):
+def main(out, subdir="steric"):
     rows = []
     for system in SYSTEMS:
-        for f in sorted(glob.glob(f"{out}/steric/{system}_*.npz")):
+        for f in sorted(glob.glob(f"{out}/{subdir}/{system}_*.npz")):
             start = pd.Timestamp(os.path.basename(f).split("_")[1][:8]); m = np.load(f)
             T, S, Z = unpack(m["T"], T_SCALE), unpack(m["S"], S_SCALE) + S_OFFSET, unpack(m["zos"], Z_SCALE)
             for k in range(T.shape[0]):
@@ -70,7 +71,7 @@ def main(out):
                     rows.append(dict(system=system, start=start.date(), k=k, sub=sub, n=n, r=r, slope=b, thermo=bT, halo=bS,
                                      unexplained=1 - r ** 2, ts_slope=bts, ts_r=rts))
         print(system, "done", flush=True)
-    R = pd.DataFrame(rows); R.to_csv(f"{out}/s7n_steric_fields.csv", index=False)
+    R = pd.DataFrame(rows); tag = "" if subdir == "steric" else subdir.replace("steric", ""); R.to_csv(f"{out}/s7n_steric_fields{tag}.csv", index=False)
 
     lines = ["Steric consistency: forecast zos' vs steric height h' of its own T,S (0-541 m), 1/4 deg, high-passed (sigma 130 km).",
              "Mean over 13 runs x 2 valid days [95% CI, bootstrap over runs]; diff = system minus GLO12 on the same runs.", ""]
@@ -95,8 +96,8 @@ def main(out):
         for s in SYSTEMS:
             g = R[(R.system == s) & (R["sub"] == sub)]
             lines.append(f"     {s:7s} " + "  ".join(f"k={k}: r {g[g.k == k].r.mean():.3f} slope {g[g.k == k].slope.mean():.3f}" for k in (0, 1)))
-    open(f"{out}/s7n_steric.txt", "w").write("\n".join(lines)); print("\n".join(lines))
+    open(f"{out}/s7n_steric{tag}.txt", "w").write("\n".join(lines)); print("\n".join(lines))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

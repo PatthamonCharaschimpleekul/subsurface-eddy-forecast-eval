@@ -1,0 +1,62 @@
+Salinity pilot vs Argo (13 runs x 2 valid days, point sampling, 100-400 m band). Strength = through-origin slope
+of forecast on observed band anomaly [95% float bootstrap]; diff = system minus GLO12 on the same profiles.
+
+== S  (psu)
+-- anticyclone: n_profiles=40, floats=28, Argo mean +0.106 (SD 0.156)
+   glo12   n=  40 mean fc +0.088  strength 0.78 [0.25,1.05]  RMSE 0.072
+   wenhai  n=  40 mean fc +0.075  strength 0.62 [-0.26,0.97]  RMSE 0.083  (diff strength -0.17 [-0.47,+0.00], RMSE +0.011 [-0.001,+0.031])
+   xihe    n=  40 mean fc +0.111  strength 0.79 [0.20,1.09]  RMSE 0.095  (diff strength +0.01 [-0.09,+0.15], RMSE +0.023 [+0.006,+0.035])
+   glonet  n=  40 mean fc +0.083  strength 0.80 [0.30,0.99]  RMSE 0.078  (diff strength +0.02 [-0.12,+0.16], RMSE +0.006 [-0.009,+0.019])
+   langya  n=  21 mean fc +0.081  strength 0.80 [0.47,1.12]  RMSE 0.056  (diff strength -0.09 [-0.19,+0.02], RMSE -0.002 [-0.016,+0.011])
+-- cyclone: n_profiles=70, floats=38, Argo mean -0.186 (SD 0.208)
+   glo12   n=  70 mean fc -0.166  strength 0.90 [0.68,0.98]  RMSE 0.080
+   wenhai  n=  70 mean fc -0.164  strength 0.89 [0.69,0.97]  RMSE 0.081  (diff strength -0.01 [-0.06,+0.06], RMSE +0.001 [-0.008,+0.011])
+   xihe    n=  70 mean fc -0.151  strength 0.84 [0.65,0.95]  RMSE 0.085  (diff strength -0.06 [-0.11,+0.03], RMSE +0.005 [-0.006,+0.013])
+   glonet  n=  70 mean fc -0.152  strength 0.81 [0.60,0.92]  RMSE 0.094  (diff strength -0.09 [-0.12,-0.01], RMSE +0.014 [-0.000,+0.024])
+   langya  n=  28 mean fc -0.162  strength 0.91 [0.78,1.01]  RMSE 0.077  (diff strength -0.11 [-0.20,+0.01], RMSE +0.009 [-0.004,+0.022])
+-- outside: n_profiles=285, floats=110, Argo mean -0.025 (SD 0.145)
+   glo12   n= 285 mean fc -0.029  strength 0.86 [0.77,0.92]  RMSE 0.073
+   wenhai  n= 285 mean fc -0.031  strength 0.86 [0.78,0.92]  RMSE 0.073  (diff strength -0.00 [-0.02,+0.02], RMSE -0.001 [-0.004,+0.002])
+   xihe    n= 285 mean fc -0.016  strength 0.90 [0.83,0.96]  RMSE 0.070  (diff strength +0.04 [-0.02,+0.11], RMSE -0.003 [-0.008,+0.002])
+   glonet  n= 283 mean fc -0.026  strength 0.80 [0.69,0.86]  RMSE 0.080  (diff strength -0.06 [-0.10,-0.03], RMSE +0.007 [+0.002,+0.012])
+   langya  n= 149 mean fc -0.044  strength 0.94 [0.83,0.99]  RMSE 0.070  (diff strength +0.03 [-0.04,+0.08], RMSE +0.003 [-0.002,+0.008])
+
+== T  (C)
+-- anticyclone: n_profiles=41, floats=29, Argo mean +2.529 (SD 2.805)
+   glo12   n=  41 mean fc +2.138  strength 0.86 [0.61,0.97]  RMSE 0.779
+   wenhai  n=  41 mean fc +2.032  strength 0.80 [0.44,0.95]  RMSE 0.886  (diff strength -0.06 [-0.16,+0.00], RMSE +0.107 [-0.003,+0.275])
+   xihe    n=  41 mean fc +2.216  strength 0.85 [0.51,1.02]  RMSE 0.968  (diff strength -0.00 [-0.11,+0.06], RMSE +0.189 [+0.056,+0.331])
+   glonet  n=  41 mean fc +1.906  strength 0.83 [0.60,0.92]  RMSE 0.866  (diff strength -0.03 [-0.06,+0.02], RMSE +0.087 [-0.010,+0.176])
+   langya  n=  21 mean fc +1.688  strength 0.85 [0.55,1.06]  RMSE 0.643  (diff strength -0.05 [-0.13,+0.07], RMSE +0.054 [-0.043,+0.144])
+-- cyclone: n_profiles=77, floats=44, Argo mean -2.315 (SD 2.416)
+   glo12   n=  77 mean fc -2.035  strength 0.91 [0.85,0.97]  RMSE 0.885
+   wenhai  n=  77 mean fc -1.956  strength 0.86 [0.71,0.95]  RMSE 0.932  (diff strength -0.05 [-0.16,+0.01], RMSE +0.046 [-0.063,+0.186])
+   xihe    n=  77 mean fc -1.762  strength 0.79 [0.74,0.89]  RMSE 0.970  (diff strength -0.12 [-0.15,-0.05], RMSE +0.085 [-0.072,+0.218])
+   glonet  n=  77 mean fc -1.968  strength 0.82 [0.77,0.97]  RMSE 0.951  (diff strength -0.09 [-0.13,+0.03], RMSE +0.066 [-0.112,+0.205])
+   langya  n=  32 mean fc -2.053  strength 0.92 [0.78,0.98]  RMSE 0.728  (diff strength -0.08 [-0.12,+0.00], RMSE +0.060 [-0.036,+0.134])
+-- outside: n_profiles=303, floats=119, Argo mean +0.277 (SD 1.657)
+   glo12   n= 303 mean fc +0.271  strength 0.85 [0.72,0.95]  RMSE 0.784
+   wenhai  n= 303 mean fc +0.289  strength 0.86 [0.77,0.94]  RMSE 0.736  (diff strength +0.01 [-0.02,+0.05], RMSE -0.048 [-0.076,-0.019])
+   xihe    n= 303 mean fc +0.331  strength 0.82 [0.74,0.88]  RMSE 0.735  (diff strength -0.03 [-0.09,+0.05], RMSE -0.049 [-0.099,-0.005])
+   glonet  n= 301 mean fc +0.230  strength 0.81 [0.68,0.91]  RMSE 0.838  (diff strength -0.04 [-0.08,-0.00], RMSE +0.058 [+0.010,+0.106])
+   langya  n= 156 mean fc +0.241  strength 0.83 [0.73,0.93]  RMSE 0.743  (diff strength -0.07 [-0.13,+0.02], RMSE -0.007 [-0.066,+0.054])
+
+== T_bg  (C (background-only reference))
+-- anticyclone: n_profiles=41, floats=29, Argo mean +1.800 (SD 2.215)
+   glo12   n=  41 mean fc +1.409  strength 0.76 [0.41,0.95]  RMSE 0.779
+   wenhai  n=  41 mean fc +1.303  strength 0.69 [0.19,0.92]  RMSE 0.886  (diff strength -0.08 [-0.24,+0.01], RMSE +0.107 [+0.007,+0.272])
+   xihe    n=  41 mean fc +1.487  strength 0.73 [0.27,0.97]  RMSE 0.968  (diff strength -0.03 [-0.15,+0.03], RMSE +0.189 [+0.065,+0.328])
+   glonet  n=  41 mean fc +1.178  strength 0.72 [0.44,0.87]  RMSE 0.866  (diff strength -0.04 [-0.09,+0.03], RMSE +0.087 [-0.015,+0.170])
+   langya  n=  21 mean fc +1.179  strength 0.75 [0.52,0.98]  RMSE 0.643  (diff strength -0.07 [-0.11,+0.04], RMSE +0.054 [-0.043,+0.152])
+-- cyclone: n_profiles=77, floats=44, Argo mean -2.548 (SD 2.775)
+   glo12   n=  77 mean fc -2.233  strength 0.90 [0.76,0.95]  RMSE 0.885
+   wenhai  n=  77 mean fc -2.155  strength 0.87 [0.70,0.93]  RMSE 0.932  (diff strength -0.03 [-0.12,+0.01], RMSE +0.046 [-0.054,+0.191])
+   xihe    n=  77 mean fc -1.960  strength 0.79 [0.68,0.88]  RMSE 0.970  (diff strength -0.11 [-0.15,-0.05], RMSE +0.085 [-0.065,+0.226])
+   glonet  n=  77 mean fc -2.166  strength 0.84 [0.77,0.94]  RMSE 0.951  (diff strength -0.07 [-0.12,+0.05], RMSE +0.066 [-0.116,+0.196])
+   langya  n=  32 mean fc -2.161  strength 0.93 [0.89,1.01]  RMSE 0.728  (diff strength -0.08 [-0.12,-0.00], RMSE +0.060 [-0.038,+0.134])
+-- outside: n_profiles=303, floats=119, Argo mean -0.239 (SD 1.944)
+   glo12   n= 303 mean fc -0.232  strength 0.84 [0.76,0.91]  RMSE 0.775
+   wenhai  n= 303 mean fc -0.217  strength 0.83 [0.76,0.89]  RMSE 0.730  (diff strength -0.01 [-0.03,+0.02], RMSE -0.044 [-0.073,-0.016])
+   xihe    n= 303 mean fc -0.178  strength 0.83 [0.76,0.89]  RMSE 0.730  (diff strength -0.01 [-0.05,+0.02], RMSE -0.045 [-0.092,+0.003])
+   glonet  n= 301 mean fc -0.270  strength 0.79 [0.71,0.86]  RMSE 0.833  (diff strength -0.04 [-0.07,-0.02], RMSE +0.063 [+0.019,+0.107])
+   langya  n= 156 mean fc -0.325  strength 0.86 [0.79,0.92]  RMSE 0.741  (diff strength +0.02 [-0.03,+0.07], RMSE +0.009 [-0.045,+0.061])

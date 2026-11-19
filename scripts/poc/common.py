@@ -3,8 +3,12 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 import fsspec
+import os
 
-BOX = dict(lat0=25.0, lat1=45.0, lon0=130.0, lon1=170.0)
+REGIONS = {"ke": dict(lat0=25.0, lat1=45.0, lon0=130.0, lon1=170.0),    # Kuroshio Extension (main study)
+           "gs": dict(lat0=25.0, lat1=45.0, lon0=-80.0, lon1=-40.0)}   # Gulf Stream, same size; steric test only
+REGION = os.environ.get("REGION", "ke")
+BOX = REGIONS[REGION]
 DEPTHS = np.arange(10.0, 501.0, 10.0)        # common analysis depths (m)
 ZMAX_READ = 560.0                              # read forecast levels down to here
 POC_STARTS = pd.date_range("2024-01-03", "2024-03-27", freq="7D")  # 13 weekly runs

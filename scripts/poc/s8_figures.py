@@ -101,22 +101,29 @@ if __name__ == "__main__" and len(sys.argv) > 2:
 
 
 def fig_steric(out, dst):
-    """fig8: share of eddy-scale SSH variance not explained by the forecast's own steric height, day 1 vs day 7."""
-    R = pd.read_csv(f"{out}/s7n_steric_fields.csv"); R = R[R["sub"] == "all"]
+    """fig8: steric consistency in two regions (rows): share of eddy-scale SSH variance not explained by the forecast's
+    own steric height, and amplitude ratio SD(h')/SD(SSH'), day 1 (open) vs day 7 (filled)."""
     sy = [s for s in SYS if s != "persistence"]
-    fig, axs = plt.subplots(1, 2, figsize=(7.5, 2.9))
-    for j, (k, lab) in enumerate([(0, "day 1"), (1, "day 7 (LangYa day 6)")]):
-        for i, s in enumerate(sy):
-            v = R[(R.system == s) & (R.k == k)].groupby("start")
-            for ax, c, scale in ((axs[0], "unexplained", 100), (axs[1], "slope", 1)):
-                a = v[c].mean() * scale
-                bs = [a.sample(len(a), replace=True, random_state=n).mean() for n in range(500)]
-                ax.errorbar(i + (j - 0.5) * 0.3, a.mean(), yerr=[[a.mean() - np.percentile(bs, 2.5)], [np.percentile(bs, 97.5) - a.mean()]],
-                            fmt="o" if k == 0 else "s", color=COL[s], mfc="white" if k == 0 else COL[s], ms=5, capsize=2,
-                            label=lab if i == 0 else None)
-    for ax in axs:
+    fig, axs = plt.subplots(2, 2, figsize=(7.5, 5.4), sharex=True)
+    for row, (tag, reg) in enumerate([("", "Kuroshio Extension"), ("_gs", "Gulf Stream")]):
+        R = pd.read_csv(f"{out}/s7n_steric_fields{tag}.csv"); R = R[R["sub"] == "all"].copy(); R["amp"] = R.slope / R.r
+        for j, (k, lab) in enumerate([(0, "day 1"), (1, "day 7 (LangYa day 6)")]):
+            for i, s in enumerate(sy):
+                v = R[(R.system == s) & (R.k == k)].groupby("start")
+                for ax, c, scale in ((axs[row, 0], "unexplained", 100), (axs[row, 1], "amp", 1)):
+                    a = v[c].mean() * scale
+                    bs = [a.sample(len(a), replace=True, random_state=n).mean() for n in range(500)]
+                    ax.errorbar(i + (j - 0.5) * 0.3, a.mean(), yerr=[[a.mean() - np.percentile(bs, 2.5)], [np.percentile(bs, 97.5) - a.mean()]],
+                                fmt="o" if k == 0 else "s", color=COL[s], mfc="white" if k == 0 else COL[s], ms=5, capsize=2,
+                                label=lab if (i == 0 and row == 0) else None)
+        p0, p1 = ("a", "b") if row == 0 else ("c", "d")
+        axs[row, 0].set_ylabel("%"); axs[row, 0].set_title(f"({p0}) {reg}: SSH variance not explained", fontsize=9)
+        axs[row, 1].set_ylabel("SD(steric) / SD(SSH)"); axs[row, 1].set_title(f"({p1}) {reg}: amplitude ratio", fontsize=9)
+    for ax in axs[1]:
         ax.set_xticks(range(len(sy))); ax.set_xticklabels([LAB[s] for s in sy], fontsize=8)
-    axs[0].set_ylabel("%"); axs[0].set_title("(a) SSH variance not explained by own steric height")
-    axs[1].set_ylabel("m of steric height per m of SSH"); axs[1].set_title("(b) steric height per unit SSH")
-    axs[0].legend(fontsize=7, loc="upper left")
+    axs[0, 0].legend(fontsize=7, loc="upper left")
     fig.tight_layout(); fig.savefig(f"{dst}/fig8_steric.png", dpi=200)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2:
+    fig_steric(sys.argv[1], sys.argv[2])

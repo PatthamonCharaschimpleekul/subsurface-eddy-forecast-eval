@@ -211,3 +211,26 @@ slope = r x amplitude ratio SD(h')/SD(zos'). Paired diff vs GLO12 [95% CI over 1
 - GLONET day 7: r 0.869 vs 0.933 (-0.065); amplitude -0.004 [-0.015,+0.007] -> lower slope (0.51) is all correlation loss (spatial mismatch), not too little density anomaly.
 - WenHai, LangYa day 7: all diffs within 0.007.
 Manuscript 3.8 earlier quoted mixed-day thermosteric diffs (+0.05/-0.03, mean of both days); replaced.
+
+### Published ablations and design (checked 2026-11-19 from the original papers)
+- XiHe (arXiv 2402.02995): no ablation. SSH + T/S/U/V (23 levels to 643 m) in one network; non-autoregressive, direct per lead (LangYa paper notes separate models per lead); MSE loss; no physical constraint. Trained 1993-2020.
+- GLONET (arXiv 2412.05454, JGR:MLC 2025): no ablation. Autoregressive 1-day steps, pre-train 1 day then fine-tune on 4-day rollouts; FNO (large scale) + CNN (small scale), 1/4 deg; loss "e.g. MSE"; geostrophy/MLD only as diagnostics.
+- WenHai (Nat Commun 2025, s41467-025-57389-2): no ablation in main text (supplement not read). Predicts daily tendency added to current state; autoregressive, fine-tuned on 5-day rollouts; bulk formulae for fluxes; loss weighted to upper ocean; Swin backbone; 23 levels to 643 m. Trained 1993-2018, validated 2019 -> WenHai training period confirmed.
+- LangYa (arXiv 2412.18097): ablations only in supplement (field errors). Direct lead 1-7 via time embedding; thermocline-weighted L1 loss; outputs T/S/U/V at 32 levels to 541 m; SSH listed as input, not output.
+- Check: RMS zos change between the two stored valid days (13 runs): GLO12 8.1 cm, WenHai 6.0, XiHe 5.1, GLONET 6.3, LangYa 1.2 cm -> LangYa SSH nearly persistent; its steric consistency may partly reflect staying near the initial state.
+
+### Salinity pilot vs Argo (s7o, 2026-11-19; no extra download)
+13 steric runs x 2 valid days, point sampling, 100-400 m, reference = local outside-eddy Argo background (no WOA S).
+In-eddy: 40 AC / 70 C profiles. Argo S anomaly +0.106 / -0.186 psu. Strength (through origin) GLO12 0.78 [0.25,1.05] / 0.90 [0.68,0.98].
+Cyclones vs GLO12: GLONET -0.09 [-0.12,-0.01], XiHe -0.06 [-0.11,+0.03], LangYa -0.11 [-0.20,+0.01], WenHai -0.01. AC: all CIs wide.
+T on same profiles reproduces XiHe cyclone -0.12 [-0.15,-0.05] -> subset representative. Full output data/poc2/s7o_salinity.txt.
+
+### Steric test repeated in the Gulf Stream (2026-11-19; 25-45N 80-40W, same 13 runs, ~1 GB, data/poc2/steric_gs)
+GLO12 unexplained 39% (day 1) / 38% (day 7): the upper 541 m explains less SSH than in KE (deep/barotropic signal); halosteric slope -0.46.
+Drift day1->day7 of the unexplained share minus GLO12's change [95% CI over runs]:
+  KE: WenHai +0.3 [+0.1,+0.6], XiHe +7.0 [+5.9,+8.0], GLONET +10.1 [+9.1,+11.2], LangYa -0.1 [-0.4,+0.1]
+  GS: WenHai +0.5 [-0.1,+1.1], XiHe +10.3 [+8.9,+11.7], GLONET +15.6 [+14.4,+17.2], LangYa +0.4 [-0.6,+1.5]
+GS XiHe: day 1 unexplained 31% (LOWER than GLO12, r 0.83 vs 0.78), amplitude ratio +0.087 [+0.079,+0.095] day 1, +0.047 day 7.
+GS GLONET day 7: r 0.65 vs 0.79; amplitude +0.029 (small). -> drift of XiHe and GLONET replicates; WenHai/LangYa do not drift.
+Outputs: data/poc2/s7n_steric_gs.txt, s7n_steric_fields_gs.csv; Figure 8 now 2x2 (KE, GS; unexplained, amplitude ratio).
+Bug note: first GS run of s7n overwrote nothing (a parameter/loop-variable clash wrote *eddy files, deleted); fixed.
