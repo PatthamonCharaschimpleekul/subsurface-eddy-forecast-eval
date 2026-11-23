@@ -72,8 +72,8 @@ s += [P("Key Points", h1),
         "XiHe cyclones lose a quarter of their heat content"),
       B("XiHe and GLONET drift out of hydrostatic consistency: by day 7, 20-25% of their eddy-scale sea level is not "
         "explained by their own temperature and salinity, against 13% in GLO12; the drift recurs in the Gulf Stream"),
-      B("Ranked by four surface scores and by four subsurface scores on the same profiles, the systems keep their best "
-        "and worst places over all eddies but not within eddy types, where XiHe and GLONET move most")]
+      B("Ranked by surface scores, three of four AI systems beat the physics-based GLO12; below the surface only WenHai "
+        "does, and rankings within eddy types diverge")]
 
 s += [P("Abstract", h1), P(
     "AI ocean forecast systems now report better sea-level eddy scores than numerical systems, but forecast eddies have "
@@ -98,8 +98,9 @@ s += [P("Abstract", h1), P(
     "day 7; the same drift, 10-16 points beyond GLO12, appears when the test is repeated in the Gulf Stream, and GLO12 degraded to GLONET's grid does not drift. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
     "lowest RMSEs, has the weakest cyclones. Ranked on identical profiles by four surface scores against satellite "
     "altimetry and by four subsurface scores against Argo, the systems keep the same best (WenHai) and worst (XiHe) "
-    "places over all eddies (Kendall tau +0.67), but not within eddy types: XiHe moves from last to third for "
-    "anticyclones (tau 0.00) and GLONET from joint second to fourth for cyclones. Surface eddy scores and bulk metrics "
+    "places over all eddies (Kendall tau +0.67), but not within eddy types: XiHe moves from last to second for "
+    "anticyclones (tau 0.00) and GLONET from joint second to fourth for cyclones. At the surface three of the four AI "
+    "systems rank above GLO12; below the surface only WenHai does consistently. Surface eddy scores and bulk metrics "
     "are therefore not a reliable guide to the subsurface skill of AI forecasts.")]
 
 s += [P("Plain Language Summary", h1), P(
@@ -225,8 +226,12 @@ s += [P("2.4 Measures and statistics", h2), P(
       "the slope b equals r times the amplitude ratio SD(h')/SD(eta'), we also report the amplitude ratio, and the "
       "change of the unexplained share from day 1 to day 7 relative to GLO12's change."),
     P("To ask whether surface and subsurface evaluations lead to the same conclusion, we rank the five systems twice on "
-      "identical pairs: in-eddy profiles at 1-7 day leads on the AI clock (so that LangYa is included) whose profile, run "
-      "and valid day exist for every system and for persistence. The surface view uses four common eddy scores against "
+      "identical pairs: in-eddy profiles whose profile, run and valid day exist for every system and for persistence, "
+      "within the first seven days of the AI runs (so that LangYa is included). Because AI lead 1 falls on GLO12's "
+      "unscored lead 0, the AI systems enter at leads 2-7 and GLO12 at leads 1-6, one day fresher. Two checks remove "
+      "this and the LangYa constraint: each system at its own leads 1-7 (equal information age; the profile sets then "
+      "differ slightly), and the four systems without LangYa at leads 1-9 (GLO12 1-8, because persistence has no "
+      "lead 10). The surface view uses four common eddy scores against "
       "DUACS: the root-mean-square error of eddy-scale sea level eta' at the profile, the share of observed eddies "
       "matched by a forecast eddy, the departure of the surface amplitude ratio from 1, and the distance between "
       "forecast and observed centres. The subsurface view uses four Argo scores: the departure of the strength from 1, "
@@ -483,11 +488,18 @@ s += [P("3.10 Surface versus subsurface ranking", h2), P(
     "the best mean rank in both (1.75, shared with LangYa at the surface) and XiHe the worst in both (4.75). Two systems "
     "move: GLO12 rises from 3.50 at the surface to 2.25 below it, and GLONET falls from 3.25 to 4.00. Within eddy types "
     "the views separate. For anticyclones tau is 0.00 [-0.32, +0.80]: XiHe is last on every surface score (it matches "
-    "58% of the observed anticyclones and keeps 56% of their surface amplitude) but third below the surface (3.12), "
+    "58% of the observed anticyclones and keeps 56% of their surface amplitude) but second below the surface (3.12), "
     "while LangYa falls from second to last (2.00 to 3.75). For cyclones tau is +0.67 [+0.00, +0.95]: GLONET, joint "
     "second at the surface (2.75), is fourth below it (4.25). By the rule fixed in advance the views therefore differ "
     "for each eddy type but agree when the types are pooled, because pooling averages out opposite moves. Which system "
-    "is best is also uncertain: the two views name the same best system in only 48-58% of resamples."),
+    "is best is also uncertain: the two views name the same best system in only 48-58% of resamples. The views also "
+    "disagree on whether AI beats the physics-based system. At the surface three of the four AI systems rank above "
+    "GLO12 over all eddies (GLO12 3.50; only XiHe is below it); below the surface only WenHai does (GLO12 2.25, tied "
+    "with LangYa), and GLO12 is first for cyclones in the four-system check. Both checks keep the verdict: the views "
+    "differ within each eddy type (tau +0.44 and +0.53 at equal information age; +0.33 and +0.18 for four systems at "
+    "1-9 days) and agree when pooled (+0.74 and +0.67). GLONET's fall for cyclones appears in all three versions; "
+    "XiHe's rise for anticyclones is smaller at equal information age (from last to joint fourth), and at equal "
+    "information age LangYa, whose fields barely evolve, also ranks above GLO12 below the surface (2.50 against 2.75)."),
     table([["System", "Anticyclones<br/>surface / subsurface", "Cyclones<br/>surface / subsurface", "All eddies<br/>surface / subsurface"],
            ["GLO12", "3.00 / 3.38", "3.00 / 2.50", "3.50 / 2.25"],
            ["WenHai", "1.75 / 1.25", "2.75 / 2.50", "1.75 / 1.75"],
@@ -496,10 +508,13 @@ s += [P("3.10 Surface versus subsurface ranking", h2), P(
            ["LangYa", "2.00 / 3.75", "2.00 / 1.00", "1.75 / 2.25"],
            ["Kendall tau [95% CI]", "0.00 [-0.32, +0.80]", "+0.67 [+0.00, +0.95]", "+0.67 [+0.32, +1.00]"],
            ["Same best system (resamples)", "58%", "54%", "48%"],
-           ["Verdict (rule fixed in advance)", "differ", "differ", "agree"]],
+           ["Verdict (rule fixed in advance)", "differ", "differ", "agree"],
+           ["Check: equal information age, tau", "+0.44 [-0.32, +0.89]", "+0.53 [+0.00, +1.00]", "+0.74 [+0.40, +1.00]"],
+           ["Check: four systems, 1-9 d, tau", "+0.33 [+0.00, +1.00]", "+0.18 [+0.00, +1.00]", "+0.67 [+0.33, +1.00]"]],
           [46 * mm, 40 * mm, 40 * mm, 40 * mm]),
     P("<b>Table 5.</b> Mean rank (1 = best) of each system over four surface scores against DUACS and four subsurface "
-      "scores against Argo, on identical in-eddy pairs at 1-7 day leads.", cap)]
+      "scores against Argo, on identical in-eddy pairs within the first seven days of the AI runs (AI leads 2-7, "
+      "GLO12 1-6). The last two rows repeat the test at equal information age and for four systems at 1-9 days.", cap)]
 s += [fig("fig9_rank.png", 150, "<b>Figure 9.</b> Place of each system (1 = best of five; ties share a place) by "
           "surface scores against DUACS and by subsurface scores against Argo, for anticyclones, cyclones and all eddies, "
           "from the mean ranks in Table 5. Arrows mark a move of one place or more below the surface. Kendall's tau "
@@ -540,7 +555,8 @@ s += [P("4 Discussion", h1), P(
     P("The ranking test (Section 3.10) makes this concrete. Pooled over all eddies, a surface evaluation picks the "
       "same best and worst systems as a subsurface one, but it hides opposite moves within eddy types: it rates XiHe the "
       "worst system for anticyclones, whose interior XiHe keeps as well as the others, and GLONET one of the better "
-      "systems for cyclones, whose interior it weakens. These are the two systems whose sea level drifts away from their "
+      "systems for cyclones, whose interior it weakens. It would also overstate the AI advance: three of four AI systems "
+      "rank above the physics-based GLO12 at the surface, but below the surface only WenHai does consistently. These are the two systems whose sea level drifts away from their "
       "own interior (Sections 3.6-3.8), so the disagreement follows from the decoupling rather than from chance. "
       "LangYa's ranks need the caveat of Section 3.8, since its fields stay close to the initial analysis; its fall from "
       "second to last for anticyclones may reflect this. Evaluations of AI ocean forecasts should therefore report "

@@ -1,4 +1,4 @@
-Surface vs subsurface ranking. In-eddy pairs, leads 1-7 (AI clock), keys common to all systems and persistence: 1571 pairs per system, 137 floats.
+Surface vs subsurface ranking, variant same-day: leads (1, 7) on the ai_lead clock, identical pairs True; 7855 pairs, 137 floats. Lead ranges used: GLO12 1-6, WenHai 2-7, XiHe 2-7, GLONET 2-7, LangYa 2-7
 
 == anticyclone
        GLO12   WenHai     XiHe   GLONET   LangYa   (metric values; rank in brackets)

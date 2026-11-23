@@ -1,0 +1,46 @@
+Surface vs subsurface ranking, variant equal-lead: leads (1, 7) on the lead clock, identical pairs False; 9073 pairs, 138 floats. Lead ranges used: GLO12 1-7, WenHai 1-7, XiHe 1-7, GLONET 1-7, LangYa 1-7
+
+== anticyclone
+       GLO12   WenHai     XiHe   GLONET   LangYa   (metric values; rank in brackets)
+   S1  8.414(4) 7.476(2) 9.324(5) 7.298(1) 8.131(3)
+   S2  0.811(3) 0.823(2) 0.568(5) 0.730(4) 0.838(1)
+   S3  0.177(3) 0.166(2) 0.443(5) 0.216(4) 0.148(1)
+   S4 35.670(4)31.717(1)36.611(5)34.599(3)32.333(2)
+   U1  0.107(2) 0.093(1) 0.130(5) 0.119(3) 0.125(4)
+   U2  0.136(3) 0.110(1) 0.131(2) 0.178(5) 0.149(4)
+   U3  1.247(5) 1.110(1) 1.211(4) 1.122(2) 1.206(3)
+   U4  0.497(2) 0.537(1) 0.482(4) 0.401(5) 0.487(3)
+   surface mean rank    GLO12 3.50  WenHai 1.75  XiHe 5.00  GLONET 3.00  LangYa 1.75
+   subsurface mean rank GLO12 3.00  WenHai 1.00  XiHe 3.75  GLONET 3.75  LangYa 3.50
+   Kendall tau +0.44 [-0.32, +0.89]; best surface WenHai, best subsurface WenHai; same best system in 66% of resamples -> DIFFER (pre-set rule)
+   P(rank 1) surface / subsurface: GLO12 0.00/0.00  WenHai 0.66/1.00  XiHe 0.00/0.00  GLONET 0.00/0.00  LangYa 0.34/0.00
+
+== cyclone
+       GLO12   WenHai     XiHe   GLONET   LangYa   (metric values; rank in brackets)
+   S1  7.961(4) 6.988(2) 9.853(5) 7.250(3) 6.738(1)
+   S2  0.918(3) 0.919(2) 0.743(5) 0.847(4) 0.928(1)
+   S3  0.076(1) 0.091(4) 0.323(5) 0.080(2) 0.081(3)
+   S4 28.752(5)24.572(2)25.212(3)24.408(1)26.539(4)
+   U1  0.130(2) 0.142(3) 0.252(5) 0.204(4) 0.119(1)
+   U2  0.137(2) 0.144(3) 0.250(5) 0.149(4) 0.121(1)
+   U3  1.164(3) 1.110(2) 1.229(5) 1.205(4) 1.062(1)
+   U4  0.540(1) 0.518(3) 0.440(4) 0.401(5) 0.524(2)
+   surface mean rank    GLO12 3.25  WenHai 2.50  XiHe 4.50  GLONET 2.50  LangYa 2.25
+   subsurface mean rank GLO12 2.00  WenHai 2.75  XiHe 4.75  GLONET 4.25  LangYa 1.25
+   Kendall tau +0.53 [+0.00, +1.00]; best surface LangYa, best subsurface LangYa; same best system in 45% of resamples -> DIFFER (pre-set rule)
+   P(rank 1) surface / subsurface: GLO12 0.00/0.13  WenHai 0.33/0.01  XiHe 0.00/0.00  GLONET 0.17/0.00  LangYa 0.51/0.86
+
+== all eddies
+       GLO12   WenHai     XiHe   GLONET   LangYa   (metric values; rank in brackets)
+   S1  8.187(4) 7.232(1) 9.588(5) 7.274(2) 7.434(3)
+   S2  0.865(3) 0.871(2) 0.655(5) 0.788(4) 0.883(1)
+   S3  0.126(2) 0.129(3) 0.383(5) 0.148(4) 0.114(1)
+   S4 32.211(5)28.145(1)30.911(4)29.504(3)29.436(2)
+   U1  0.118(2) 0.117(1) 0.191(5) 0.162(4) 0.122(3)
+   U2  0.136(3) 0.127(1) 0.191(5) 0.164(4) 0.135(2)
+   U3  1.205(4) 1.110(1) 1.220(5) 1.164(3) 1.134(2)
+   U4  0.519(2) 0.528(1) 0.461(4) 0.401(5) 0.505(3)
+   surface mean rank    GLO12 3.50  WenHai 1.75  XiHe 4.75  GLONET 3.25  LangYa 1.75
+   subsurface mean rank GLO12 2.75  WenHai 1.00  XiHe 4.75  GLONET 4.00  LangYa 2.50
+   Kendall tau +0.74 [+0.40, +1.00]; best surface WenHai, best subsurface WenHai; same best system in 63% of resamples -> agree (pre-set rule)
+   P(rank 1) surface / subsurface: GLO12 0.00/0.04  WenHai 0.64/0.87  XiHe 0.00/0.00  GLONET 0.00/0.00  LangYa 0.36/0.09

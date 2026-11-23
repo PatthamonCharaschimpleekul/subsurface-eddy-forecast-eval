@@ -251,3 +251,10 @@ Mean ranks surface / subsurface (GLO12, WenHai, XiHe, GLONET, LangYa):
   C   3.00/2.50, 2.75/2.50, 4.50/4.75, 2.75/4.25, 2.00/1.00; tau +0.67 [+0.00,+0.95] -> differ
   all 3.50/2.25, 1.75/1.75, 4.75/4.75, 3.25/4.00, 1.75/2.25; tau +0.67 [+0.32,+1.00] -> agree
 Same best system in 58/54/48% of resamples. Outputs data/poc2/s7q_surface_vs_subsurface.txt, s7q_ranks.csv; Figure 9; Table 5.
+Correction/checks (2026-11-23, after review): the 'same-day' design gives AI leads 2-7 and GLO12 leads 1-6 (GLO12 one day
+fresher; AI lead 1 = GLO12 lead 0, never scored). Text said "1-7"; fixed. XiHe AC subsurface 3.12 = second (text said third; fixed).
+Checks (s7q variants): equal-lead (own leads 1-7, unpaired): tau AC +0.44 [-0.32,+0.89], C +0.53 [0,+1], all +0.74 [+0.40,+1]
+  -> differ/differ/agree; XiHe AC only last -> joint 4th; LangYa ranks above GLO12 below surface (2.50 vs 2.75).
+  four-1-9 (no LangYa, own leads 1-9, GLO12 1-8): tau AC +0.33, C +0.18 (both CI to 0), all +0.67 -> differ/differ/agree;
+  GLO12 first for cyclones below surface. GLONET cyclone fall in all three.
+GLO12 vs AI: surface 3 of 4 AI rank above GLO12 (all eddies); below surface only WenHai consistently.

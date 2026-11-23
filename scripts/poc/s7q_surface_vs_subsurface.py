@@ -14,7 +14,7 @@ Fixed before computing (docs/RESULTS_2024.md, "Surface vs subsurface ranking"):
            type and for all eddies (metric = mean of the anticyclone and cyclone values)
   'differ' the best system differs between the views, or the 95% interval of Kendall's tau between the two
            mean-rank orders includes zero. Uncertainty: 1000 float bootstrap resamples.
-  python scripts/poc/s7q_surface_vs_subsurface.py data/poc2
+  python scripts/poc/s7q_surface_vs_subsurface.py data/poc2 [same-day | equal-lead | four-1-9]
 """
 import os, sys
 import numpy as np, pandas as pd
@@ -36,7 +36,7 @@ def keyed(df):
     return df
 
 
-def load(out):
+def load(out, lead_col="ai_lead", leads=(1, 7), paired=True):
     P = keyed(pd.read_csv(f"{out}/s7_eval_pairs.csv"))
     pr = np.load(f"{out}/s7_eval_profiles.npz"); D = pr["depths"]; Z = (D >= 100) & (D <= 400)
     assert len(pr["Ao"]) == len(P)
@@ -44,11 +44,12 @@ def load(out):
     J = keyed(pd.read_csv(f"{out}/s7j_pairs.csv"))
     key = ["row", "start", "valid"]
     P = P.merge(J[["system"] + key + ["eta_o", "eta_f"]], on=["system"] + key, how="left")
-    P = P[(P.kind != "outside") & P.ai_lead.between(1, 7)].dropna(subset=["band_obs", "band_point", "err2"])
-    per = P[P.system == "persistence"].set_index(key).err2.rename("err2_p")
-    P = P[P.system != "persistence"].join(per, on=key, how="inner")
-    full = P.groupby(key).system.nunique(); full = full[full == len(SYS)].index   # keys present for every system
-    P = P.set_index(key).loc[full].reset_index()
+    per = P[P.system == "persistence"].dropna(subset=["err2"]).set_index(key).err2.rename("err2_p")  # before the lead cut
+    P = P[(P.kind != "outside") & P[lead_col].between(*leads)].dropna(subset=["band_obs", "band_point", "err2"])
+    P = P[P.system.isin(SYS)].join(per, on=key, how="inner")   # win rate: persistence on the same valid day
+    if paired:
+        full = P.groupby(key).system.nunique(); full = full[full == len(SYS)].index   # keys present for every system
+        P = P.set_index(key).loc[full].reset_index()
     P["win"] = np.where(P.err2 < P.err2_p, 1.0, np.where(P.err2 == P.err2_p, 0.5, 0.0))
     return P
 
@@ -82,13 +83,25 @@ def view_ranks(M, names):
     return R, np.mean([R[k] for k in names], axis=0)
 
 
-def main(out):
-    P = load(out); F = float_sums(P)
+VARIANTS = {  # name: systems, lead column, lead range, identical pairs
+    "same-day": (["glo12", "wenhai", "xihe", "glonet", "langya"], "ai_lead", (1, 7), True),
+    # main design: identical profile x run x valid day for all; GLO12 then has one day more data (AI leads 2-7,
+    # GLO12 1-6), because AI lead 1 is GLO12 lead 0, which is never scored
+    "equal-lead": (["glo12", "wenhai", "xihe", "glonet", "langya"], "lead", (1, 7), False),
+    # equal information age: each system at its own leads 1-7 (profile sets differ slightly between systems)
+    "four-1-9": (["glo12", "wenhai", "xihe", "glonet"], "lead", (1, 9), False)}   # without the near-static LangYa
+
+
+def main(out, variant="same-day"):
+    global SYS
+    SYS, lead_col, leads, paired = VARIANTS[variant]; tag = "" if variant == "same-day" else "_" + variant
+    P = load(out, lead_col, leads, paired); F = float_sums(P)
     floats = np.unique(P.platform_number); fi = {f: i for i, f in enumerate(floats)}
     W = rng.multinomial(len(floats), np.full(len(floats), 1 / len(floats)), size=NB).astype(float)  # (NB, nfloat)
     lines = []; say = lambda s="": (print(s), lines.append(s))
-    say(f"Surface vs subsurface ranking. In-eddy pairs, leads 1-7 (AI clock), keys common to all systems and persistence: "
-        f"{len(P) // len(SYS)} pairs per system, {len(floats)} floats.")
+    say(f"Surface vs subsurface ranking, variant {variant}: leads {leads} on the {lead_col} clock, identical pairs {paired}; "
+        f"{len(P)} pairs, {len(floats)} floats. Lead ranges used: " +
+        ", ".join(f"{LAB[s]} {P[P.system == s].lead.min()}-{P[P.system == s].lead.max()}" for s in SYS))
     res, rows = {}, []
     for kd in ["anticyclone", "cyclone"]:
         X = np.zeros((len(SYS), len(floats), len(COLS)))
@@ -120,9 +133,9 @@ def main(out):
             rows.append(dict(kind=kd, system=s, surface_mean_rank=ms[j], subsurface_mean_rank=mu[j],
                              surface_rank=rankdata(ms)[j], subsurface_rank=rankdata(mu)[j], tau=tau, tau_lo=lo, tau_hi=hi,
                              **{k: pt[k][j] for k in SURF + SUB}))
-    pd.DataFrame(rows).to_csv(f"{out}/s7q_ranks.csv", index=False)
-    open(f"{out}/s7q_surface_vs_subsurface.txt", "w").write("\n".join(lines))
+    pd.DataFrame(rows).to_csv(f"{out}/s7q_ranks{tag}.csv", index=False)
+    open(f"{out}/s7q_surface_vs_subsurface{tag}.txt", "w").write("\n".join(lines))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
