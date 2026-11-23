@@ -240,3 +240,14 @@ GLO12 block-averaged to 1/4 deg and cut to GLONET levels (6 in 90-460 m; 9 in 0-
 - Steric: GLO12-coarse = GLO12 (drift -0.03 KE, -0.06 GS points). GLONET drift vs GLO12-coarse +10.1 [+9.1,+11.2] KE, +15.7 [+14.4,+17.3] GS -> NOT a resolution effect.
 - Argo cyclones: coarsening alone 0.87 -> 0.82 (core 0.89 -> 0.83); GLONET vs GLO12-coarse -0.03 [-0.06,+0.06] (core -0.05, n.s.) -> most of GLONET's weaker cyclone interior IS resolution. GLONET rim mean ratio 0.96 vs 0.81 coarse (+0.15 [+0.08,+0.25]) is not. Anticyclones: coarsening -0.01.
 - Field movement day1->day7 (RMS of high-passed change, KE): zos' GLO12 7.0 cm, WenHai 5.4, XiHe 3.9, GLONET 5.8, LangYa 0.9; h' 4.8/3.8/3.4/3.6/0.7 cm; T' 0.80/0.63/0.50/0.58/0.11 C -> LangYa near-persistent above and below the surface.
+
+### Surface vs subsurface ranking (s7q, 2026-11-23; advisor's suggestion)
+Fixed before computing (script docstring): identical in-eddy pairs, leads 1-7 (AI clock), keys common to all 5 systems + persistence.
+Surface (vs DUACS): S1 eta' RMSE, S2 match rate, S3 |1-amp ratio|, S4 centre distance. Subsurface (vs Argo): U1 |1-strength|,
+U2 |1-heat ratio|, U3 100-400 m RMSE, U4 win rate vs persistence. Mean of 4 ranks per view; 'differ' if best system differs or
+95% CI of Kendall tau includes 0 (1000 float bootstrap).
+Mean ranks surface / subsurface (GLO12, WenHai, XiHe, GLONET, LangYa):
+  AC  3.00/3.38, 1.75/1.25, 5.00/3.12, 3.25/3.50, 2.00/3.75; tau 0.00 [-0.32,+0.80] -> differ
+  C   3.00/2.50, 2.75/2.50, 4.50/4.75, 2.75/4.25, 2.00/1.00; tau +0.67 [+0.00,+0.95] -> differ
+  all 3.50/2.25, 1.75/1.75, 4.75/4.75, 3.25/4.00, 1.75/2.25; tau +0.67 [+0.32,+1.00] -> agree
+Same best system in 58/54/48% of resamples. Outputs data/poc2/s7q_surface_vs_subsurface.txt, s7q_ranks.csv; Figure 9; Table 5.

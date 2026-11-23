@@ -72,7 +72,8 @@ s += [P("Key Points", h1),
         "XiHe cyclones lose a quarter of their heat content"),
       B("XiHe and GLONET drift out of hydrostatic consistency: by day 7, 20-25% of their eddy-scale sea level is not "
         "explained by their own temperature and salinity, against 13% in GLO12; the drift recurs in the Gulf Stream"),
-      B("Surface eddy scores and profile RMSE therefore do not indicate how well AI forecasts reproduce eddies below the surface")]
+      B("Ranked by four surface scores and by four subsurface scores on the same profiles, the systems keep their best "
+        "and worst places over all eddies but not within eddy types, where XiHe and GLONET move most")]
 
 s += [P("Abstract", h1), P(
     "AI ocean forecast systems now report better sea-level eddy scores than numerical systems, but forecast eddies have "
@@ -95,8 +96,11 @@ s += [P("Abstract", h1), P(
     "mechanism: in GLO12, WenHai and LangYa 13% of the eddy-scale sea level variance is not explained by the steric "
     "height of the upper 541 m at both day 1 and day 7 (LangYa's fields, however, hardly evolve), whereas in XiHe and GLONET this share grows to 20% and 25% by "
     "day 7; the same drift, 10-16 points beyond GLO12, appears when the test is repeated in the Gulf Stream, and GLO12 degraded to GLONET's grid does not drift. AI systems also have lower profile RMSE than GLO12 at 5-9 days, yet XiHe, with one of the "
-    "lowest RMSEs, has the weakest cyclones. Surface eddy scores and bulk metrics are therefore not a reliable guide to "
-    "the subsurface skill of AI forecasts.")]
+    "lowest RMSEs, has the weakest cyclones. Ranked on identical profiles by four surface scores against satellite "
+    "altimetry and by four subsurface scores against Argo, the systems keep the same best (WenHai) and worst (XiHe) "
+    "places over all eddies (Kendall tau +0.67), but not within eddy types: XiHe moves from last to third for "
+    "anticyclones (tau 0.00) and GLONET from joint second to fourth for cyclones. Surface eddy scores and bulk metrics "
+    "are therefore not a reliable guide to the subsurface skill of AI forecasts.")]
 
 s += [P("Plain Language Summary", h1), P(
     "Ocean eddies are swirling water masses about 100 km across that carry heat far below the sea surface. New "
@@ -220,6 +224,17 @@ s += [P("2.4 Measures and statistics", h2), P(
       "observations, we repeated it for the same 13 runs in a Gulf Stream box of the same size (25-45°N, 80-40°W). As "
       "the slope b equals r times the amplitude ratio SD(h')/SD(eta'), we also report the amplitude ratio, and the "
       "change of the unexplained share from day 1 to day 7 relative to GLO12's change."),
+    P("To ask whether surface and subsurface evaluations lead to the same conclusion, we rank the five systems twice on "
+      "identical pairs: in-eddy profiles at 1-7 day leads on the AI clock (so that LangYa is included) whose profile, run "
+      "and valid day exist for every system and for persistence. The surface view uses four common eddy scores against "
+      "DUACS: the root-mean-square error of eddy-scale sea level eta' at the profile, the share of observed eddies "
+      "matched by a forecast eddy, the departure of the surface amplitude ratio from 1, and the distance between "
+      "forecast and observed centres. The subsurface view uses four Argo scores: the departure of the strength from 1, "
+      "the departure of the 100-400 m heat content ratio from 1, the 100-400 m profile RMSE and the win rate against "
+      "persistence. Each system is ranked on each score and the four ranks of a view are averaged. Scores, ranking and "
+      "decision rule were fixed before computing: the views differ if they name different best systems or if the 95% "
+      "interval of Kendall's tau between the two mean-rank orders includes zero (1,000 float bootstrap resamples). "
+      "Rankings are made per eddy type and for all eddies, with each score averaged over the two types."),
     P("Two checks bound the method error. At lead 0 the GLO12 initial state matches 87% of observed eddies with a "
       "median centre error of 27 km (persistence 93%, 18 km), which sets the floor of position error from the "
       "detection itself. A synthetic forecast equal to the observed anomaly plus 0.5 °C noise returns a slope of "
@@ -273,7 +288,8 @@ s += [P("Table 3 lists the main differences and how they fare under the robustne
         "persistence decays at long leads as the real eddy moves away from its initial position. The corresponding "
         "displacement-corrected result (+0.09) and the GLONET cyclone deficit relative to persistence (-0.08) are "
         "borderline once all systems are included in the Holm families. A deficit found in the January-March pilot "
-        "for GLONET anticyclones did not hold over the year and is not reported as a result."),
+        "for GLONET anticyclones (-0.09 relative to persistence, p = 0.01) did not hold over the year (-0.00 to -0.01, "
+        "Holm p = 1) and is not reported as a result."),
       table([["Difference in slope", "Value", "Float", "Eddy-week", "Week", "Leave-month-out", "Verdict"],
              ["XiHe - persistence, cyclones, point", "-0.13", "<0.01", "<0.01", "<0.01", "-0.15 to -0.11", "robust"],
              ["XiHe - GLO12, cyclones, point*", "-0.13", "<0.01", "<0.01", "<0.01", "-", "robust"],
@@ -462,8 +478,34 @@ s += [P("3.9 Salinity against Argo (pilot)", h2), P(
     "[+0.006, +0.035]). These numbers are a pilot: sample sizes are small and the comparisons are not corrected for "
     "multiple testing.")]
 
+s += [P("3.10 Surface versus subsurface ranking", h2), P(
+    "Over all eddies the two views broadly agree (Figure 9, Table 5): Kendall's tau is +0.67 [+0.32, +1.00], WenHai has "
+    "the best mean rank in both (1.75, shared with LangYa at the surface) and XiHe the worst in both (4.75). Two systems "
+    "move: GLO12 rises from 3.50 at the surface to 2.25 below it, and GLONET falls from 3.25 to 4.00. Within eddy types "
+    "the views separate. For anticyclones tau is 0.00 [-0.32, +0.80]: XiHe is last on every surface score (it matches "
+    "58% of the observed anticyclones and keeps 56% of their surface amplitude) but third below the surface (3.12), "
+    "while LangYa falls from second to last (2.00 to 3.75). For cyclones tau is +0.67 [+0.00, +0.95]: GLONET, joint "
+    "second at the surface (2.75), is fourth below it (4.25). By the rule fixed in advance the views therefore differ "
+    "for each eddy type but agree when the types are pooled, because pooling averages out opposite moves. Which system "
+    "is best is also uncertain: the two views name the same best system in only 48-58% of resamples."),
+    table([["System", "Anticyclones<br/>surface / subsurface", "Cyclones<br/>surface / subsurface", "All eddies<br/>surface / subsurface"],
+           ["GLO12", "3.00 / 3.38", "3.00 / 2.50", "3.50 / 2.25"],
+           ["WenHai", "1.75 / 1.25", "2.75 / 2.50", "1.75 / 1.75"],
+           ["XiHe", "5.00 / 3.12", "4.50 / 4.75", "4.75 / 4.75"],
+           ["GLONET", "3.25 / 3.50", "2.75 / 4.25", "3.25 / 4.00"],
+           ["LangYa", "2.00 / 3.75", "2.00 / 1.00", "1.75 / 2.25"],
+           ["Kendall tau [95% CI]", "0.00 [-0.32, +0.80]", "+0.67 [+0.00, +0.95]", "+0.67 [+0.32, +1.00]"],
+           ["Same best system (resamples)", "58%", "54%", "48%"],
+           ["Verdict (rule fixed in advance)", "differ", "differ", "agree"]],
+          [46 * mm, 40 * mm, 40 * mm, 40 * mm]),
+    P("<b>Table 5.</b> Mean rank (1 = best) of each system over four surface scores against DUACS and four subsurface "
+      "scores against Argo, on identical in-eddy pairs at 1-7 day leads.", cap)]
+s += [fig("fig9_rank.png", 150, "<b>Figure 9.</b> Mean rank of each system by surface scores (left of each panel) "
+          "and by subsurface scores (right), for anticyclones, cyclones and all eddies; tied systems share a label. "
+          "Kendall's tau between the two orders with its 95% float-bootstrap interval is given above each panel.")]
+
 s += [P("4 Discussion", h1), P(
-    "The main result is that forecast skill below the surface is not predicted by the metrics in current use, and "
+    "The main result is that forecast skill below the surface is not reliably predicted by the metrics in current use, and "
     "that this is a property of the AI systems rather than of forecasting in general. The AI systems have learned the "
     "mean relation between sea level and subsurface heat (Figure 7a), but XiHe and GLONET carry subsurface errors "
     "that are not tied to their surface errors, which GLO12 does not (Table 4 and the residual analysis). In a physics-based model, hydrostatic and geostrophic balance bind sea "
@@ -494,6 +536,14 @@ s += [P("4 Discussion", h1), P(
     "tendency of point-wise scores to favour smooth fields (the double penalty; Crocker et al., 2020), although we have "
     "not tested that mechanism directly. Eddy-specific subsurface verification is "
     "therefore a necessary complement to surface eddy scores and Class-4 statistics."),
+    P("The ranking test (Section 3.10) makes this concrete. Pooled over all eddies, a surface evaluation picks the "
+      "same best and worst systems as a subsurface one, but it hides opposite moves within eddy types: it rates XiHe the "
+      "worst system for anticyclones, whose interior XiHe keeps as well as the others, and GLONET one of the better "
+      "systems for cyclones, whose interior it weakens. These are the two systems whose sea level drifts away from their "
+      "own interior (Sections 3.6-3.8), so the disagreement follows from the decoupling rather than from chance. "
+      "LangYa's ranks need the caveat of Section 3.8, since its fields stay close to the initial analysis; its fall from "
+      "second to last for anticyclones may reflect this. Evaluations of AI ocean forecasts should therefore report "
+      "scores by eddy type and include at least one subsurface score."),
     P("Of the two a-priori expectations, the 'weaker AI eddies' expectation holds only for XiHe cyclones (and "
       "marginally GLONET cyclones), and the 'shallower AI eddies' expectation is not supported. WenHai and LangYa behave "
       "like the physics-based GLO12 (LangYa partly because it stays close to its initial state). The asymmetry between eddy types may reflect the deeper cyclone cores (350 m "
@@ -522,7 +572,8 @@ s += [P("5 Conclusions", h1), P(
     "0.06-0.08 °C of subsurface error unrelated to their surface errors, which the physics-based GLO12 does not, and "
     "their sea level drifts out of hydrostatic consistency with their own temperature and salinity within a week, "
     "in the Gulf Stream as in the Kuroshio Extension, so "
-    "surface eddy amplitude and profile RMSE do not indicate which AI forecast gets the eddy interior right. Argo "
+    "surface eddy amplitude and profile RMSE do not indicate which AI forecast gets the eddy interior right: ranked "
+    "by surface and by subsurface scores, the systems agree on the best and worst only when eddy types are pooled. Argo "
     "composites in eddy coordinates provide a practical test for this, which new AI forecast systems can be checked "
     "against.")]
 

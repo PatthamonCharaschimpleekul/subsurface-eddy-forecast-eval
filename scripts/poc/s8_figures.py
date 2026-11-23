@@ -238,10 +238,31 @@ def fig_steric(out, dst):
     fig.tight_layout(); fig.savefig(f"{dst}/fig8_steric.png", dpi=200); plt.close(fig)
 
 
+def fig_rank(out, dst):
+    """fig9: slopegraph of each system's mean rank by surface metrics (left) and by subsurface metrics (right)"""
+    R = pd.read_csv(f"{out}/s7q_ranks.csv")
+    fig, axs = plt.subplots(1, 3, figsize=(7.6, 3.4), sharey=True)
+    for ax, kd in zip(axs, ["anticyclone", "cyclone", "all eddies"]):
+        g = R[R.kind == kd]
+        for _, r in g.iterrows():
+            ax.plot([0, 1], [r.surface_mean_rank, r.subsurface_mean_rank], color=COL[r.system], lw=2.2, marker="o", ms=6, mec="white", mew=1)
+        for x, col, ha in ((-0.06, "surface_mean_rank", "right"), (1.06, "subsurface_mean_rank", "left")):
+            last = -9
+            for y, h in g.groupby(g[col].round(2)):  # tied systems share one label; close labels are spread apart
+                y = max(y, last + 0.2); last = y
+                ax.text(x, y, " / ".join(LAB[s] for s in h.system), ha=ha, va="center", fontsize=7, color=INK)
+        t = g.iloc[0]
+        ax.set_title(f"{kd if kd == 'all eddies' else kd + 's'}\nKendall τ {t.tau:+.2f} [{t.tau_lo:+.2f}, {t.tau_hi:+.2f}]", fontsize=8.5)
+        ax.set_xticks([0, 1]); ax.set_xticklabels(["surface\n(DUACS)", "subsurface\n(Argo)"]); ax.set_xlim(-0.55, 1.55)
+        ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
+    axs[0].set_ylim(5.3, 0.7); axs[0].set_yticks([1, 2, 3, 4, 5]); axs[0].set_ylabel("mean rank (1 = best)")
+    fig.tight_layout(); fig.savefig(f"{dst}/fig9_rank.png", dpi=200); plt.close(fig)
+
+
 if __name__ == "__main__":
     out, dst, *duacs = sys.argv[1:]
     os.makedirs(dst, exist_ok=True)
     if duacs:
         fig_map(out, dst, duacs)
-    for fn in (fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_steric):
+    for fn in (fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_steric, fig_rank):
         fn(out, dst); print(fn.__name__, "done", flush=True)

@@ -33,6 +33,7 @@ Update this table whenever a results doc is written. ⬜ not started · 🟡 in 
 | S7 Steric test | `s5b_steric_extract.py`, `s7n_steric.py`: each forecast's SSH vs its own T,S steric height | ✅ 13 runs, day 1 and 7 (~8.5 GB) | 2026-11-19 · [RESULTS_2024](docs/RESULTS_2024.md#steric-consistency-test-s5b_steric_extractpy-s7n_stericpy-2026-11-19) |
 | S7 Steric test, Gulf Stream | `REGION=gs s5b_steric_extract.py`, `s7n_steric.py data/poc2 steric_gs` | ✅ same 13 runs (~1 GB); drift of XiHe/GLONET replicates | 2026-11-19 · [RESULTS_2024](docs/RESULTS_2024.md) |
 | S7 Salinity pilot | `s7o_salinity.py`: forecast S vs Argo on the steric runs (no extra download) | ✅ 40 AC / 70 C profiles; pilot only | 2026-11-19 · [RESULTS_2024](docs/RESULTS_2024.md) |
+| S7 Surface vs subsurface ranking | `s7q_surface_vs_subsurface.py`: rank 5 systems by 4 surface and 4 subsurface scores on identical pairs | ✅ agree over all eddies (tau +0.67), differ per eddy type | 2026-11-23 · [RESULTS_2024](docs/RESULTS_2024.md) |
 | Advisor update | short summary of 2024 results | skipped (user decision, 2026-11-18) | |
 | Replication | 2023 and 2025 (about 28 GB per year) | ⬜ only if 2024 temperature results are OK | |
 | Salinity | forecast S + Argo S | ⬜ after 2024 temperature | |
