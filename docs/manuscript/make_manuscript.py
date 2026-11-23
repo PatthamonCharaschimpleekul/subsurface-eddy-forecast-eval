@@ -556,7 +556,7 @@ s += [P("4 Discussion", h1), P(
       "same best and worst systems as a subsurface one, but it hides opposite moves within eddy types: it rates XiHe the "
       "worst system for anticyclones, whose interior XiHe keeps as well as the others, and GLONET one of the better "
       "systems for cyclones, whose interior it weakens. It would also overstate the AI advance: three of four AI systems "
-      "rank above the physics-based GLO12 at the surface, but below the surface only WenHai does consistently. These are the two systems whose sea level drifts away from their "
+      "rank above the physics-based GLO12 at the surface, but below the surface only WenHai does consistently. XiHe and GLONET are the two systems whose sea level drifts away from their "
       "own interior (Sections 3.6-3.8), so the disagreement follows from the decoupling rather than from chance. "
       "LangYa's ranks need the caveat of Section 3.8, since its fields stay close to the initial analysis; its fall from "
       "second to last for anticyclones may reflect this. Evaluations of AI ocean forecasts should therefore report "
