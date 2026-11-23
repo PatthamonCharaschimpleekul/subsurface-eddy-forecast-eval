@@ -500,9 +500,10 @@ s += [P("3.10 Surface versus subsurface ranking", h2), P(
           [46 * mm, 40 * mm, 40 * mm, 40 * mm]),
     P("<b>Table 5.</b> Mean rank (1 = best) of each system over four surface scores against DUACS and four subsurface "
       "scores against Argo, on identical in-eddy pairs at 1-7 day leads.", cap)]
-s += [fig("fig9_rank.png", 150, "<b>Figure 9.</b> Mean rank of each system by surface scores (left of each panel) "
-          "and by subsurface scores (right), for anticyclones, cyclones and all eddies; tied systems share a label. "
-          "Kendall's tau between the two orders with its 95% float-bootstrap interval is given above each panel.")]
+s += [fig("fig9_rank.png", 150, "<b>Figure 9.</b> Place of each system (1 = best of five; ties share a place) by "
+          "surface scores against DUACS and by subsurface scores against Argo, for anticyclones, cyclones and all eddies, "
+          "from the mean ranks in Table 5. Arrows mark a move of one place or more below the surface. Kendall's tau "
+          "between the two orders with its 95% float-bootstrap interval is given above each panel.")]
 
 s += [P("4 Discussion", h1), P(
     "The main result is that forecast skill below the surface is not reliably predicted by the metrics in current use, and "

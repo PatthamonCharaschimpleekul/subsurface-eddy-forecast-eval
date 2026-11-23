@@ -239,24 +239,33 @@ def fig_steric(out, dst):
 
 
 def fig_rank(out, dst):
-    """fig9: slopegraph of each system's mean rank by surface metrics (left) and by subsurface metrics (right)"""
+    """fig9: rank table: each system's place (1 = best) by surface scores and by subsurface scores, per eddy type;
+    darker = better place, arrow = change from surface to subsurface"""
     R = pd.read_csv(f"{out}/s7q_ranks.csv")
-    fig, axs = plt.subplots(1, 3, figsize=(7.6, 3.4), sharey=True)
-    for ax, kd in zip(axs, ["anticyclone", "cyclone", "all eddies"]):
-        g = R[R.kind == kd]
-        for _, r in g.iterrows():
-            ax.plot([0, 1], [r.surface_mean_rank, r.subsurface_mean_rank], color=COL[r.system], lw=2.2, marker="o", ms=6, mec="white", mew=1)
-        for x, col, ha in ((-0.06, "surface_mean_rank", "right"), (1.06, "subsurface_mean_rank", "left")):
-            last = -9
-            for y, h in g.groupby(g[col].round(2)):  # tied systems share one label; close labels are spread apart
-                y = max(y, last + 0.2); last = y
-                ax.text(x, y, " / ".join(LAB[s] for s in h.system), ha=ha, va="center", fontsize=7, color=INK)
+    SEQ = LinearSegmentedColormap.from_list("seq", ["#1c5cab", "#86b6ef", "#eef4fc"])
+    kinds = ["anticyclone", "cyclone", "all eddies"]
+    fig, axs = plt.subplots(1, 3, figsize=(7.6, 2.9), sharey=True)
+    for ax, kd in zip(axs, kinds):
+        g = R[R.kind == kd].set_index("system").reindex(FC)
+        M = g[["surface_rank", "subsurface_rank"]].values
+        ax.imshow(M, cmap=SEQ, vmin=1, vmax=5, aspect="auto")
+        for i, s in enumerate(FC):
+            for j in range(2):
+                ax.text(j, i, f"{M[i, j]:g}", ha="center", va="center", fontsize=10, fontweight="bold",
+                        color="white" if M[i, j] <= 2.5 else INK)
+            d = M[i, 0] - M[i, 1]   # positive = better place below the surface
+            if abs(d) >= 1:
+                ax.text(0.5, i, "▲" if d > 0 else "▼", ha="center", va="center", fontsize=9,
+                        color="#1c8a4a" if d > 0 else "#c0392b")
         t = g.iloc[0]
         ax.set_title(f"{kd if kd == 'all eddies' else kd + 's'}\nKendall τ {t.tau:+.2f} [{t.tau_lo:+.2f}, {t.tau_hi:+.2f}]", fontsize=8.5)
-        ax.set_xticks([0, 1]); ax.set_xticklabels(["surface\n(DUACS)", "subsurface\n(Argo)"]); ax.set_xlim(-0.55, 1.55)
-        ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
-    axs[0].set_ylim(5.3, 0.7); axs[0].set_yticks([1, 2, 3, 4, 5]); axs[0].set_ylabel("mean rank (1 = best)")
-    fig.tight_layout(); fig.savefig(f"{dst}/fig9_rank.png", dpi=200); plt.close(fig)
+        ax.set_xticks([0, 1]); ax.set_xticklabels(["surface\n(DUACS)", "below surface\n(Argo)"], fontsize=8)
+        ax.set_yticks(range(len(FC))); ax.set_yticklabels([LAB[s] for s in FC]); ax.tick_params(length=0)
+        ax.axvline(0.5, color="white", lw=6)
+        for sp in ax.spines.values(): sp.set_visible(False)
+    fig.text(0.5, 0.005, "place 1 = best of five (ties share a place); ▲/▼ = moves up/down by one place or more below the surface",
+             ha="center", fontsize=7, color=MUTED)
+    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(f"{dst}/fig9_rank.png", dpi=200); plt.close(fig)
 
 
 if __name__ == "__main__":
