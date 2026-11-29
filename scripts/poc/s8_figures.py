@@ -1,7 +1,7 @@
 """S8: manuscript figures (all except fig6, which s7h_example_section.py writes).
   fig1_map.png                 study region: 2024 mean DUACS ADT contours and Argo profiles by eddy class
   fig2_composites.png          composite anomaly profiles, Argo and each forecast
-  fig3_strength.png            heatmap: absolute strength by system and lead group
+  fig3_strength.png            heatmap: strength at the surface and below it, by system and lead group
   fig4_surface_subsurface.png  surface amplitude ratio vs subsurface strength, one point per system
   fig5_win_rate.png            heatmap: win rate vs persistence by system and lead group
   fig7_coupling.png            SSH-heat coupling and R2 of subsurface on surface error
@@ -121,15 +121,21 @@ def _heat(ax, M, sig, txt, vmax, title):
 
 
 def fig_strength(out, dst):
-    """fig3: absolute subsurface strength (through-origin slope, 1 = full observed anomaly) by system and lead
-    group; persistence shown as its own row, no differences."""
-    S = pd.read_csv(f"{out}/s7_eval_summary.csv")
+    """fig3: strength at the surface (eddy-scale sea level eta' vs DUACS) and below it (100-400 m T' vs Argo) on the
+    same in-eddy profiles (point sampling), by system and lead group: through-origin slope, 1 = full observed anomaly"""
+    J = pd.read_csv(f"{out}/s7j_pairs.csv").dropna(subset=["eta_o", "eta_f", "To", "Tf"])
+    J["lg"] = pd.cut(J.lead, [0, 3, 6, 9], labels=["1-3", "4-6", "7-9"]).astype(str)
+    sl = lambda o, f: (o * f).sum() / (o ** 2).sum()
+    rows = [dict(kind=kd, system=s_, leads=lg, surface=sl(h.eta_o, h.eta_f), subsurface=sl(h.To, h.Tf))
+            for (kd, s_), g in J[J.kind != "outside"].groupby(["kind", "system"])
+            for lg in LEADS for h in [g if lg == "all" else g[g.lg == lg]]]
+    S = pd.DataFrame(rows); S.to_csv(f"{out}/s8_surface_subsurface_strength.csv", index=False)
     SEQ = LinearSegmentedColormap.from_list("seq", ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
-    fig, axs = plt.subplots(2, 2, figsize=(7, 5.4), gridspec_kw=dict(wspace=0.08, hspace=0.35))
+    fig, axs = plt.subplots(2, 2, figsize=(7, 5.8), gridspec_kw=dict(wspace=0.08, hspace=0.45))
     for i, kd in enumerate(["anticyclone", "cyclone"]):
-        for j, samp in enumerate(["point", "shifted"]):
-            ax = axs[i, j]; g = S[(S.kind == kd) & (S.sampling == samp)].set_index(["system", "leads"])
-            M = np.array([[g.slope.get((s, l), np.nan) for l in LEADS] for s in SYS])
+        for j, (col, name) in enumerate([("surface", "SURFACE" + chr(10) + "sea level vs DUACS"), ("subsurface", "BELOW SURFACE" + chr(10) + "100-400 m temperature vs Argo")]):
+            ax = axs[i, j]; g = S[S.kind == kd].set_index(["system", "leads"])
+            M = np.array([[g[col].get((s, l), np.nan) for l in LEADS] for s in SYS])
             im = ax.imshow(M, cmap=SEQ, vmin=0.7, vmax=1.0, aspect="auto")
             for a in range(M.shape[0]):
                 for b in range(M.shape[1]):
@@ -138,7 +144,7 @@ def fig_strength(out, dst):
             ax.set_xticks(range(len(LEADS))); ax.set_xticklabels(["1-3 d", "4-6 d", "7-9 d", "all"])
             ax.set_yticks(range(len(SYS))); ax.set_yticklabels([LAB[s] for s in SYS] if j == 0 else [])
             ax.axvline(2.5, color="white", lw=3); ax.axhline(4.5, color="white", lw=3)  # set apart 'all' and persistence
-            ax.set_title(f"{kd}s · {'point' if samp == 'point' else 'displacement-corrected'}"); ax.tick_params(length=0)
+            ax.set_title(f"{kd}s - {name}", fontsize=8.5); ax.tick_params(length=0)
             for sp in ax.spines.values(): sp.set_visible(False)
     cb = fig.colorbar(im, ax=axs, shrink=0.75, pad=0.02, extend="min")
     cb.set_label("strength (1 = full observed anomaly)", fontsize=8); cb.outline.set_visible(False)
