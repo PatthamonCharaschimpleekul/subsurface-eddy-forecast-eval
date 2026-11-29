@@ -50,9 +50,27 @@ def fig_map(out, dst, duacs):
 
 
 def fig_composites(out, dst):
-    """fig2: composite anomaly profiles (all leads) at the same profiles; Argo black, persistence grey dashed."""
+    """fig2 (manuscript Figure 3): surface strip (eddy-mean sea level anomaly of each forecast vs DUACS, % of
+    observed) above the composite temperature anomaly profiles (all leads) at the same profiles; Argo black."""
     P = pd.read_csv(f"{out}/s7_eval_pairs.csv"); m = np.load(f"{out}/s7_eval_profiles.npz"); z = m["depths"]
-    fig, axs = plt.subplots(2, 2, figsize=(7, 6.4), sharey=True, sharex="col")
+    J = pd.read_csv(f"{out}/s7j_pairs.csv").dropna(subset=["eta_o", "eta_f"])
+    fig = plt.figure(figsize=(7, 8.2)); gs = fig.add_gridspec(3, 2, height_ratios=[1.15, 2.2, 2.2], hspace=0.42, wspace=0.12)
+    top = [fig.add_subplot(gs[0, c]) for c in range(2)]
+    axs = np.array([[fig.add_subplot(gs[r, c]) for c in range(2)] for r in (1, 2)])
+    for col, kd in enumerate(["anticyclone", "cyclone"]):   # surface strip: eddy-mean sea level on the same profiles
+        ax = top[col]; g = J[J.kind == kd].groupby("system")[["eta_o", "eta_f"]].mean()
+        obs = g.eta_o.mean(); ax.axvline(obs, color="k", lw=2.4); ax.axvline(0, color="0.8", lw=0.8)
+        for i, s in enumerate(SYS):
+            v = g.loc[s, "eta_f"]
+            ax.plot(v, i, "o", color=COL[s], ms=6, mec="white", mew=0.8)
+            away = -1 if v < obs else 1   # label on the side away from the DUACS line
+            ax.text(v + 0.6 * away, i, f"{100 * v / g.loc[s, 'eta_o']:.0f}%", va="center", fontsize=6.5,
+                    ha="right" if away < 0 else "left", color=MUTED)
+        ax.set_yticks(range(len(SYS))); ax.set_yticklabels([LAB[s] for s in SYS] if col == 0 else [], fontsize=7)
+        ax.set_ylim(len(SYS) - 0.5, -0.5); ax.set_xlim(*((0, 24) if obs > 0 else (-25, 0)))
+        ax.set_title(f"{kd}s - SURFACE" + chr(10) + "sea level anomaly eta' (cm), % of DUACS", fontsize=8)
+        ax.text(obs + (0.4 if obs > 0 else -0.4), len(SYS) - 0.7, "DUACS", ha="left" if obs > 0 else "right", fontsize=6.5)
+        ax.tick_params(axis="y", length=0)
     for col, kd in enumerate(["anticyclone", "cyclone"]):
         for row, (samp, key) in enumerate([("point", "Ap"), ("displacement-corrected", "As")]):
             ax = axs[row, col]; base = (P.kind == kd).values & (P.matched.values if row == 1 else True)
@@ -62,13 +80,17 @@ def fig_composites(out, dst):
                 sel = base & (P.system == s).values
                 ax.plot(np.nanmean(m[key][sel], 0), z, color=COL[s], lw=1.6 if s != "persistence" else 1.4,
                         ls="--" if s == "persistence" else "-", label=LAB[s])
-            ax.set_title(f"{kd}s, {samp} sampling"); ax.set_ylim(470, 0)
+            ax.set_title(f"{kd}s - BELOW SURFACE" + chr(10) + f"{samp} sampling", fontsize=8); ax.set_ylim(470, 0)
+            if col == 1:
+                ax.set_yticklabels([])
             ax.axhspan(100, 400, color="0.94", zorder=0)
+    for c in range(2):
+        axs[0, c].set_xlim(axs[1, c].get_xlim()); axs[0, c].set_xticklabels([])
     for ax in axs[1]: ax.set_xlabel("potential temperature anomaly (°C)")
     for ax in axs[:, 0]: ax.set_ylabel("depth (m)")
     h, l = axs[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=7, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.01))
-    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(f"{dst}/fig2_composites.png", dpi=200); plt.close(fig)
+    fig.savefig(f"{dst}/fig2_composites.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
 
 def _float_sums(g, f):
