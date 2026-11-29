@@ -4,7 +4,7 @@ potential-density composites. One file per system, run and variable:
   system = glo12, wenhai, xihe, glonet, langya, or nowcast (GLO12 nowcast of start - 1, for persistence)
 Temperature is skipped when data/poc2/fc already holds that run at full depth (the 13 January-March runs).
 Re-running skips finished files, so the download can be stopped (Ctrl+C) and resumed at any time.
-Progress: data/poc2/fc_full/log.csv (system, run, variable, seconds, status).
+A progress line (files done, MB saved, files in progress) is printed every 20 s; log: data/poc2/fc_full/log.csv.
 
   python scripts/poc/s5c_full_extract.py data/poc2 4                 all 52 runs, T and S     (~120 GB, estimate)
   python scripts/poc/s5c_full_extract.py data/poc2 4 --every 2       every second week        (~60 GB)
@@ -12,7 +12,7 @@ Progress: data/poc2/fc_full/log.csv (system, run, variable, seconds, status).
   python scripts/poc/s5c_full_extract.py data/poc2 4 --dry-run       list what would be downloaded, no download
 """
 import os, sys, time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import numpy as np, pandas as pd, xarray as xr, fsspec
 sys.path.insert(0, os.path.dirname(__file__))
 from common import B, BOX, ZMAX_READ, SYSTEMS, open_forecast
@@ -65,22 +65,44 @@ def main(out, workers=4, *flags):
         return
     os.makedirs(f"{out}/fc_full", exist_ok=True)
 
+    active = {}   # job -> start time, for the progress line
+
     def with_retry(job, tries=3):
-        t0 = time.time()
-        for t in range(tries):  # the S3 server and DNS drop now and then
-            try:
-                return job, time.time() - t0, run_one(out, *job)
-            except Exception as e:
-                if t == tries - 1:
-                    return job, time.time() - t0, f"failed: {type(e).__name__}: {e}"[:200]
-                time.sleep(30)
+        t_start = active[job] = time.time()
+        try:
+            for t in range(tries):  # the S3 server and DNS drop now and then
+                try:
+                    status = run_one(out, *job)
+                    return job, time.time() - t_start, status
+                except Exception as e:
+                    if t == tries - 1:
+                        return job, time.time() - t_start, f"failed: {type(e).__name__}: {e}"[:200]
+                    time.sleep(30)
+        finally:
+            active.pop(job, None)
+
+    def disk_mb():
+        return sum(os.path.getsize(os.path.join(f"{out}/fc_full", f)) for f in os.listdir(f"{out}/fc_full")) / 2 ** 20
 
     log = open(f"{out}/fc_full/log.csv", "a")
-    with ThreadPoolExecutor(int(workers)) as ex:
-        for k, ((s, st, v), dt, status) in enumerate(ex.map(with_retry, jobs), 1):
-            line = f"{s},{st:%Y-%m-%d},{v},{dt:.0f},{status}"
-            print(f"[{k}/{len(jobs)}] {line}", flush=True); log.write(line + "\n"); log.flush()
-
+    ex = ThreadPoolExecutor(int(workers)); pending = {ex.submit(with_retry, j) for j in jobs}
+    done_n, t0, last = 0, time.time(), 0.0
+    print("downloading... a progress line appears every 20 s; press Ctrl+C to stop (rerun the same command to resume)", flush=True)
+    try:
+        while pending:   # short waits keep Ctrl+C working on Windows
+            done, pending = wait(pending, timeout=1, return_when=FIRST_COMPLETED)
+            for fut in done:
+                (s_, st, v), dt, status = fut.result(); done_n += 1
+                line = f"{s_},{st:%Y-%m-%d},{v},{dt:.0f},{status}"
+                print(f"[{done_n}/{len(jobs)}] {line}", flush=True); log.write(line + chr(10)); log.flush()
+            if time.time() - last >= 20:
+                last = time.time()
+                now = ", ".join(f"{j[0]} {j[1]:%m-%d} {j[2]} {last - ts:.0f}s" for j, ts in list(active.items()))
+                print(f"  ... {done_n}/{len(jobs)} done, {disk_mb():,.0f} MB saved, {(last - t0) / 60:.0f} min; now: {now}", flush=True)
+    except KeyboardInterrupt:
+        print("stopped. Finished files are kept; rerun the same command to resume.", flush=True)
+        os._exit(1)
+    ex.shutdown()
 
 if __name__ == "__main__":
     main(*sys.argv[1:])
