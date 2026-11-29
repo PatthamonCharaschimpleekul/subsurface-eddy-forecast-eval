@@ -4,14 +4,14 @@ potential-density composites. One file per system, run and variable:
   system = glo12, wenhai, xihe, glonet, langya, or nowcast (GLO12 nowcast of start - 1, for persistence)
 Temperature is skipped when data/poc2/fc already holds that run at full depth (the 13 January-March runs).
 Re-running skips finished files, so the download can be stopped (Ctrl+C) and resumed at any time.
-A progress line (files done, MB saved, files in progress) is printed every 20 s; log: data/poc2/fc_full/log.csv.
+A progress line (files done, MB received from the network, MB saved, files in progress) is printed every 20 s; log: data/poc2/fc_full/log.csv.
 
   python scripts/poc/s5c_full_extract.py data/poc2 4                 all 52 runs, T and S     (~120 GB, estimate)
   python scripts/poc/s5c_full_extract.py data/poc2 4 --every 2       every second week        (~60 GB)
   python scripts/poc/s5c_full_extract.py data/poc2 4 --t-only        temperature only         (~40 GB)
   python scripts/poc/s5c_full_extract.py data/poc2 4 --dry-run       list what would be downloaded, no download
 """
-import os, sys, time
+import os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import numpy as np, pandas as pd, xarray as xr, fsspec
 sys.path.insert(0, os.path.dirname(__file__))
@@ -81,12 +81,20 @@ def main(out, workers=4, *flags):
         finally:
             active.pop(job, None)
 
+    def net_mb():
+        """bytes received by this computer (Windows 'netstat -e'), to show that data is flowing; None if unavailable"""
+        try:
+            txt = subprocess.run(["netstat", "-e"], capture_output=True, text=True, timeout=10).stdout
+            return int(next(l for l in txt.splitlines() if l.strip().startswith("Bytes")).split()[1]) / 2 ** 20
+        except Exception:
+            return None
+
     def disk_mb():
         return sum(os.path.getsize(os.path.join(f"{out}/fc_full", f)) for f in os.listdir(f"{out}/fc_full")) / 2 ** 20
 
     log = open(f"{out}/fc_full/log.csv", "a")
     ex = ThreadPoolExecutor(int(workers)); pending = {ex.submit(with_retry, j) for j in jobs}
-    done_n, t0, last = 0, time.time(), 0.0
+    done_n, t0, last = 0, time.time(), 0.0; net0 = net_mb()
     print("downloading... a progress line appears every 20 s; press Ctrl+C to stop (rerun the same command to resume)", flush=True)
     try:
         while pending:   # short waits keep Ctrl+C working on Windows
@@ -98,7 +106,9 @@ def main(out, workers=4, *flags):
             if time.time() - last >= 20:
                 last = time.time()
                 now = ", ".join(f"{j[0]} {j[1]:%m-%d} {j[2]} {last - ts:.0f}s" for j, ts in list(active.items()))
-                print(f"  ... {done_n}/{len(jobs)} done, {disk_mb():,.0f} MB saved, {(last - t0) / 60:.0f} min; now: {now}", flush=True)
+                n = net_mb(); got = f"{n - net0:,.0f} MB received" if (n is not None and net0 is not None) else "network n/a"
+                print(f"  ... {done_n}/{len(jobs)} done, {got}, {disk_mb():,.0f} MB saved, {(last - t0) / 60:.0f} min; "
+                      f"now: {now}", flush=True)
     except KeyboardInterrupt:
         print("stopped. Finished files are kept; rerun the same command to resume.", flush=True)
         os._exit(1)
