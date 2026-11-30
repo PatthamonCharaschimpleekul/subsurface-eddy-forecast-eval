@@ -71,7 +71,7 @@ def fig_composites(out, dst):
             np.add.at(S_, inv, np.where(ok, o, 0)); np.add.at(N_, inv, ok)
             W = rng.multinomial(len(ids), np.full(len(ids), 1 / len(ids)), size=500)
             lo, hi = np.nanpercentile((W @ S_) / (W @ N_), [2.5, 97.5], axis=0)
-            ax.fill_betweenx(z, lo, hi, color="k", alpha=0.12, lw=0, zorder=4, label="Argo 95% CI")
+            ax.plot(lo, z, color="0.35", lw=0.7, ls=":", zorder=4, label="Argo 95% CI"); ax.plot(hi, z, color="0.35", lw=0.7, ls=":", zorder=4)
             ax.plot(np.nanmean(o, 0), z, color="k", lw=2.4, label="Argo", zorder=5)
             for s in SYS:
                 sel = base & (P.system == s).values
@@ -251,7 +251,7 @@ def fig_coupling(out, dst):
     axs[2].set_ylabel("residual SD (°C)"); axs[2].set_title("(c) subsurface error not tied to surface error")
     h, l = axs[1].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
-    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200); plt.close(fig)
+    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200, bbox_inches="tight", pad_inches=0.1); plt.close(fig)
 
 
 def fig_salinity(out, dst):
@@ -371,7 +371,7 @@ def fig_schematic(out, dst):
     for d0 in (60, 140, 220, 300, 380, 460):
         b.plot(x, d0 + 90 * bump * np.sin(np.pi * d0 / 541) ** 0.5, color="0.45", lw=0.8)
     b.plot(x, -45 - 30 * bump, color=COL["glo12"], lw=1.8, clip_on=False)
-    b.text(1.95, -22, "sea level η' (DUACS / forecast zos)", ha="right", fontsize=7, color=COL["glo12"])
+    b.text(1.95, -22, "sea level η' (DUACS / forecast SSH)", ha="right", fontsize=7, color=COL["glo12"])
     b.plot([-0.45, -0.45], [0, 500], color="k", lw=2.2); b.plot(-0.45, 0, "o", color="k", ms=6, clip_on=False)
     b.text(-0.53, 490, "Argo column" + chr(10) + "10-500 m", ha="right", va="bottom", fontsize=7)
     for y, t in ((50, "near-surface 0-100 m"), (250, "strength, accuracy, ranking" + chr(10) + "100-400 m"), (470, "400-500 m")):
