@@ -251,7 +251,7 @@ def fig_coupling(out, dst):
     axs[2].set_ylabel("residual SD (°C)"); axs[2].set_title("(c) subsurface error not tied to surface error")
     h, l = axs[1].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
-    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200, bbox_inches="tight", pad_inches=0.1); plt.close(fig)
+    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200, bbox_inches="tight", pad_inches=0.25); plt.close(fig)
 
 
 def fig_salinity(out, dst):

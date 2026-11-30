@@ -144,13 +144,13 @@ s += [P("2 Data and Methods", h1), P("2.1 Forecasts", h2), P(
     "system is scored at lead = valid date minus its own initial date (1-9 days; 1-7 for LangYa). The persistence "
     "forecast holds the AI initial state (the GLO12 nowcast of the day before the run date) fixed, so it shares the AI "
     "lead definition. Lead 0 is never scored because the initial state already contains the Argo data."),
-    table([["System", "Type", "Grid", "Levels in 90-460 m", "Leads scored"],
-           ["GLO12", "NEMO with data assimilation", "1/12°", "10", "1-9 d"],
-           ["WenHai", "AI (Cui et al., 2025)", "1/12°", "10", "1-9 d"],
-           ["XiHe", "AI (Wang et al., 2024)", "1/12°", "10", "1-9 d"],
-           ["GLONET", "AI (El Aouni et al., 2025)", "1/4°", "6", "1-9 d"],
-           ["LangYa", "AI (Yang et al., 2026)", "1/12°", "10", "1-7 d"],
-           ["Persistence", "GLO12 nowcast held fixed", "1/12°", "10", "1-9 d"]],
+    table([["System", "Type", "Grid", "Levels in 0-541 m / 100-400 m", "Leads scored"],
+           ["GLO12", "NEMO with data assimilation", "1/12°", "32 / 8", "1-9 d"],
+           ["WenHai", "AI (Cui et al., 2025)", "1/12°", "22 / 8", "1-9 d"],
+           ["XiHe", "AI (Wang et al., 2024)", "1/12°", "22 / 8", "1-9 d"],
+           ["GLONET", "AI (El Aouni et al., 2025)", "1/4°", "9 / 4", "1-9 d"],
+           ["LangYa", "AI (Yang et al., 2026)", "1/12°", "32 / 8", "1-7 d"],
+           ["Persistence", "GLO12 nowcast held fixed", "1/12°", "32 / 8", "1-9 d"]],
           [24 * mm, 52 * mm, 16 * mm, 38 * mm, 22 * mm]),
     P("<b>Table 1.</b> Forecast systems. All AI systems start from GLO12 nowcasts. Strength and accuracy measures use "
       "100-400 m, which contains both observed eddy cores (220 m and 350 m); the full-column composites use 0-541 m "
@@ -479,7 +479,7 @@ s += [P("The steric test confirms the decoupling with the forecasts alone (Figur
     table([["System", "KE unexplained<br/>day 1 / day 7", "KE drift<br/>minus GLO12 (points)", "KE amplitude ratio<br/>minus GLO12, day 1",
             "GS unexplained<br/>day 1 / day 7", "GS drift<br/>minus GLO12 (points)"],
            ["GLO12", "13% / 13%", "-", "-", "39% / 38%", "-"],
-           ["WenHai", "13% / 13%", "+0.3 [+0.1, +0.6]", "+0.001 [-0.000, +0.001]", "39% / 39%", "+0.5 [-0.0, +1.0]"],
+           ["WenHai", "13% / 13%", "+0.3 [+0.1, +0.6]", "+0.001 [0.000, +0.001]", "39% / 39%", "+0.5 [0.0, +1.0]"],
            ["XiHe", "13% / 20%", "<b>+7.0 [+5.9, +8.0]</b>", "<b>+0.053 [+0.045, +0.061]</b>", "31% / 40%", "<b>+10.3 [+8.9, +11.7]</b>"],
            ["GLONET", "15% / 25%", "<b>+10.1 [+9.1, +11.2]</b>", "-0.001 [-0.006, +0.005]", "43% / 58%", "<b>+15.6 [+14.4, +17.1]</b>"],
            ["LangYa", "13% / 13%", "-0.1 [-0.3, +0.2]", "-0.005 [-0.007, -0.003]", "41% / 40%", "+0.4 [-0.6, +1.5]"]],
