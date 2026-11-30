@@ -228,6 +228,39 @@ def fig_coupling(out, dst):
     fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200); plt.close(fig)
 
 
+def fig_salinity(out, dst):
+    """fig_salinity (manuscript Figure 6): full-year salinity verification, 100-400 m, point sampling (s7s):
+    (a) strength (through-origin slope, 1 = full observed anomaly) and (b) RMSE, per system and eddy type, with 95%
+    float-bootstrap intervals"""
+    P = pd.read_csv(f"{out}/s7s_pairs.csv"); m = np.load(f"{out}/s7s_profiles.npz"); z = m["depths"]
+    Z = (z >= 100) & (z <= 400)
+    o_all, f_all = np.nanmean(m["So"][:, Z], 1), np.nanmean(m["Sp"][:, Z], 1)
+    e2_all = np.nanmean((m["Sp"][:, Z] - m["So"][:, Z]) ** 2, 1)
+    fig, axs = plt.subplots(1, 2, figsize=(7.5, 3))
+    for j, kd in enumerate(["anticyclone", "cyclone"]):
+        c = WARM if kd == "anticyclone" else COLD; x = np.arange(len(SYS)) + (j - 0.5) * 0.3
+        res = []
+        for s in SYS:
+            sel = ((P.kind == kd) & (P.system == s)).values & np.isfinite(o_all) & np.isfinite(f_all) & np.isfinite(e2_all)
+            ids, inv = np.unique(P.platform_number.values[sel], return_inverse=True)
+            sums = [np.bincount(inv, w, len(ids)) for w in (o_all[sel] * f_all[sel], o_all[sel] ** 2, e2_all[sel], np.ones(sel.sum()))]
+            W = rng.multinomial(len(ids), np.full(len(ids), 1 / len(ids)), size=1000)
+            bs_s, bs_r = (W @ sums[0]) / (W @ sums[1]), np.sqrt((W @ sums[2]) / (W @ sums[3]))
+            res.append((sums[0].sum() / sums[1].sum(), *np.percentile(bs_s, [2.5, 97.5]),
+                        np.sqrt(sums[2].sum() / sums[3].sum()), *np.percentile(bs_r, [2.5, 97.5])))
+        r = np.array(res)
+        axs[0].errorbar(x, r[:, 0], yerr=[r[:, 0] - r[:, 1], r[:, 2] - r[:, 0]], fmt="o", ms=4, capsize=0, color=c, label=f"{kd}s")
+        axs[1].errorbar(x, r[:, 3], yerr=[r[:, 3] - r[:, 4], r[:, 5] - r[:, 3]], fmt="o", ms=4, capsize=0, color=c, label=f"{kd}s")
+    for ax in axs:
+        ax.set_xticks(range(len(SYS))); ax.set_xticklabels([LAB[s] for s in SYS], rotation=30, fontsize=8)
+    axs[0].axhline(1, color="0.85", lw=0.8)
+    axs[0].set_ylabel("strength (1 = full observed anomaly)"); axs[0].set_title("(a) salinity strength, 100-400 m")
+    axs[1].set_ylabel("RMSE (psu)"); axs[1].set_title("(b) salinity profile RMSE, 100-400 m")
+    h, l = axs[1].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig_salinity.png", dpi=200); plt.close(fig)
+
+
 def fig_steric(out, dst):
     """fig8: steric consistency in two regions (rows), day 1 -> day 7 as an arrow per system: share of eddy-scale SSH
     variance not explained by the forecast's own steric height, and amplitude ratio SD(h')/SD(SSH')."""
@@ -289,5 +322,5 @@ if __name__ == "__main__":
     os.makedirs(dst, exist_ok=True)
     if duacs:
         fig_map(out, dst, duacs)
-    for fn in (fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_steric, fig_rank):
+    for fn in (fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_salinity, fig_steric, fig_rank):
         fn(out, dst); print(fn.__name__, "done", flush=True)
