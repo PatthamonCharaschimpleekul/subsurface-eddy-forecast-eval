@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import DEPTHS, load_profiles
 from s5_extract import unpack, T_SCALE
 
-SRC = [("glo12", "glo12"), ("wenhai", "wenhai"), ("xihe", "xihe"), ("glonet", "glonet"), ("persistence", "nowcast")]
+SRC = [("GLO12", "glo12"), ("WenHai", "wenhai"), ("XiHe", "xihe"), ("GLONET", "glonet"), ("Persistence", "nowcast")]
 
 
 def main(out, kind="cyclone"):
@@ -38,28 +38,28 @@ def main(out, kind="cyclone"):
     levels = np.linspace(vmin, vmax, 25)
     ax = axs[0]
     for i, r in near.iterrows():
-        ax.scatter(np.full(Z.sum(), r.longitude), DEPTHS[Z], c=Tobs[i][Z], vmin=vmin, vmax=vmax, cmap="RdYlBu_r",
+        ax.scatter(np.full(Z.sum(), r.longitude), DEPTHS[Z], c=Tobs[i][Z], vmin=vmin, vmax=vmax, cmap="magma",
                    s=30, marker="s", edgecolors="k", linewidths=0.3)
-    ax.set_title(f"Argo, {len(near)} floats"); ax.set_xlabel("longitude (E)"); ax.set_xlim(c.lon_c_pet - 3, c.lon_c_pet + 3)
+    ax.set_title(f"Argo, {len(near)} floats"); ax.set_xlabel("Longitude (°E)"); ax.set_xlim(c.lon_c_pet - 3, c.lon_c_pet + 3)
     for ax, (name, src) in zip(axs[1:], SRC):
         m = np.load(f"{out}/fc/{src}_{start:%Y%m%d}.npz")
         times = pd.to_datetime(m["times"]); k = 0 if src == "nowcast" else int(np.flatnonzero(times == c.day)[0])
-        lead = (c.day - (start if name == "glo12" else start - pd.Timedelta(days=1))).days
+        lead = (c.day - (start if name == "GLO12" else start - pd.Timedelta(days=1))).days
         T = unpack(m["T"][k], T_SCALE); j = int(np.argmin(abs(m["lat"] - c.lat_c_pet)))
         lon = m["lon"]; sel = abs(lon - c.lon_c_pet) <= 3
         dz = (m["depth"] >= 90) & (m["depth"] <= 460)
-        pc = ax.contourf(lon[sel], m["depth"][dz], T[dz][:, j, sel], levels=levels, cmap="RdYlBu_r", extend="both")
-        ax.contour(lon[sel], m["depth"][dz], T[dz][:, j, sel], levels=np.arange(np.floor(vmin), vmax, 1), colors="k", linewidths=0.5)
+        pc = ax.contourf(lon[sel], m["depth"][dz], T[dz][:, j, sel], levels=levels, cmap="magma", extend="both")
+        ax.contour(lon[sel], m["depth"][dz], T[dz][:, j, sel], levels=np.arange(np.floor(vmin), vmax, 1), colors="w", linewidths=0.5)
         ax.plot(near.longitude, np.full(len(near), 105), "kv", ms=4)  # Argo positions
         half = c.radius_pet / (111 * np.cos(np.radians(c.lat_c_pet)))
         for a_ in (ax, axs[0]):
             for x in (c.lon_c_pet - half, c.lon_c_pet + half):
                 a_.axvline(x, color="k", ls="--", lw=0.8)
-        ax.set_title(f"{name}" + (f", lead {lead} d" if name != "persistence" else f", held {lead} d"))
-        ax.set_xlabel("longitude (E)")
-    axs[0].invert_yaxis(); axs[0].set_ylabel("depth (m)")
-    fig.colorbar(pc, ax=axs, label="potential temperature (C)", shrink=0.9)
-    fig.suptitle(f"Observed {kind} {c.lon_c_pet:.1f}E {c.lat_c_pet:.1f}N, {c.day.date()} (dashed: DUACS radius; Argo +-2 d, one profile per float, any latitude inside the eddy)")
+        ax.set_title(f"{name}" + (f", lead {lead} d" if name != "Persistence" else f", held {lead} d"))
+        ax.set_xlabel("Longitude (°E)")
+    axs[0].invert_yaxis(); axs[0].set_ylabel("Depth (m)")
+    fig.colorbar(pc, ax=axs, label="Potential temperature (°C)", shrink=0.9, ticks=np.arange(np.ceil(vmin), vmax, 2))
+    fig.suptitle(f"Observed {kind} {c.lon_c_pet:.1f}E {c.lat_c_pet:.1f}N, {c.day.date()} (dashed: DUACS radius; Argo ±2 d, one profile per float, any latitude inside the eddy)")
     fig.savefig(f"{out}/s7h_example_{kind}.png", dpi=120, bbox_inches="tight")
 
 

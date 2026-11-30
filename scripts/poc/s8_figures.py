@@ -36,6 +36,9 @@ def fig_map(out, dst, duacs):
     meta = load_profiles(out).merge(pd.read_csv(f"{out}/obs_eddy_class.csv"), on=["platform_number", "cycle_number"], how="left")
     strong = (meta.radius_pet >= 50) & (meta.amp_pet >= 0.05)
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    land = adt.isnull().astype(float)
+    ax.contourf(adt.longitude, adt.latitude, land, levels=[0.5, 1.5], colors=["0.85"], zorder=0)
+    ax.contour(adt.longitude, adt.latitude, land, levels=[0.5], colors="0.45", linewidths=0.5)
     cs = ax.contour(adt.longitude, adt.latitude, adt, levels=np.arange(0, 2.0, 0.1), colors="0.6", linewidths=0.6)
     ax.clabel(cs, cs.levels[::3], fmt="%.1f", fontsize=6)
     out_ = ~strong | ~meta.kind_pet.isin(["anticyclone", "cyclone"])
@@ -62,7 +65,14 @@ def fig_composites(out, dst):
             ax = axs[row, c]
             ax.axvline(0, color="0.8", lw=0.8)
             ax.axhspan(0, 100, color="#e8f3fc", zorder=0); ax.axhspan(100, 400, color="0.94", zorder=0)
-            ax.plot(np.nanmean(m[v + "o"][base & (P.system == "glo12").values], 0), z, color="k", lw=2.4, label="Argo", zorder=5)
+            g = base & (P.system == "glo12").values; o = m[v + "o"][g]; ok = np.isfinite(o)
+            ids, inv = np.unique(P.platform_number.values[g], return_inverse=True)
+            S_, N_ = np.zeros((len(ids), len(z))), np.zeros((len(ids), len(z)))
+            np.add.at(S_, inv, np.where(ok, o, 0)); np.add.at(N_, inv, ok)
+            W = rng.multinomial(len(ids), np.full(len(ids), 1 / len(ids)), size=500)
+            lo, hi = np.nanpercentile((W @ S_) / (W @ N_), [2.5, 97.5], axis=0)
+            ax.fill_betweenx(z, lo, hi, color="k", alpha=0.12, lw=0, zorder=4, label="Argo 95% CI")
+            ax.plot(np.nanmean(o, 0), z, color="k", lw=2.4, label="Argo", zorder=5)
             for s in SYS:
                 sel = base & (P.system == s).values
                 ax.plot(np.nanmean(m[v + "p"][sel], 0), z, color=COL[s], lw=1.5 if s != "persistence" else 1.3,
@@ -77,7 +87,7 @@ def fig_composites(out, dst):
                         va="center", fontsize=6.5, color=MUTED)
     for ax in axs[:, 0]: ax.set_ylabel("depth (m)")
     h, l = axs[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=7, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.legend(h, l, loc="lower center", ncol=8, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(f"{dst}/fig2_composites.png", dpi=200); plt.close(fig)
 
 
@@ -185,7 +195,7 @@ def fig_surface(out, dst):
     fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.4), sharey=True)
     pos = {"anticyclone": {"xihe": (0.50, 0.955), "glonet": (0.62, 0.845), "langya": (0.92, 0.845), "wenhai": (0.66, 0.965),
                            "glo12": (0.93, 0.975), "persistence": (0.95, 0.905)},
-           "cyclone": {"xihe": (0.75, 0.72), "glonet": (0.75, 0.80), "langya": (1.0, 0.84), "wenhai": (0.76, 0.93),
+           "cyclone": {"xihe": (0.75, 0.72), "glonet": (0.70, 0.775), "langya": (1.0, 0.84), "wenhai": (0.76, 0.93),
                        "glo12": (1.0, 0.96), "persistence": (0.84, 0.995)}}
     for ax, kd in zip(axs, ["anticyclone", "cyclone"]):
         ax.axhline(1, color="0.85", lw=0.8); ax.axvline(1, color="0.85", lw=0.8)
@@ -212,9 +222,24 @@ def fig_surface(out, dst):
 def fig_coupling(out, dst):
     """fig7: SSH-heat coupling slope (forecast vs Argo) and share of subsurface error explained by surface error."""
     C = pd.read_csv(f"{out}/s7j_coupling.csv")
-    fig, axs = plt.subplots(1, 2, figsize=(7.5, 3))
+    pr = pd.read_csv(f"{out}/s7j_pairs.csv").dropna(subset=["eta_o", "eta_f", "To", "Tf"])
+    pr["de"], pr["dt"] = pr.eta_f - pr.eta_o, pr.Tf - pr.To
+
+    def res_sd(g):
+        return g.dt.std() * np.sqrt(1 - np.corrcoef(g.de, g.dt)[0, 1] ** 2)
+
+    fig, axs = plt.subplots(1, 3, figsize=(10.5, 3.1))
     for j, kd in enumerate(["anticyclone", "cyclone"]):
         g = C[C.kind == kd].set_index("system").reindex(SYS); x = np.arange(len(SYS)) + (j - 0.5) * 0.3
+        rs = []
+        for s_ in SYS:
+            q = pr[(pr.kind == kd) & (pr.system == s_)].reset_index(drop=True); fl = q.platform_number.values; ids = np.unique(fl)
+            ix = {f: np.flatnonzero(fl == f) for f in ids}
+            bs = [res_sd(q.iloc[np.concatenate([ix[f] for f in rng.choice(ids, len(ids))])]) for _ in range(300)]
+            rs.append((res_sd(q), *np.percentile(bs, [2.5, 97.5])))
+        rs = np.array(rs)
+        axs[2].errorbar(x, rs[:, 0], yerr=[rs[:, 0] - rs[:, 1], rs[:, 2] - rs[:, 0]], fmt="o", ms=4, capsize=0,
+                        color=WARM if kd == "anticyclone" else COLD)
         c = WARM if kd == "anticyclone" else COLD
         axs[0].errorbar(x, g.b_fc, yerr=[g.b_fc - g.b_fc_lo, g.b_fc_hi - g.b_fc], fmt="o", ms=4, capsize=0, color=c, label=f"{kd}s")
         axs[0].hlines(g.b_obs, x - 0.13, x + 0.13, color=c, lw=2, alpha=0.45)
@@ -223,6 +248,7 @@ def fig_coupling(out, dst):
         ax.set_xticks(range(len(SYS))); ax.set_xticklabels([LAB[s] for s in SYS], rotation=30, fontsize=8)
     axs[0].set_ylabel("dT'/d$\\eta$' (°C per cm)"); axs[0].set_title("(a) heat per cm of SSH (bars: Argo + DUACS)")
     axs[1].set_ylabel("R$^2$"); axs[1].set_title("(b) subsurface error explained by surface error")
+    axs[2].set_ylabel("residual SD (°C)"); axs[2].set_title("(c) subsurface error not tied to surface error")
     h, l = axs[1].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(f"{dst}/fig7_coupling.png", dpi=200); plt.close(fig)
@@ -253,7 +279,7 @@ def fig_salinity(out, dst):
         axs[1].errorbar(x, r[:, 3], yerr=[r[:, 3] - r[:, 4], r[:, 5] - r[:, 3]], fmt="o", ms=4, capsize=0, color=c, label=f"{kd}s")
     for ax in axs:
         ax.set_xticks(range(len(SYS))); ax.set_xticklabels([LAB[s] for s in SYS], rotation=30, fontsize=8)
-    axs[0].axhline(1, color="0.85", lw=0.8)
+    axs[0].axhline(1, color="0.45", lw=0.9, ls="--")
     axs[0].set_ylabel("strength (1 = full observed anomaly)"); axs[0].set_title("(a) salinity strength, 100-400 m")
     axs[1].set_ylabel("RMSE (psu)"); axs[1].set_title("(b) salinity profile RMSE, 100-400 m")
     h, l = axs[1].get_legend_handles_labels()
@@ -304,7 +330,7 @@ def fig_rank(out, dst):
                         color="white" if M[i, j] <= 2.5 else INK)
             d = M[i, 0] - M[i, 1]   # positive = better place below the surface
             if abs(d) >= 1:
-                ax.text(0.5, i, "▲" if d > 0 else "▼", ha="center", va="center", fontsize=9,
+                ax.text(0.5, i, "▲" if d > 0 else "▼", ha="center", va="center", fontsize=14,
                         color="#1c8a4a" if d > 0 else "#c0392b")
         t = g.iloc[0]
         ax.set_title(f"{kd if kd == 'all eddies' else kd + 's'}\nKendall τ {t.tau:+.2f} [{t.tau_lo:+.2f}, {t.tau_hi:+.2f}]", fontsize=8.5)
@@ -312,9 +338,51 @@ def fig_rank(out, dst):
         ax.set_yticks(range(len(FC))); ax.set_yticklabels([LAB[s] for s in FC]); ax.tick_params(length=0)
         ax.axvline(0.5, color="white", lw=6)
         for sp in ax.spines.values(): sp.set_visible(False)
-    fig.text(0.5, 0.005, "place 1 = best of five (ties share a place); ▲/▼ = moves up/down by one place or more below the surface",
+    fig.text(0.5, 0.02, "place 1 = best of five (ties share a place); ▲/▼ = moves up/down by one place or more below the surface",
              ha="center", fontsize=7, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(f"{dst}/fig9_rank.png", dpi=200); plt.close(fig)
+    fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(f"{dst}/fig9_rank.png", dpi=200, bbox_inches="tight", pad_inches=0.08); plt.close(fig)
+
+
+def fig_schematic(out, dst):
+    """fig_schematic (manuscript Figure 2): how forecasts are compared with Argo. (a) plan view: observed eddy (DUACS
+    contour), the matched forecast eddy, an Argo profile, point sampling and displacement-corrected sampling;
+    (b) section: sea-level bump, isotherms, the Argo column and the depth layers used."""
+    from matplotlib.patches import Circle, FancyArrowPatch
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.6, 3.5), gridspec_kw=dict(width_ratios=[1, 1.25]))
+    # (a) plan view
+    oc, R, fc, Rf = np.array([0.0, 0.0]), 1.0, np.array([0.55, 0.25]), 0.8
+    a.add_patch(Circle(oc, R, fill=False, ec=WARM, lw=1.8)); a.add_patch(Circle(fc, Rf, fill=False, ec=COL["xihe"], lw=1.6, ls="--"))
+    a.plot(*oc, "+", color=WARM, ms=9, mew=1.5); a.plot(*fc, "+", color=COL["xihe"], ms=9, mew=1.5)
+    argo = np.array([-0.45, 0.35]); dc = fc + (argo - oc) * Rf / R
+    a.plot(*argo, "o", color="k", ms=7, zorder=5)
+    a.plot(*argo, "s", mfc="none", mec=COL["glo12"], ms=13, mew=1.6, zorder=4)
+    a.plot(*dc, "D", color=COL["glonet"], ms=7, zorder=5)
+    a.add_patch(FancyArrowPatch(argo, dc, arrowstyle="-|>", mutation_scale=10, color=COL["glonet"], lw=1.2, ls=(0, (3, 2))))
+    a.text(-0.45, 0.62, "Argo profile", ha="center", fontsize=7.5)
+    a.text(-1.05, -0.25, "point sample:" + chr(10) + "forecast at the" + chr(10) + "Argo position", fontsize=7, color=COL["glo12"], ha="left")
+    a.text(dc[0] + 0.08, dc[1] + 0.12, "displacement-" + chr(10) + "corrected sample", fontsize=7, color=COL["glonet"])
+    a.text(0, -1.17, "observed eddy (DUACS contour, radius R)", ha="center", fontsize=7, color=WARM)
+    a.text(1.45, -0.95, "forecast eddy" + chr(10) + "(same sign, centre" + chr(10) + "within R)", ha="center", fontsize=7, color=COL["xihe"])
+    a.set_xlim(-1.35, 1.75); a.set_ylim(-1.3, 1.3); a.set_aspect(1); a.axis("off")
+    a.set_title("(a) plan view: where the forecast is sampled", fontsize=8.5)
+    # (b) vertical section through an anticyclone
+    x = np.linspace(-2, 2, 200); bump = np.exp(-x ** 2)
+    b.axhspan(0, 100, color="#e8f3fc", zorder=0); b.axhspan(100, 400, color="0.93", zorder=0)
+    for d0 in (60, 140, 220, 300, 380, 460):
+        b.plot(x, d0 + 90 * bump * np.sin(np.pi * d0 / 541) ** 0.5, color="0.45", lw=0.8)
+    b.plot(x, -45 - 30 * bump, color=COL["glo12"], lw=1.8, clip_on=False)
+    b.text(1.95, -22, "sea level η' (DUACS / forecast zos)", ha="right", fontsize=7, color=COL["glo12"])
+    b.plot([-0.45, -0.45], [0, 500], color="k", lw=2.2); b.plot(-0.45, 0, "o", color="k", ms=6, clip_on=False)
+    b.text(-0.53, 490, "Argo column" + chr(10) + "10-500 m", ha="right", va="bottom", fontsize=7)
+    for y, t in ((50, "near-surface 0-100 m"), (250, "strength, accuracy, ranking" + chr(10) + "100-400 m"), (470, "400-500 m")):
+        b.text(1.95, y, t, ha="right", va="center", fontsize=7, color=MUTED)
+    b.text(-1.95, 525, "forecast column 0-541 m (all 52 runs)", fontsize=7, color=MUTED, va="center")
+    b.text(0.05, 330, "isotherms", fontsize=7, color="0.35")
+    b.set_ylim(541, -95); b.set_xlim(-2, 2); b.set_xticks([])
+    b.set_ylabel("depth (m)"); b.set_yticks([0, 100, 200, 300, 400, 500])
+    for sp in ("top", "right", "bottom"): b.spines[sp].set_visible(False)
+    b.set_title("(b) section: anomaly = profile - (WOA23 + outside-eddy Argo)", fontsize=8.5)
+    fig.tight_layout(); fig.savefig(f"{dst}/fig_schematic.png", dpi=200); plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -322,5 +390,5 @@ if __name__ == "__main__":
     os.makedirs(dst, exist_ok=True)
     if duacs:
         fig_map(out, dst, duacs)
-    for fn in (fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_salinity, fig_steric, fig_rank):
+    for fn in (fig_schematic, fig_composites, fig_strength, fig_surface, fig_win, fig_coupling, fig_salinity, fig_steric, fig_rank):
         fn(out, dst); print(fn.__name__, "done", flush=True)
