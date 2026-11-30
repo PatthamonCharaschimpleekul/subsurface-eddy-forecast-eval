@@ -50,28 +50,31 @@ def fig_map(out, dst, duacs):
 
 
 def fig_composites(out, dst):
-    """fig2 (manuscript Figure 3): composite temperature anomaly profiles from near the surface (10 m) to 500 m, Argo and
-    every forecast on the same in-eddy profiles. Uses the 13 January-March runs (s7r), the only runs stored at full
-    depth; LangYa was stored at 90-460 m only, so its line starts near 100 m."""
-    P = pd.read_csv(f"{out}/s7r_full_column.csv"); m = np.load(f"{out}/s7r_full_column.npz"); z = m["depths"]
-    fig, axs = plt.subplots(2, 2, figsize=(7, 7.0), sharey=True)
-    for col, kd in enumerate(["anticyclone", "cyclone"]):
-        for row, (samp, key) in enumerate([("point", "Ap"), ("displacement-corrected", "As")]):
-            ax = axs[row, col]; base = (P.kind == kd).values & (P.matched.values if row == 1 else True)
+    """fig2 (manuscript Figure 3): full-year composite anomaly profiles of temperature, salinity and potential density
+    (sigma-0) from 10 to 500 m, Argo and every forecast on the same in-eddy profiles (s7s, all 52 runs, point sampling),
+    in the layout of Sun et al. (2017, their Figure 5)."""
+    P = pd.read_csv(f"{out}/s7s_pairs.csv"); m = np.load(f"{out}/s7s_profiles.npz"); z = m["depths"]
+    cols = [("T", "temperature anomaly (°C)"), ("S", "salinity anomaly (psu)"), ("D", "potential density anomaly (kg/m³)")]
+    fig, axs = plt.subplots(2, 3, figsize=(7.6, 7.2), sharey=True)
+    for row, kd in enumerate(["anticyclone", "cyclone"]):
+        base = (P.kind == kd).values
+        for c, (v, xl) in enumerate(cols):
+            ax = axs[row, c]
             ax.axvline(0, color="0.8", lw=0.8)
             ax.axhspan(0, 100, color="#e8f3fc", zorder=0); ax.axhspan(100, 400, color="0.94", zorder=0)
-            ax.plot(np.nanmean(m["Ao"][base & (P.system == "glo12").values], 0), z, color="k", lw=2.4, label="Argo", zorder=5)
+            ax.plot(np.nanmean(m[v + "o"][base & (P.system == "glo12").values], 0), z, color="k", lw=2.4, label="Argo", zorder=5)
             for s in SYS:
                 sel = base & (P.system == s).values
-                ax.plot(np.nanmean(m[key][sel], 0), z, color=COL[s], lw=1.6 if s != "persistence" else 1.4,
+                ax.plot(np.nanmean(m[v + "p"][sel], 0), z, color=COL[s], lw=1.5 if s != "persistence" else 1.3,
                         ls="--" if s == "persistence" else "-", label=LAB[s])
-            ax.set_title(f"{kd}s, {samp} sampling", fontsize=8.5); ax.set_ylim(505, 0)
-            if row == 0 and col == 0:
+            ax.set_title(f"{'abcdef'[3 * row + c]}) {kd}s - {v if v != 'D' else 'σθ'}", fontsize=8.5); ax.set_ylim(505, 0)
+            if row == 1:
+                ax.set_xlabel(xl, fontsize=8)
+            if row == 0 and c == 0:
                 ax.text(0.03, 50, "near-surface" + chr(10) + "0-100 m", transform=ax.get_yaxis_transform(), ha="left",
                         va="center", fontsize=6.5, color=MUTED)
                 ax.text(0.03, 250, "subsurface" + chr(10) + "100-400 m", transform=ax.get_yaxis_transform(), ha="left",
                         va="center", fontsize=6.5, color=MUTED)
-    for ax in axs[1]: ax.set_xlabel("potential temperature anomaly (°C)")
     for ax in axs[:, 0]: ax.set_ylabel("depth (m)")
     h, l = axs[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=7, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, -0.01))

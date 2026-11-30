@@ -21,6 +21,7 @@ from scipy.interpolate import RegularGridInterpolator
 sys.path.insert(0, os.path.dirname(__file__))
 from common import DEPTHS, load_profiles, to_depths
 from s5_extract import unpack, T_SCALE
+from s5b_steric_extract import S_SCALE, S_OFFSET
 from s7_metrics import climatology_at, background, measures
 
 BAND = (DEPTHS >= 100) & (DEPTHS <= 400)
@@ -83,19 +84,22 @@ def rg_anomaly_at(meta, rg_dir):
     return out
 
 
-def build_pairs(out, meta, obs, eddies, starts=None, systems=None):
+def build_pairs(out, meta, obs, eddies, starts=None, systems=None, fc_dir="fc", var="T"):
     """One row per (system, profile, lead) with forecast profiles at the point and, if matched, shifted.
-    starts / systems: optional subsets (used by s7l_depth_sensitivity)."""
+    starts / systems: optional subsets (used by s7l_depth_sensitivity).
+    fc_dir / var: read another store, e.g. the full-column files fc_full/{system}_{date}_{T|S}.npz (s5c)."""
     rows, Tp, Ts, Hb = [], [], [], []
     day_rows = {d: g for d, g in meta.groupby("day")}
     for system in systems or SYSTEMS:
         src = "nowcast" if system == "persistence" else system
-        for f in sorted(glob.glob(f"{out}/fc/{src}_*.npz")):
+        pattern = f"{out}/{fc_dir}/{src}_*.npz" if fc_dir == "fc" else f"{out}/{fc_dir}/{src}_*_{var}.npz"
+        for f in sorted(glob.glob(pattern)):
             start = pd.Timestamp(os.path.basename(f).split("_")[1][:8])
             if starts is not None and start not in starts:
                 continue
             m = np.load(f)
-            T = unpack(m["T"], T_SCALE); times = pd.to_datetime(m["times"])
+            T = unpack(m["T"], T_SCALE) if var == "T" else unpack(m["S"], S_SCALE) + S_OFFSET
+            times = pd.to_datetime(m["times"])
             ic = start if system == "glo12" else start - pd.Timedelta(days=1)
             # lead 0 (initial state) exists for GLO12 and persistence only; it is a method check, never scored
             for lead in range(0 if system in ("glo12", "persistence") else 1, 10):

@@ -258,3 +258,50 @@ Checks (s7q variants): equal-lead (own leads 1-7, unpaired): tau AC +0.44 [-0.32
   four-1-9 (no LangYa, own leads 1-9, GLO12 1-8): tau AC +0.33, C +0.18 (both CI to 0), all +0.67 -> differ/differ/agree;
   GLO12 first for cyclones below surface. GLONET cyclone fall in all three.
 GLO12 vs AI: surface 3 of 4 AI rank above GLO12 (all eddies); below surface only WenHai consistently.
+
+### Full-year full-column T, S, sigma-0 (s5c download + s7s, 2026-11-30)
+All 52 runs, 0-541 m T+S (fc_full, 559 files, 14 GB on disk); composites 10-500 m. Layer strengths with 95% float-bootstrap CIs (manuscript Table 3):
+```
+Full-year full-column composites: 2231 in-eddy pairs per system (approx.), leads >= 1, point sampling.
+Strength by layer = through-origin slope of forecast on observed layer-mean anomaly [95% float bootstrap].
+
+== T (C)
+   anticyclone 10-100 m  Argo mean +1.460: glo12 0.85 [0.75,0.94]  wenhai 0.88 [0.81,0.94]  xihe 0.80 [0.68,0.90]  glonet 0.81 [0.73,0.88]  langya 0.89 [0.82,0.94]  persistence 0.85 [0.75,0.93]
+   anticyclone 100-400 m Argo mean +2.169: glo12 0.88 [0.77,0.95]  wenhai 0.90 [0.82,0.94]  xihe 0.87 [0.75,0.93]  glonet 0.87 [0.80,0.91]  langya 0.88 [0.81,0.91]  persistence 0.87 [0.79,0.92]
+   anticyclone 400-500 m Argo mean +1.867: glo12 0.86 [0.82,0.89]  wenhai 0.86 [0.83,0.89]  xihe 0.88 [0.83,0.90]  glonet 0.86 [0.83,0.89]  langya 0.85 [0.81,0.88]  persistence 0.84 [0.81,0.89]
+   cyclone     10-100 m  Argo mean -1.122: glo12 0.64 [0.54,0.71]  wenhai 0.67 [0.59,0.73]  xihe 0.67 [0.59,0.72]  glonet 0.76 [0.65,0.86]  langya 0.70 [0.63,0.75]  persistence 0.72 [0.64,0.76]
+   cyclone     100-400 m Argo mean -2.342: glo12 0.87 [0.77,0.89]  wenhai 0.85 [0.78,0.86]  xihe 0.74 [0.71,0.81]  glonet 0.79 [0.76,0.86]  langya 0.88 [0.85,0.90]  persistence 0.87 [0.83,0.89]
+   cyclone     400-500 m Argo mean -2.362: glo12 0.91 [0.86,0.93]  wenhai 0.90 [0.86,0.92]  xihe 0.81 [0.78,0.89]  glonet 0.85 [0.84,0.90]  langya 0.92 [0.89,0.95]  persistence 0.91 [0.89,0.95]
+
+== S (psu)
+   anticyclone 10-100 m  Argo mean +0.056: glo12 0.79 [0.71,0.89]  wenhai 0.81 [0.74,0.90]  xihe 0.81 [0.71,0.92]  glonet 0.82 [0.74,0.89]  langya 0.83 [0.77,0.91]  persistence 0.79 [0.71,0.89]
+   anticyclone 100-400 m Argo mean +0.083: glo12 0.83 [0.71,0.96]  wenhai 0.85 [0.76,0.92]  xihe 0.86 [0.73,1.00]  glonet 0.83 [0.77,0.90]  langya 0.84 [0.78,0.91]  persistence 0.81 [0.72,0.92]
+   anticyclone 400-500 m Argo mean +0.067: glo12 0.79 [0.71,0.86]  wenhai 0.82 [0.74,0.88]  xihe 0.84 [0.77,0.89]  glonet 0.68 [0.60,0.74]  langya 0.78 [0.71,0.84]  persistence 0.76 [0.68,0.83]
+   cyclone     10-100 m  Argo mean -0.139: glo12 0.85 [0.71,0.93]  wenhai 0.85 [0.73,0.90]  xihe 0.75 [0.70,0.84]  glonet 0.70 [0.64,0.76]  langya 0.87 [0.75,0.92]  persistence 0.87 [0.76,0.91]
+   cyclone     100-400 m Argo mean -0.178: glo12 0.89 [0.81,0.92]  wenhai 0.89 [0.83,0.91]  xihe 0.83 [0.80,0.92]  glonet 0.82 [0.79,0.86]  langya 0.90 [0.87,0.93]  persistence 0.90 [0.86,0.92]
+   cyclone     400-500 m Argo mean -0.125: glo12 0.92 [0.80,0.94]  wenhai 0.90 [0.78,0.94]  xihe 0.89 [0.76,0.95]  glonet 0.88 [0.83,1.01]  langya 0.90 [0.79,0.94]  persistence 0.90 [0.78,0.93]
+
+== D (kg/m3)
+   anticyclone 10-100 m  Argo mean -0.245: glo12 0.86 [0.78,0.92]  wenhai 0.89 [0.81,0.94]  xihe 0.80 [0.69,0.86]  glonet 0.79 [0.72,0.85]  langya 0.91 [0.84,0.94]  persistence 0.87 [0.79,0.92]
+   anticyclone 100-400 m Argo mean -0.263: glo12 0.88 [0.79,0.93]  wenhai 0.90 [0.84,0.94]  xihe 0.86 [0.76,0.92]  glonet 0.83 [0.75,0.87]  langya 0.86 [0.81,0.89]  persistence 0.87 [0.81,0.90]
+   anticyclone 400-500 m Argo mean -0.211: glo12 0.86 [0.80,0.90]  wenhai 0.85 [0.82,0.90]  xihe 0.84 [0.79,0.88]  glonet 0.85 [0.82,0.90]  langya 0.84 [0.80,0.89]  persistence 0.83 [0.78,0.89]
+   cyclone     10-100 m  Argo mean +0.125: glo12 0.72 [0.63,0.78]  wenhai 0.73 [0.64,0.78]  xihe 0.66 [0.55,0.75]  glonet 0.72 [0.57,0.84]  langya 0.73 [0.65,0.77]  persistence 0.76 [0.66,0.82]
+   cyclone     100-400 m Argo mean +0.361: glo12 0.90 [0.84,0.91]  wenhai 0.88 [0.84,0.90]  xihe 0.79 [0.75,0.85]  glonet 0.85 [0.80,0.92]  langya 0.90 [0.87,0.92]  persistence 0.90 [0.87,0.92]
+   cyclone     400-500 m Argo mean +0.280: glo12 0.95 [0.89,0.97]  wenhai 0.94 [0.88,0.96]  xihe 0.85 [0.82,0.89]  glonet 0.91 [0.86,0.92]  langya 0.96 [0.91,0.97]  persistence 0.95 [0.91,0.97]
+
+== Salinity 100-400 m, full year: strength and RMSE; difference from GLO12 [95% float bootstrap, unpaired]
+-- anticyclone: Argo mean +0.083 psu
+   glo12       n=  911 strength 0.83 [0.71,0.96]  RMSE 0.116
+   wenhai      n=  901 strength 0.85 [0.76,0.93]  RMSE 0.106  (vs GLO12: strength +0.01 [-0.04,+0.06], RMSE -0.011 [-0.020,-0.001])
+   xihe        n=  901 strength 0.86 [0.72,1.00]  RMSE 0.114  (vs GLO12: strength +0.02 [-0.00,+0.07], RMSE -0.002 [-0.011,+0.009])
+   glonet      n=  899 strength 0.83 [0.76,0.90]  RMSE 0.109  (vs GLO12: strength -0.00 [-0.08,+0.07], RMSE -0.008 [-0.020,+0.007])
+   langya      n=  709 strength 0.84 [0.78,0.91]  RMSE 0.109  (vs GLO12: strength +0.01 [-0.08,+0.08], RMSE -0.008 [-0.019,+0.004])
+   persistence n=  901 strength 0.81 [0.72,0.92]  RMSE 0.124  (vs GLO12: strength -0.02 [-0.10,+0.05], RMSE +0.007 [-0.003,+0.020])
+-- cyclone: Argo mean -0.178 psu
+   glo12       n= 1275 strength 0.89 [0.81,0.92]  RMSE 0.097
+   wenhai      n= 1268 strength 0.89 [0.83,0.91]  RMSE 0.097  (vs GLO12: strength -0.00 [-0.01,+0.04], RMSE +0.001 [-0.005,+0.004])
+   xihe        n= 1268 strength 0.83 [0.80,0.92]  RMSE 0.103  (vs GLO12: strength -0.06 [-0.11,+0.06], RMSE +0.006 [-0.008,+0.015])
+   glonet      n= 1268 strength 0.82 [0.78,0.86]  RMSE 0.106  (vs GLO12: strength -0.07 [-0.09,+0.00], RMSE +0.009 [+0.002,+0.014])
+   langya      n=  991 strength 0.90 [0.87,0.92]  RMSE 0.089  (vs GLO12: strength +0.01 [-0.02,+0.08], RMSE -0.008 [-0.014,-0.002])
+   persistence n= 1268 strength 0.90 [0.86,0.92]  RMSE 0.102  (vs GLO12: strength +0.01 [-0.02,+0.07], RMSE +0.006 [-0.004,+0.014])
+```
