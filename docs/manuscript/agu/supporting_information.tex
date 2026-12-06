@@ -1,0 +1,116 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{graphicx,booktabs,array,setspace,lineno,fancyhdr,caption,enumitem}
+\usepackage[hidelinks]{hyperref}\usepackage{xurl}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\setlength{\parindent}{1.5em}\setlength{\parskip}{0pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\small manuscript submitted to \textit{JGR: Oceans}}\fancyfoot[C]{--\thepage--}
+\onehalfspacing
+\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\linenumbers
+\begin{center}
+{\large\bfseries Supporting Information for ``Subsurface Structure of Mesoscale Eddies in Artificial Intelligence and Physics-Based Ocean Forecasts: An Argo Composite Evaluation in the Kuroshio Extension''\par}\bigskip
+[Author names]\\
+\textit{[Affiliations]}
+\end{center}
+\section*{Contents of this file}
+Figures S1 to S2; Tables S1 to S4.
+\section*{Introduction}
+The figures and tables below support Section 3 of the main text: an example eddy section, the full-year salinity
+verification, the layer strengths, the robustness tests of the strength differences, the coupling of surface and
+subsurface errors and the steric consistency test. They use the same data and methods as the main text.
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Strength of each layer: regression slope through the origin of the forecast on the observed layer-mean anomaly (AC = anticyclones, C = cyclones), full year, all leads, point sampling. 95\% float-bootstrap intervals are about +/-0.05-0.10 and are listed in the project results file.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.116\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}}
+\toprule
+\textbf{Variable} & \textbf{System} & \textbf{AC 10-100} & \textbf{AC 100-400} & \textbf{AC 400-500} & \textbf{C 10-100} & \textbf{C 100-400} & \textbf{C 400-500} \\
+\midrule
+T & GLO12 & 0.85 & 0.88 & 0.86 & 0.64 & 0.87 & 0.91 \\
+ & WenHai & 0.88 & 0.90 & 0.86 & 0.67 & 0.85 & 0.90 \\
+ & XiHe & 0.80 & 0.87 & 0.88 & 0.67 & 0.74 & 0.81 \\
+ & GLONET & 0.81 & 0.87 & 0.86 & 0.76 & 0.79 & 0.85 \\
+ & LangYa & 0.89 & 0.88 & 0.85 & 0.70 & 0.88 & 0.92 \\
+ & Persistence & 0.85 & 0.87 & 0.84 & 0.72 & 0.87 & 0.91 \\
+S & GLO12 & 0.79 & 0.83 & 0.79 & 0.85 & 0.89 & 0.92 \\
+ & WenHai & 0.81 & 0.85 & 0.82 & 0.85 & 0.89 & 0.90 \\
+ & XiHe & 0.81 & 0.86 & 0.84 & 0.75 & 0.83 & 0.89 \\
+ & GLONET & 0.82 & 0.83 & 0.68 & 0.70 & 0.82 & 0.88 \\
+ & LangYa & 0.83 & 0.84 & 0.78 & 0.87 & 0.90 & 0.90 \\
+ & Persistence & 0.79 & 0.81 & 0.76 & 0.87 & 0.90 & 0.90 \\
+sigma-0 & GLO12 & 0.86 & 0.88 & 0.86 & 0.72 & 0.90 & 0.95 \\
+ & WenHai & 0.89 & 0.90 & 0.85 & 0.73 & 0.88 & 0.94 \\
+ & XiHe & 0.80 & 0.86 & 0.84 & 0.66 & 0.79 & 0.85 \\
+ & GLONET & 0.79 & 0.83 & 0.85 & 0.72 & 0.85 & 0.91 \\
+ & LangYa & 0.91 & 0.86 & 0.84 & 0.73 & 0.90 & 0.96 \\
+ & Persistence & 0.87 & 0.87 & 0.83 & 0.76 & 0.90 & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Slope differences with Holm-adjusted p-values for three bootstrap resampling units and the range over the twelve leave-one-month-out estimates. * = unpaired comparison.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.319\linewidth}>{\raggedright\arraybackslash}p{0.068\linewidth}>{\raggedright\arraybackslash}p{0.068\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.068\linewidth}>{\raggedright\arraybackslash}p{0.147\linewidth}>{\raggedright\arraybackslash}p{0.117\linewidth}}
+\toprule
+\textbf{Difference in slope} & \textbf{Value} & \textbf{Float} & \textbf{Eddy-week} & \textbf{Week} & \textbf{Leave-month-out} & \textbf{Verdict} \\
+\midrule
+XiHe -- persistence, cyclones, point & -0.13 & <0.01 & <0.01 & <0.01 & -0.15 to -0.11 & robust \\
+XiHe -- GLO12, cyclones, point* & -0.13 & <0.01 & <0.01 & <0.01 & - & robust \\
+XiHe -- persistence, cyclones, displ.-corr. & -0.17 & 0.04 & <0.01 & <0.01 & -0.24 to -0.14 & robust \\
+WenHai -- persistence, anticyclones 7-9 d, point & +0.11 & <0.01 & <0.01 & 0.01 & +0.08 to +0.13 & robust \\
+WenHai -- persistence, anticyclones 7-9 d, displ.-corr. & +0.09 & 0.04 & 0.08 & 0.04 & +0.06 to +0.11 & borderline \\
+GLONET -- persistence, cyclones, point & -0.08 & 0.05 & <0.01 & 0.01 & -0.10 to -0.07 & borderline \\
+any AI -- GLO12, anticyclones* & ≤ 0.03 & 1.00 & ≥ 0.9 & ≥ 0.9 & - & no difference \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Share of subsurface error variance explained by surface error (R2), each system minus persistence on the same pairs (GLO12 unpaired, *), with 95\% float-bootstrap intervals. Bold: Holm-adjusted p \textless{} 0.01 with floats as resampling unit. Persistence R2 = 0.47 (anticyclones), 0.59 (cyclones), 0.56 (all).}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.206\linewidth}>{\raggedright\arraybackslash}p{0.242\linewidth}>{\raggedright\arraybackslash}p{0.242\linewidth}>{\raggedright\arraybackslash}p{0.242\linewidth}}
+\toprule
+\textbf{R2 minus persistence} & \textbf{Anticyclones} & \textbf{Cyclones} & \textbf{All eddies} \\
+\midrule
+GLO12* & +0.01 [-0.12, +0.09] & -0.05 [-0.16, +0.03] & -0.01 [-0.08, +0.05] \\
+WenHai & \textbf{-0.12 [-0.18, -0.06]} & -0.05 [-0.15, +0.02] & -0.06 [-0.13, -0.01] \\
+XiHe & \textbf{-0.23 [-0.30, -0.15]} & \textbf{-0.14 [-0.31, -0.08]} & \textbf{-0.11 [-0.23, -0.05]} \\
+GLONET & \textbf{-0.22 [-0.31, -0.13]} & \textbf{-0.28 [-0.35, -0.22]} & \textbf{-0.20 [-0.28, -0.16]} \\
+LangYa & -0.05 [-0.10, -0.00] & -0.07 [-0.12, -0.02] & -0.05 [-0.08, -0.00] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Steric consistency of each forecast with itself (Section 2.5), Kuroshio Extension (KE) and Gulf Stream (GS), 13 runs. Unexplained: share of eddy-scale sea level variance not explained by the steric height of the forecast's own 0-541 m column. Drift: change of that share from day 1 to day 7 (LangYa day 6) minus GLO12's change. Amplitude ratio: SD(steric height)/SD(sea level). 95\% bootstrap intervals over runs; bold: interval excludes zero and the difference exceeds 0.01 or 1 point.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.104\linewidth}>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}p{0.168\linewidth}>{\raggedright\arraybackslash}p{0.179\linewidth}>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}p{0.168\linewidth}}
+\toprule
+\textbf{System} & \textbf{KE unexplained\newline day 1 / day 7} & \textbf{KE drift\newline minus GLO12 (points)} & \textbf{KE amplitude ratio\newline minus GLO12, day 1} & \textbf{GS unexplained\newline day 1 / day 7} & \textbf{GS drift\newline minus GLO12 (points)} \\
+\midrule
+GLO12 & 13\% / 13\% & - & - & 39\% / 38\% & - \\
+WenHai & 13\% / 13\% & +0.3 [+0.1, +0.6] & +0.001 [0.000, +0.001] & 39\% / 39\% & +0.5 [0.0, +1.0] \\
+XiHe & 13\% / 20\% & \textbf{+7.0 [+5.9, +8.0]} & \textbf{+0.053 [+0.045, +0.061]} & 31\% / 40\% & \textbf{+10.3 [+8.9, +11.7]} \\
+GLONET & 15\% / 25\% & \textbf{+10.1 [+9.1, +11.2]} & -0.001 [-0.006, +0.005] & 43\% / 58\% & \textbf{+15.6 [+14.4, +17.1]} \\
+LangYa & 13\% / 13\% & -0.1 [-0.3, +0.2] & -0.005 [-0.007, -0.003] & 41\% / 40\% & +0.4 [-0.6, +1.5] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=164mm]{../fig6_example_cyclone.png}
+\caption{Example: zonal temperature sections through an observed cyclone at 159.2°E, 33.5°N on 18 September 2024 (dashed lines: DUACS radius), with the Argo profiles of seven floats within ±2 days (left; any latitude inside the eddy) and each forecast at 7-8 day lead. The case was chosen as the cyclone with the most floats, not for its forecast quality.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=149mm]{../fig_salinity.png}
+\caption{Full-year salinity verification against Argo, 100-400 m, all leads, point sampling: (a) strength (regression slope through the origin of forecast on observed salinity anomaly; 1 = the full observed anomaly) and (b) profile RMSE, for anticyclones (red) and cyclones (blue), with 95\% float-bootstrap intervals.}
+\end{figure}
+
+\end{document}

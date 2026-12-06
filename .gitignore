@@ -5,3 +5,7 @@ data/
 outputs/
 *.lock
 .ipynb_checkpoints/
+docs/manuscript/agu/*.aux
+docs/manuscript/agu/*.log
+docs/manuscript/agu/*.out
+docs/manuscript/agu/pv/
