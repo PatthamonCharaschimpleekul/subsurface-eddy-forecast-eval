@@ -138,6 +138,7 @@ PRE = r"""\documentclass[12pt]{article}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyhead[C]{\small manuscript submitted to \textit{JGR: Oceans}}\fancyfoot[C]{--\thepage--}
 \onehalfspacing
+\setlength{\emergencystretch}{3em}
 """
 main_tex = PRE + r"""\begin{document}
 \linenumbers

@@ -62,8 +62,8 @@ def footer(c, d):
 s = []
 s += [P("Subsurface Structure of Mesoscale Eddies in Artificial Intelligence and Physics-Based Ocean Forecasts: "
         "An Argo Composite Evaluation in the Kuroshio Extension", title),
-      P("[Author names]", cen), P("<i>[Affiliations]</i>", cen),
-      P("Corresponding author: [name, e-mail]", cen), Spacer(1, 4),
+      P("Patthamon Charaschimpleekul and Lv Lu", cen), P("<i>College of Intelligent Systems Science and Engineering, Harbin Engineering University, Harbin, China</i>", cen),
+      P("Corresponding author: Lv Lu (lulv@hrbeu.edu.cn)", cen), Spacer(1, 4),
       P("Manuscript prepared for JGR: Oceans (Research Article). Draft; one year (2024).", note), Spacer(1, 6)]
 
 s += [P("Key Points", h1),
@@ -511,7 +511,7 @@ s += [P("Open Research", h1), P(
     P("<b>Software Availability Statement.</b> Eddies were detected with py-eddy-tracker 3.6.1 (Mason et al., 2014), "
       "and seawater properties were computed with the Gibbs SeaWater (GSW) Oceanographic Toolbox (McDougall &amp; "
       "Barker, 2011). The Python code for all steps and the summary result tables behind the figures and tables are "
-      "archived at Zenodo ([Author], 2026) and are openly available without registration under a Creative Commons "
+      "archived at Zenodo (Charaschimpleekul &amp; Lu, 2026) and are openly available without registration under a Creative Commons "
       "Attribution 4.0 International license; the per-profile pair tables are rebuilt by this code from the public "
       "inputs listed above.")]
 
@@ -525,7 +525,7 @@ s += [P("References", h1)]
 refs = [
     "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC) [Dataset]. SEANOE. https://doi.org/10.17882/42182",
     "Chaigneau, A., Le Texier, M., Eldin, G., Grados, C., &amp; Pizarro, O. (2011). Vertical structure of mesoscale eddies in the eastern South Pacific Ocean: A composite analysis from altimetry and Argo profiling floats. <i>Journal of Geophysical Research</i>, <i>116</i>, C11025. https://doi.org/10.1029/2011JC007134",
-    "[Author] (2026). PatthamonCharaschimpleekul/subsurface-eddy-forecast-eval: v1.0.1 (Version v1.0.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24913005",
+    "Charaschimpleekul, P., &amp; Lu, L. (2026). PatthamonCharaschimpleekul/subsurface-eddy-forecast-eval: v1.0.1 (Version v1.0.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24913005",
     "Chelton, D. B., Schlax, M. G., &amp; Samelson, R. M. (2011). Global observations of nonlinear mesoscale eddies. <i>Progress in Oceanography</i>, <i>91</i>(2), 167-216. https://doi.org/10.1016/j.pocean.2011.01.002",
     "Crocker, R., Maksymczuk, J., Mittermaier, M., Tonani, M., &amp; Pequignet, C. (2020). An approach to the verification of high-resolution ocean models using spatial methods. <i>Ocean Science</i>, <i>16</i>(4), 831-845. https://doi.org/10.5194/os-16-831-2020",
     "Cui, Y., Wu, R., Zhang, X., Zhu, Z., Liu, B., Shi, J., Chen, J., Liu, H., Zhou, S., Su, L., Jing, Z., An, H., &amp; Wu, L. (2025). Forecasting the eddying ocean with a deep neural network. <i>Nature Communications</i>, <i>16</i>, 2268. https://doi.org/10.1038/s41467-025-57389-2",
@@ -555,7 +555,7 @@ s += [PageBreak(), P("Supporting Information", h1)]
 s += [table([['Variable', 'System', 'AC 10-100', 'AC 100-400', 'AC 400-500', 'C 10-100', 'C 100-400', 'C 400-500'], ['T', 'GLO12', '0.85', '0.88', '0.86', '0.64', '0.87', '0.91'], ['', 'WenHai', '0.88', '0.90', '0.86', '0.67', '0.85', '0.90'], ['', 'XiHe', '0.80', '0.87', '0.88', '0.67', '0.74', '0.81'], ['', 'GLONET', '0.81', '0.87', '0.86', '0.76', '0.79', '0.85'], ['', 'LangYa', '0.89', '0.88', '0.85', '0.70', '0.88', '0.92'], ['', 'Persistence', '0.85', '0.87', '0.84', '0.72', '0.87', '0.91'], ['S', 'GLO12', '0.79', '0.83', '0.79', '0.85', '0.89', '0.92'], ['', 'WenHai', '0.81', '0.85', '0.82', '0.85', '0.89', '0.90'], ['', 'XiHe', '0.81', '0.86', '0.84', '0.75', '0.83', '0.89'], ['', 'GLONET', '0.82', '0.83', '0.68', '0.70', '0.82', '0.88'], ['', 'LangYa', '0.83', '0.84', '0.78', '0.87', '0.90', '0.90'], ['', 'Persistence', '0.79', '0.81', '0.76', '0.87', '0.90', '0.90'], ['σ<sub>0</sub>', 'GLO12', '0.86', '0.88', '0.86', '0.72', '0.90', '0.95'], ['', 'WenHai', '0.89', '0.90', '0.85', '0.73', '0.88', '0.94'], ['', 'XiHe', '0.80', '0.86', '0.84', '0.66', '0.79', '0.85'], ['', 'GLONET', '0.79', '0.83', '0.85', '0.72', '0.85', '0.91'], ['', 'LangYa', '0.91', '0.86', '0.84', '0.73', '0.90', '0.96'], ['', 'Persistence', '0.87', '0.87', '0.83', '0.76', '0.90', '0.95']], [20 * mm, 22 * mm] + [21 * mm] * 6),
     P("<b>Table S1.</b> Strength of each layer: regression slope through the origin of the forecast on the observed "
       "layer-mean anomaly (AC = anticyclones, C = cyclones), full year, all leads, point sampling. 95% float-bootstrap "
-      "intervals are about ±0.05-0.10 and are given in docs/full2024/s7s_full_year.txt of the code archive ([Author], 2026).", cap)]
+      "intervals are about ±0.05-0.10 and are given in docs/full2024/s7s_full_year.txt of the code archive (Charaschimpleekul &amp; Lu, 2026).", cap)]
 s += [table([["Difference in slope", "Value", "Float", "Eddy-week", "Week", "Leave-month-out", "Verdict"],
              ["XiHe - persistence, cyclones, point", "-0.13", "<0.01", "<0.01", "<0.01", "-0.15 to -0.11", "robust"],
              ["XiHe - GLO12, cyclones, point*", "-0.13", "<0.01", "<0.01", "<0.01", "-", "robust"],
