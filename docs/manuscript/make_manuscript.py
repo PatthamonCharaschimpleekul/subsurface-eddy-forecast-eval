@@ -531,7 +531,7 @@ refs = [
     "Locarnini, R. A., et al. (2024). World Ocean Atlas 2023, Volume 1: Temperature. NOAA Atlas NESDIS 89.",
     "Mason, E., Pascual, A., &amp; McWilliams, J. C. (2014). A new sea surface height-based code for oceanic mesoscale eddy tracking. <i>Journal of Atmospheric and Oceanic Technology</i>, 31, 1181-1188.",
     "McDougall, T. J., &amp; Barker, P. M. (2011). Getting started with TEOS-10 and the Gibbs Seawater (GSW) Oceanographic Toolbox. SCOR/IAPSO WG127.",
-    "[Author] (2026). Code and derived data for: Subsurface structure of mesoscale eddies in artificial intelligence and physics-based ocean forecasts [Software]. Zenodo. https://doi.org/[DOI to be added]",
+    "[Author] (2026). PatthamonCharaschimpleekul/subsurface-eddy-forecast-eval: v1.0.1 (Version v1.0.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24913005",
     "E.U. Copernicus Marine Service Information (CMEMS) (2024). Global ocean gridded L4 sea surface heights and derived variables reprocessed 1993 ongoing (SEALEVEL_GLO_PHY_L4_MY_008_047) [Dataset]. Marine Data Store. https://doi.org/10.48670/moi-00148",
     "Mittermaier, M. P. (2014). A strategy for verifying near-convection-resolving model forecasts at observing sites. <i>Weather and Forecasting</i>, 29, 185-204.",
     "Nagano, A., et al. (2014). Origin of near-surface high-salinity water observed in the Kuroshio Extension region. <i>Journal of Oceanography</i>, 70, 389-403.",
