@@ -24,7 +24,7 @@ verification, the layer strengths, the robustness tests of the strength differen
 subsurface errors and the steric consistency test. They use the same data and methods as the main text.
 \begin{table}[!htbp]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Strength of each layer: regression slope through the origin of the forecast on the observed layer-mean anomaly (AC = anticyclones, C = cyclones), full year, all leads, point sampling. 95\% float-bootstrap intervals are about +/-0.05-0.10 and are listed in the project results file.}
+\caption{Strength of each layer: regression slope through the origin of the forecast on the observed layer-mean anomaly (AC = anticyclones, C = cyclones), full year, all leads, point sampling. 95\% float-bootstrap intervals are about ±0.05-0.10 and are given in docs/full2024/s7s\_\allowbreak{}full\_\allowbreak{}year.txt of the code archive ([Author], 2026).}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.116\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}}
 \toprule
 \textbf{Variable} & \textbf{System} & \textbf{AC 10-100} & \textbf{AC 100-400} & \textbf{AC 400-500} & \textbf{C 10-100} & \textbf{C 100-400} & \textbf{C 400-500} \\
@@ -41,7 +41,7 @@ S & GLO12 & 0.79 & 0.83 & 0.79 & 0.85 & 0.89 & 0.92 \\
  & GLONET & 0.82 & 0.83 & 0.68 & 0.70 & 0.82 & 0.88 \\
  & LangYa & 0.83 & 0.84 & 0.78 & 0.87 & 0.90 & 0.90 \\
  & Persistence & 0.79 & 0.81 & 0.76 & 0.87 & 0.90 & 0.90 \\
-sigma-0 & GLO12 & 0.86 & 0.88 & 0.86 & 0.72 & 0.90 & 0.95 \\
+σ\textsubscript{0} & GLO12 & 0.86 & 0.88 & 0.86 & 0.72 & 0.90 & 0.95 \\
  & WenHai & 0.89 & 0.90 & 0.85 & 0.73 & 0.88 & 0.94 \\
  & XiHe & 0.80 & 0.86 & 0.84 & 0.66 & 0.79 & 0.85 \\
  & GLONET & 0.79 & 0.83 & 0.85 & 0.72 & 0.85 & 0.91 \\
@@ -71,16 +71,16 @@ any AI -- GLO12, anticyclones* & ≤ 0.03 & 1.00 & ≥ 0.9 & ≥ 0.9 & - & no di
 
 \begin{table}[!htbp]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Share of subsurface error variance explained by surface error (R2), each system minus persistence on the same pairs (GLO12 unpaired, *), with 95\% float-bootstrap intervals. Bold: Holm-adjusted p \textless{} 0.01 with floats as resampling unit. Persistence R2 = 0.47 (anticyclones), 0.59 (cyclones), 0.56 (all).}
+\caption{Share of subsurface error variance explained by surface error (R\textsuperscript{2}), each system minus persistence on the same pairs (GLO12 unpaired, *), with 95\% float-bootstrap intervals. Bold: Holm-adjusted p \textless{} 0.01 with floats as resampling unit. Persistence R\textsuperscript{2} = 0.47 (anticyclones), 0.59 (cyclones), 0.56 (all).}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.206\linewidth}>{\raggedright\arraybackslash}p{0.242\linewidth}>{\raggedright\arraybackslash}p{0.242\linewidth}>{\raggedright\arraybackslash}p{0.242\linewidth}}
 \toprule
-\textbf{R2 minus persistence} & \textbf{Anticyclones} & \textbf{Cyclones} & \textbf{All eddies} \\
+\textbf{R\textsuperscript{2} minus persistence} & \textbf{Anticyclones} & \textbf{Cyclones} & \textbf{All eddies} \\
 \midrule
 GLO12* & +0.01 [-0.12, +0.09] & -0.05 [-0.16, +0.03] & -0.01 [-0.08, +0.05] \\
 WenHai & \textbf{-0.12 [-0.18, -0.06]} & -0.05 [-0.15, +0.02] & -0.06 [-0.13, -0.01] \\
 XiHe & \textbf{-0.23 [-0.30, -0.15]} & \textbf{-0.14 [-0.31, -0.08]} & \textbf{-0.11 [-0.23, -0.05]} \\
 GLONET & \textbf{-0.22 [-0.31, -0.13]} & \textbf{-0.28 [-0.35, -0.22]} & \textbf{-0.20 [-0.28, -0.16]} \\
-LangYa & -0.05 [-0.10, -0.00] & -0.07 [-0.12, -0.02] & -0.05 [-0.08, -0.00] \\
+LangYa & -0.05 [-0.10, 0.00] & -0.07 [-0.12, -0.02] & -0.05 [-0.08, 0.00] \\
 \bottomrule
 \end{tabular}
 \end{table}

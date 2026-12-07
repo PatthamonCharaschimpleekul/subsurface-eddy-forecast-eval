@@ -221,12 +221,11 @@ def front(d, heading):
 
 d = new_doc()
 front(d, title)
+runs(d.add_paragraph(), corr).alignment = WD_ALIGN_PARAGRAPH.CENTER   # AGU template: below the affiliations
 d.add_paragraph()
 runs(d.add_paragraph(), "<b>Key Points:</b>")
 for k in kp:
     p = runs(d.add_paragraph(style="List Bullet"), k)
-d.add_paragraph()
-runs(d.add_paragraph(), corr)
 d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 emit(d, main)
 d.save(os.path.join(OUT, "manuscript.docx"))

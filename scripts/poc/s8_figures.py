@@ -52,6 +52,9 @@ def fig_map(out, dst, duacs):
     fig.tight_layout(); fig.savefig(f"{dst}/fig1_map.png", dpi=200); plt.close(fig)
 
 
+SIG0 = r"$\sigma_0$"   # potential density anomaly (TEOS-10 sigma0), same name as in the text
+
+
 def fig_composites(out, dst):
     """fig2 (manuscript Figure 3): full-year composite anomaly profiles of temperature, salinity and potential density
     (sigma-0) from 10 to 500 m, Argo and every forecast on the same in-eddy profiles (s7s, all 52 runs, point sampling),
@@ -77,7 +80,7 @@ def fig_composites(out, dst):
                 sel = base & (P.system == s).values
                 ax.plot(np.nanmean(m[v + "p"][sel], 0), z, color=COL[s], lw=1.5 if s != "persistence" else 1.3,
                         ls="--" if s == "persistence" else "-", label=LAB[s])
-            ax.set_title(f"{'abcdef'[3 * row + c]}) {kd}s - {v if v != 'D' else 'σθ'}", fontsize=8.5); ax.set_ylim(505, 0)
+            ax.set_title(f"{'abcdef'[3 * row + c]}) {kd}s - {v if v != 'D' else SIG0}", fontsize=8.5); ax.set_ylim(505, 0)
             if row == 1:
                 ax.set_xlabel(xl, fontsize=8)
             if row == 0 and c == 0:
@@ -362,7 +365,7 @@ def fig_schematic(out, dst):
     a.text(-1.05, -0.25, "point sample:" + chr(10) + "forecast at the" + chr(10) + "Argo position", fontsize=7, color=COL["glo12"], ha="left")
     a.text(dc[0] + 0.08, dc[1] + 0.12, "displacement-" + chr(10) + "corrected sample", fontsize=7, color=COL["glonet"])
     a.text(0, -1.17, "observed eddy (DUACS contour, radius R)", ha="center", fontsize=7, color=WARM)
-    a.text(1.45, -0.95, "forecast eddy" + chr(10) + "(same sign, centre" + chr(10) + "within R)", ha="center", fontsize=7, color=COL["xihe"])
+    a.text(1.45, -0.95, "forecast eddy" + chr(10) + "(same sign, center" + chr(10) + "within R)", ha="center", fontsize=7, color=COL["xihe"])
     a.set_xlim(-1.35, 1.75); a.set_ylim(-1.3, 1.3); a.set_aspect(1); a.axis("off")
     a.set_title("(a) plan view: where the forecast is sampled", fontsize=8.5)
     # (b) vertical section through an anticyclone

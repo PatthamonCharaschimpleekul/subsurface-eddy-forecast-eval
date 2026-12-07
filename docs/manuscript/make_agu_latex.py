@@ -143,12 +143,12 @@ main_tex = PRE + r"""\begin{document}
 \linenumbers
 \begin{center}
 {\Large\bfseries """ + title + r"""\par}\bigskip
-""" + "\\\\\n".join(authors) + r"""
+""" + "\\\\\n".join(authors) + r"""\\[6pt]
+""" + corr + r"""
 \end{center}
 \noindent\textbf{Key Points:}
 \begin{itemize}[leftmargin=2em]
 """ + "".join(rf"\item {k}" + "\n" for k in kp) + r"""\end{itemize}
-\noindent """ + corr + r"""
 \newpage
 """ + "\n".join(main) + r"""
 \end{document}
